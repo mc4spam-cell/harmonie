@@ -61,7 +61,6 @@ window.__i18nAdd('ru', {
   'preset.save.title': 'Скачать настройки (общие, инструменты, сетку) в XML-файл',
   'preset.load': 'Загрузить',
   'preset.load.title': 'Загрузить ранее сохранённый XML-файл',
-  'preset.promptName': 'Имя файла:',
   'preset.saved': 'Сохранено: %1',
   'preset.loaded': 'Загружено: %1',
   'preset.invalid': 'Нечитаемый файл.',

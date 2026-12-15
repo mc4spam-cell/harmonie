@@ -61,7 +61,6 @@ window.__i18nAdd('es', {
   'preset.save.title': 'Descargar los ajustes (general, instrumentos, cuadrícula) en un archivo XML',
   'preset.load': 'Cargar',
   'preset.load.title': 'Cargar un archivo XML guardado anteriormente',
-  'preset.promptName': 'Nombre del archivo:',
   'preset.saved': 'Guardado: %1',
   'preset.loaded': 'Cargado: %1',
   'preset.invalid': 'Archivo ilegible.',

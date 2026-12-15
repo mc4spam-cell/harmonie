@@ -61,7 +61,6 @@ window.__i18nAdd('zh', {
   'preset.save.title': '将设置（常规、乐器、网格）下载为 XML 文件',
   'preset.load': '加载',
   'preset.load.title': '加载之前保存的 XML 文件',
-  'preset.promptName': '文件名:',
   'preset.saved': '已保存: %1',
   'preset.loaded': '已加载: %1',
   'preset.invalid': '文件无法读取。',

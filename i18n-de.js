@@ -61,7 +61,6 @@ window.__i18nAdd('de', {
   'preset.save.title': 'Einstellungen (Allgemein, Instrumente, Raster) als XML-Datei herunterladen',
   'preset.load': 'Laden',
   'preset.load.title': 'Eine zuvor gespeicherte XML-Datei laden',
-  'preset.promptName': 'Dateiname:',
   'preset.saved': 'Gespeichert: %1',
   'preset.loaded': 'Geladen: %1',
   'preset.invalid': 'Datei nicht lesbar.',

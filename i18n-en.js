@@ -67,7 +67,6 @@ window.__i18nAdd('en', {
   'preset.save.title': 'Download the settings (general, instruments, grid) as an XML file',
   'preset.load': 'Load preset',
   'preset.load.title': 'Load a previously saved XML file',
-  'preset.promptName': 'File name:',
   'preset.saved': 'Saved: %1',
   'preset.loaded': 'Loaded: %1',
   'preset.invalid': 'Unreadable file.',

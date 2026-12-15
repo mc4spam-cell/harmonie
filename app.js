@@ -1946,12 +1946,12 @@
     return out;
   }
   $('#presetSave').addEventListener('click', () => {
-    const name = (window.prompt(t('preset.promptName'), 'harmonie') || '').trim();
-    if (!name) return;
     const blob = new Blob([presetToXml()], { type: 'application/xml' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `${name.replace(/[/\\:*?"<>|]/g, '_')}.xml`;
+    // Nom par défaut proposé dans la boîte « Enregistrer sous » du navigateur ; l'utilisateur peut renommer.
+    const slug = `${S.style}-${S.tonic.replace('#', 's')}${S.minor ? 'm' : ''}-${S.tempo}bpm`;
+    a.download = `harmonie-${slug.replace(/[/\\:*?"<>|]/g, '_')}.xml`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     toast(t('preset.saved', a.download));

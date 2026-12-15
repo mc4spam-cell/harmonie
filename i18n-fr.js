@@ -61,7 +61,6 @@ window.__i18nAdd('fr', {
   'preset.save.title': 'Télécharger les réglages (général, instruments, grille) dans un fichier XML',
   'preset.load': 'Charger',
   'preset.load.title': 'Charger un fichier XML enregistré précédemment',
-  'preset.promptName': 'Nom du fichier :',
   'preset.saved': 'Enregistré : %1',
   'preset.loaded': 'Chargé : %1',
   'preset.invalid': 'Fichier illisible.',
