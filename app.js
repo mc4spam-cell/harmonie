@@ -1912,59 +1912,33 @@
   // Les textes générés (noms d'accords, explications, nom du morceau) ne sont pas sauvegardés,
   // ils sont recalculés au chargement par le moteur.
   const GENERAL_KEYS = ['tonic', 'minor', 'style', 'tempo', 'mood', 'meter', 'meterOwn', 'bright'];
-  const xmlEsc = s => String(s).replace(/[<>&"']/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' }[c]));
-  const xmlAttrs = (obj, skip) => Object.entries(obj)
-    .filter(([k, v]) => !(skip || []).includes(k) && (typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean'))
-    .map(([k, v]) => ` ${k}="${xmlEsc(v)}"`).join('');
-  function presetToXml() {
+  function presetToJson() {
     const gen = GENERAL_KEYS.reduce((o, k) => (S[k] !== undefined ? (o[k] = S[k], o) : o), {});
-    let xml = '<?xml version="1.0" encoding="UTF-8"?>\n<harmonie version="1">\n';
-    xml += `  <general${xmlAttrs(gen)}>\n`;
-    if (S.bridge) xml += `    <bridge${xmlAttrs(S.bridge)}/>\n`;
-    xml += '  </general>\n  <instruments>\n';
-    for (const [id, part] of Object.entries(S.parts || {})) {
-      xml += `    <part id="${xmlEsc(id)}"${xmlAttrs(part)}/>\n`;
-    }
-    xml += '  </instruments>\n  <grid>\n';
-    for (const c of S.chords || []) {
-      xml += `    <chord${xmlAttrs(c)}/>\n`;
-    }
-    xml += '  </grid>\n</harmonie>\n';
-    return xml;
+    return JSON.stringify({
+      format: 'harmonie-preset',
+      version: 1,
+      general: gen,
+      bridge: S.bridge || null,
+      instruments: S.parts || {},
+      grid: S.chords || [],
+    }, null, 2);
   }
-  function parseAttrs(el, skip) {
-    const o = {};
-    for (const a of el.attributes) {
-      if ((skip || []).includes(a.name)) continue;
-      const v = a.value;
-      o[a.name] = v === 'true' ? true : v === 'false' ? false : v !== '' && !isNaN(+v) ? +v : v;
-    }
-    return o;
-  }
-  function xmlToPreset(xmlStr) {
-    const doc = new DOMParser().parseFromString(xmlStr, 'text/xml');
-    if (doc.querySelector('parsererror')) throw new Error('invalid');
-    const root = doc.querySelector('harmonie');
-    if (!root) throw new Error('unexpected');
-    const gen = root.querySelector(':scope > general');
-    const out = gen ? parseAttrs(gen) : {};
-    const bridgeEl = gen ? gen.querySelector(':scope > bridge') : null;
-    if (bridgeEl) out.bridge = parseAttrs(bridgeEl);
-    const parts = {};
-    for (const p of root.querySelectorAll(':scope > instruments > part')) parts[p.getAttribute('id')] = parseAttrs(p, ['id']);
-    if (Object.keys(parts).length) out.parts = parts;
-    const chords = [];
-    for (const c of root.querySelectorAll(':scope > grid > chord')) chords.push(parseAttrs(c));
-    out.chords = chords;
+  function jsonToPreset(txt) {
+    const d = JSON.parse(txt);
+    if (d.format !== 'harmonie-preset') throw new Error('unexpected');
+    const out = Object.assign({}, d.general || {});
+    if (d.bridge) out.bridge = d.bridge;
+    if (d.instruments) out.parts = d.instruments;
+    out.chords = Array.isArray(d.grid) ? d.grid : [];
     return out;
   }
   $('#presetSave').addEventListener('click', () => {
-    const blob = new Blob([presetToXml()], { type: 'application/xml' });
+    const blob = new Blob([presetToJson()], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     // Nom par défaut proposé dans la boîte « Enregistrer sous » du navigateur ; l'utilisateur peut renommer.
     const slug = `${S.style}-${S.tonic.replace('#', 's')}${S.minor ? 'm' : ''}-${S.tempo}bpm`;
-    a.download = `harmonie-${slug.replace(/[/\\:*?"<>|]/g, '_')}.xml`;
+    a.download = `harmonie-${slug.replace(/[/\\:*?"<>|]/g, '_')}.json`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     toast(t('preset.saved', a.download));
@@ -1976,7 +1950,7 @@
     if (!file) return;
     try {
       const txt = await file.text();
-      const data = xmlToPreset(txt);
+      const data = jsonToPreset(txt);
       pushUndo();
       Object.assign(S, data);
       sel = S.chords.length ? 0 : -1;
