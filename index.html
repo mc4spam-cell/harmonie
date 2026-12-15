@@ -28,7 +28,7 @@
     margin: 0; background: var(--bg); color: var(--text);
     font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
-  main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
+  main { max-width: 1080px; margin: 0 auto; padding: 24px 16px calc(96px + env(safe-area-inset-bottom)); }
   header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; flex-wrap: wrap; }
   h1 { font-size: 24px; margin: 0; letter-spacing: -.01em; }
   header p { margin: 0; color: var(--muted); }
@@ -258,16 +258,15 @@
   .tabs { display: none; }
   .tabs button { flex: none; padding: 7px 14px; font-size: 13px; background: transparent; border: 1px solid var(--line); border-radius: 99px; white-space: nowrap; }
   .tabs button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
-  /* Barre d'actions mobile : miroir de #play et #regenAll, toujours visible sous le breakpoint. */
-  .miniplay { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); gap: 8px; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); }
+  /* Barre d'actions globale, toujours visible au bas de l'écran. */
+  .miniplay { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); gap: 8px; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); }
   .miniplay button { flex: 1; padding: 12px 14px; font-size: 14px; font-weight: 600; }
-  .miniplay #miniRegenBtn { background: var(--panel2); }
 
   /* Palier tablette : 761–1024 px (iPad portrait). Deux ou trois panneaux par ligne tiennent
      déjà via auto-fit ; on allège surtout les marges et on rend la carte scrollable car son
      SVG dépasse facilement en portrait. */
   @media (min-width: 761px) and (max-width: 1024px) {
-    main { padding: 16px 14px 48px; }
+    main { padding: 16px 14px calc(96px + env(safe-area-inset-bottom)); }
     .parts { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
     .d-top { grid-template-columns: 1fr; gap: 16px; }
     .map-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -318,9 +317,7 @@
     #family::-webkit-scrollbar, #style::-webkit-scrollbar { display: none; }
     #family button, #style button { white-space: nowrap; flex: none; margin-bottom: 0; border-bottom: 0; }
 
-    /* Transport : Lecture et Tout régénérer sont dans la barre d'actions, on les masque ici pour éviter le doublon. */
     .transport { margin: 10px 0 0; gap: 6px; }
-    .transport #play, .transport #regenAll { display: none; }
 
     /* Panneau d'instrument : padding, marges et libellés rognés pour tenir plus de panneaux à l'écran. */
     .part { padding: 10px 12px; border-radius: 10px; }
@@ -357,9 +354,6 @@
     .map-scroll svg { min-width: 620px; }
     .map-bar { gap: 6px 10px; }
     .map-cap { font-size: 13px; }
-
-    /* Barre d'actions : toujours visible sous le breakpoint. */
-    .miniplay { display: flex; }
 
     /* Habillage Studio : paddings et marges rognés quand il est actif en mobile. */
   }
@@ -499,15 +493,8 @@
       </div>
     </div>
     <div class="transport">
-      <button id="play" class="primary" data-i18n="transport.play">▶ Play</button>
       <button id="regenAll" data-i18n="transport.regenAll" data-i18n-attr="title:transport.regenAll.title">↻ Regenerate all</button>
       <button id="undo" data-i18n="transport.undo">Undo</button>
-      <span class="spacer"></span>
-      <button id="presetSave" data-i18n="preset.save" data-i18n-attr="title:preset.save.title">Save preset</button>
-      <button id="presetLoad" data-i18n="preset.load" data-i18n-attr="title:preset.load.title">Load preset</button>
-      <input id="presetFile" type="file" accept=".xml,text/xml,application/xml" hidden>
-      <button id="copy" data-i18n="transport.copy">Copy grid</button>
-      <button id="midi" data-i18n="transport.midi">Export MIDI</button>
     </div>
   </section>
 
@@ -531,8 +518,11 @@
   </footer>
 </main>
 <div id="miniplay" class="miniplay" data-i18n-attr="aria-label:mini.aria">
-  <button id="miniPlayBtn" class="primary" data-i18n-attr="aria-label:mini.aria.play,title:mini.aria.play">▶ Play</button>
-  <button id="miniRegenBtn" data-i18n-attr="aria-label:mini.aria.regen,title:mini.aria.regen">↻ Regenerate all</button>
+  <button id="play" class="primary" data-i18n="transport.play">▶ Play</button>
+  <button id="presetSave" data-i18n="preset.save" data-i18n-attr="title:preset.save.title">Save preset</button>
+  <button id="presetLoad" data-i18n="preset.load" data-i18n-attr="title:preset.load.title">Load preset</button>
+  <input id="presetFile" type="file" accept=".xml,text/xml,application/xml" hidden>
+  <button id="midi" data-i18n="transport.midi">Export MIDI</button>
 </div>
 <div id="toast"></div>
 <dialog id="shortcuts" class="sheet" aria-labelledby="scTitle">
@@ -600,21 +590,6 @@
     let saved = null;
     try { saved = localStorage.getItem('harmonie.tab'); } catch (err) { /* stockage indisponible */ }
     activate(valid(saved) ? saved : DEFAULT);
-  })();
-</script>
-<script>
-  // Barre d'actions mobile : les deux boutons renvoient simplement vers leurs homologues du transport.
-  // Le mini bouton Lecture recopie le texte exact de #play pour que l'étiquette suive à la fois l'état (Lecture/Stop) et la langue.
-  (function () {
-    const play = document.getElementById('play'), regen = document.getElementById('regenAll');
-    const bPlay = document.getElementById('miniPlayBtn'), bRegen = document.getElementById('miniRegenBtn');
-    if (bPlay && play) {
-      const sync = () => { bPlay.textContent = play.textContent; };
-      bPlay.addEventListener('click', () => play.click());
-      new MutationObserver(sync).observe(play, { childList: true, characterData: true, subtree: true });
-      sync();
-    }
-    if (bRegen && regen) bRegen.addEventListener('click', () => regen.click());
   })();
 </script>
 <script>

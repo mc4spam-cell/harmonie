@@ -1907,12 +1907,6 @@
   $('#regenAll').addEventListener('click', regenAll);
   $('#undo').addEventListener('click', undo);
   $('#midi').addEventListener('click', exportMidi);
-  $('#copy').addEventListener('click', () => {
-    const text = gridText();
-    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(
-      () => toast(t('toast.gridCopied')),
-      () => window.prompt(t('prompt.copyGrid'), text));
-  });
 
   // Presets : export/import XML sur le disque. Trois sections — général, instruments, grille.
   // Les textes générés (noms d'accords, explications, nom du morceau) ne sont pas sauvegardés,
