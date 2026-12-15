@@ -238,7 +238,8 @@
   .legend .l-root::before { background: var(--D); } .legend .l-ct::before { background: var(--accent); }
   .legend .l-st::before { border: 2px solid var(--T); width: 6px; height: 6px; }
 
-  .d-sug { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .d-sug-head { display: flex; justify-content: flex-end; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .d-sug { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 10px; }
   .group { margin-bottom: 10px; }
   .group .gl { font-size: 12px; color: var(--muted); margin-bottom: 5px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -260,6 +261,17 @@
   .miniplay { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); gap: 8px; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); }
   .miniplay button { flex: 1; padding: 12px 14px; font-size: 14px; font-weight: 600; }
   .miniplay #miniRegenBtn { background: var(--panel2); }
+
+  /* Palier tablette : 761–1024 px (iPad portrait). Deux ou trois panneaux par ligne tiennent
+     déjà via auto-fit ; on allège surtout les marges et on rend la carte scrollable car son
+     SVG dépasse facilement en portrait. */
+  @media (min-width: 761px) and (max-width: 1024px) {
+    main { padding: 16px 14px 48px; }
+    .parts { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .d-top { grid-template-columns: 1fr; gap: 16px; }
+    .map-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .map-wrap svg { min-width: 760px; }
+  }
 
   @media (max-width: 760px) {
     .grid { grid-template-columns: repeat(var(--cols-narrow, 16), 1fr); }

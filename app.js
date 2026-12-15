@@ -851,6 +851,9 @@
           <div class="notes">${c.scaleNotes.map(pretty).join('  ')}</div>
         </div>
       </div>
+      <div class="d-sug-head">
+        <div class="seg" id="sugClick" title="${t('map.click.title')}">${['listen', 'insert', 'replace'].map(v => `<button data-v="${v}" class="${mapClick === v ? 'on' : ''}">${t('map.click.' + v)}</button>`).join('')}</div>
+      </div>
       <div class="d-sug">
         <div><h4>${t('detail.replaceBy')}</h4>${groups(repl, 'group', replOrder, 'repl', replLabel) || `<p class="hint">${t('detail.noAlternative')}</p>`}</div>
         <div><h4>${t('detail.continueWith')}</h4>${groups(next, 'tier', nextOrder, 'next', nextLabel)}</div>
@@ -1749,8 +1752,14 @@
     { track: 'drums', name: t('midi.drums'), chan: 9 },
   ];
 
+  // BPM qui divisent exactement 60 000 000 : µs/noire entier, donc pas de dérive à l'import
+  // (évite notamment l'automation de tempo qu'Ableton Live pose quand le fichier et le projet divergent).
+  const CLEAN_BPMS = [50, 60, 64, 75, 80, 96, 100, 120, 125, 150, 160, 192, 200];
+  const snapTempo = bpm => CLEAN_BPMS.reduce((a, b) => Math.abs(b - bpm) < Math.abs(a - bpm) ? b : a);
+
   function buildMidi() {
-    const PPQ = 480, us = Math.round(60e6 / S.tempo), tl = timeline(), end = tl.length * PPQ / 2;
+    const bpm = snapTempo(S.tempo);
+    const PPQ = 480, us = 60e6 / bpm, tl = timeline(), end = tl.length * PPQ / 2;
     // MIDI exige un dénominateur puissance de 2 ; 3 → 2, 12 → 8 (plus proche musicalement, même feel).
     const midiDen = { 3: 2, 12: 8 }[meter().den] || meter().den;
     const cond = [[0, 0, meta(0x03, ascii('Harmonie'))], [0, 0, meta(0x51, [(us >> 16) & 255, (us >> 8) & 255, us & 255])], [0, 0, meta(0x58, [meter().num, Math.log2(midiDen), midiDen === 8 ? 12 : 24, 8])]];
@@ -1786,17 +1795,18 @@
       summary.push(`${part.name} ${list.length}`);
     }
     const bytes = [0x4d, 0x54, 0x68, 0x64, 0, 0, 0, 6, 0, 1, 0, tracks.length, PPQ >> 8, PPQ & 255].concat(...tracks.map(midiTrack));
-    return { bytes, summary };
+    return { bytes, summary, bpm };
   }
 
   function exportMidi() {
-    const { bytes, summary } = buildMidi();
+    const { bytes, summary, bpm } = buildMidi();
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type: 'audio/midi' }));
-    a.download = `harmonie-${S.style}-${S.tonic.replace('#', 's')}${S.minor ? 'm' : ''}-${S.tempo}bpm.mid`;
+    a.download = `harmonie-${S.style}-${S.tonic.replace('#', 's')}${S.minor ? 'm' : ''}-${bpm}bpm.mid`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    toast(t('toast.midiSummary', summary.join(' · ')));
+    const note = bpm !== S.tempo ? ` · ${S.tempo} → ${bpm} bpm` : '';
+    toast(t('toast.midiSummary', summary.join(' · ')) + note);
   }
 
   function toast(msg) {
@@ -1936,10 +1946,13 @@
     if (b.id === 'del') return removeSelected();
     if (b.parentElement.id === 'instrView') { S.instrView = b.dataset.v; save(); return renderDetail(); }
     if (b.parentElement.id === 'beats') { pushUndo(); S.chords[sel].beats = +b.dataset.v; return changed(true); }
+    if (b.parentElement.id === 'sugClick') { mapClick = b.dataset.v; renderMap(); return renderDetail(); }
     if (b.dataset.repl != null) {
+      if (mapClick === 'listen') return Player.chord(repl[+b.dataset.repl].ch); // prévisualisation seule
       pushUndo();
       S.chords[sel] = repl[+b.dataset.repl].ch;
     } else if (b.dataset.next != null) {
+      if (mapClick === 'listen') return Player.chord(next[+b.dataset.next].ch);
       pushUndo();
       S.chords.splice(sel + 1, 0, next[+b.dataset.next].ch);
       sel++;
