@@ -325,12 +325,14 @@
         inBridge = true;
         head = `<div class="sect">${t('grid.bridge', keyName(keyFor(ch)), t('bridge.form.' + (S.bridge.form === 'AABA' ? 'aaba' : 'ab') + '.short'))}</div>`;
       }
-      const oct = ch.oct || 0;
+      // Octave scientifique : la basse du voicing décalée de l'offset propre à l'accord (ch.oct).
+      const v = H.voicing(ch, keyFor(ch));
+      const octLabel = pretty(c.root) + (Math.floor(v.bass / 12) - 1 + (ch.oct || 0));
       return `${head}<button class="card fn-${ch.func}${ch.beats * 2 < L ? ' narrow' : ''}${i === sel ? ' sel' : ''}${i === playingIdx ? ' playing' : ''}"
         style="grid-column: span ${Math.min(2 * L, Math.round(ch.beats * 2))}" data-i="${i}" title="${ch.why}">
         <span class="roman">${ch.roman}</span><span class="name">${pretty(c.name)}</span>
         <span class="mode">${pretty(c.root)} ${scaleName(c)}</span>
-        ${oct ? `<span class="oct">${oct > 0 ? '+' + oct : oct}</span>` : ''}</button>`;
+        <span class="oct">${octLabel}</span></button>`;
     }).join('');
   }
 
@@ -622,22 +624,23 @@
     if (!Nd) return;
     const cur = S.chords[sel];
     const fresh = () => JSON.parse(JSON.stringify(Nd.ch));
+    const curOct = cur ? (cur.oct || 0) : 0;
     if (mapClick === 'insert' && cur) {
       pushUndo();
-      S.chords.splice(sel + 1, 0, Object.assign(fresh(), { beats: meter().L / 2 }));
+      S.chords.splice(sel + 1, 0, Object.assign(fresh(), { beats: meter().L / 2, oct: curOct }));
       sel++;
       mapPin = null;
       changed(true);
     } else if (mapClick === 'replace' && cur) {
       pushUndo();
-      S.chords[sel] = Object.assign(fresh(), { beats: cur.beats });
+      S.chords[sel] = Object.assign(fresh(), { beats: cur.beats, oct: curOct });
       mapPin = null;
       changed(true);
     } else {
       const k = mapData.order.find(i => mapId(S.chords[i]) === id);
       if (k != null) { mapPin = null; select(k, false); } else { mapPin = id; renderMap(); }
     }
-    if (!Player.playing()) Player.chord(Nd.ch);
+    if (!Player.playing()) Player.chord(Object.assign({}, Nd.ch, { oct: curOct }));
   }
 
   function keyboard(c) {
@@ -1957,14 +1960,15 @@
     if (b.parentElement.id === 'instrView') { S.instrView = b.dataset.v; save(); return renderDetail(); }
     if (b.parentElement.id === 'beats') { pushUndo(); S.chords[sel].beats = +b.dataset.v; return changed(true); }
     if (b.parentElement.id === 'oct') { pushUndo(); S.chords[sel].oct = +b.dataset.v; changed(true); if (!Player.playing()) Player.chord(S.chords[sel]); return; }
+    const curOct = S.chords[sel].oct || 0;
     if (b.dataset.repl != null) {
-      if (mapClick === 'listen') return Player.chord(repl[+b.dataset.repl].ch); // prévisualisation seule
+      if (mapClick === 'listen') return Player.chord(Object.assign({}, repl[+b.dataset.repl].ch, { oct: curOct }));
       pushUndo();
-      S.chords[sel] = Object.assign(repl[+b.dataset.repl].ch, { oct: S.chords[sel].oct || 0 });
+      S.chords[sel] = Object.assign(repl[+b.dataset.repl].ch, { oct: curOct });
     } else if (b.dataset.next != null) {
-      if (mapClick === 'listen') return Player.chord(next[+b.dataset.next].ch);
+      if (mapClick === 'listen') return Player.chord(Object.assign({}, next[+b.dataset.next].ch, { oct: curOct }));
       pushUndo();
-      S.chords.splice(sel + 1, 0, next[+b.dataset.next].ch);
+      S.chords.splice(sel + 1, 0, Object.assign(next[+b.dataset.next].ch, { oct: curOct }));
       sel++;
     } else return;
     changed(true);
