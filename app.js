@@ -78,6 +78,13 @@
   let sel = -1, playingIdx = -1, repl = [], next = [];
   const undoStack = [];
 
+  const PRESETS_STORE = 'harmonie.presets';
+  function loadPresets() {
+    try { return JSON.parse(localStorage.getItem(PRESETS_STORE)) || {}; } catch (e) { return {}; }
+  }
+  function savePresets(all) {
+    try { localStorage.setItem(PRESETS_STORE, JSON.stringify(all)); } catch (e) { /* stockage indisponible */ }
+  }
   function load() {
     try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { return {}; }
   }
@@ -1894,6 +1901,50 @@
       () => toast(t('toast.gridCopied')),
       () => window.prompt(t('prompt.copyGrid'), text));
   });
+
+  // Presets : snapshot complet de S (grille + réglages) dans localStorage sous une clé dédiée.
+  function renderPresets() {
+    const all = loadPresets(), sel = $('#presetSel');
+    const current = sel.value;
+    sel.innerHTML = `<option value="">${t('preset.pick')}</option>` +
+      Object.keys(all).sort().map(n => `<option value="${n.replace(/"/g, '&quot;')}">${n}</option>`).join('');
+    if (current && all[current]) sel.value = current;
+    $('#presetDel').disabled = !sel.value;
+  }
+  $('#presetSave').addEventListener('click', () => {
+    const name = (window.prompt(t('preset.promptName'), '') || '').trim();
+    if (!name) return;
+    const all = loadPresets();
+    if (all[name] && !window.confirm(t('preset.overwrite', name))) return;
+    all[name] = JSON.parse(JSON.stringify(S));
+    savePresets(all);
+    renderPresets();
+    $('#presetSel').value = name;
+    $('#presetDel').disabled = false;
+    toast(t('preset.saved', name));
+  });
+  $('#presetSel').addEventListener('change', e => {
+    const name = e.target.value;
+    $('#presetDel').disabled = !name;
+    if (!name) return;
+    const all = loadPresets();
+    if (!all[name]) return;
+    pushUndo();
+    for (const k of Object.keys(S)) delete S[k];
+    Object.assign(S, JSON.parse(JSON.stringify(all[name])));
+    sel = Math.min(S.chords.length - 1, 0);
+    changed(true);
+    toast(t('preset.loaded', name));
+  });
+  $('#presetDel').addEventListener('click', () => {
+    const name = $('#presetSel').value;
+    if (!name || !window.confirm(t('preset.confirmDelete', name))) return;
+    const all = loadPresets();
+    delete all[name];
+    savePresets(all);
+    renderPresets();
+  });
+  renderPresets();
 
   // Panneaux d'instruments : un seul jeu d'écouteurs, l'instrument et le réglage sont lus sur l'élément.
   const partOf = el => el.closest('.part').dataset.part;
