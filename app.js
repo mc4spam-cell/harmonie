@@ -87,6 +87,8 @@
   const key = () => H.makeKey(S.tonic, S.minor);
   const keyFor = ch => H.keyOf(S, ch); // tonalité de l'accord : celle du morceau, ou celle du pont
   const info = ch => H.chordInfo(ch, keyFor(ch));
+  // Centre de voicing : registre global de la partie + éventuel décalage d'octave propre à l'accord (ch.oct).
+  const chordCenter = (ch, reg) => 59 + 7 * (reg || 0) + 12 * (ch.oct || 0);
   // Ce que le moteur harmonique attend : la couleur et la longueur sont celles du panneau Accords.
   const meter = () => H.meterInfo(S.meter);
   const hstate = () => ({ tonic: S.tonic, minor: S.minor, style: S.style, mood: S.mood, meter: S.meter, color: S.parts.chords.color, bars: S.parts.chords.bars, chords: S.chords });
@@ -837,6 +839,8 @@
           <div class="row" style="flex-wrap:wrap">
             <span class="hint">${t('detail.duration')}</span>
             <div class="seg" id="beats">${durations().map(([b, l]) => `<button data-v="${b}" class="${b === ch.beats ? 'on' : ''}">${l}</button>`).join('')}</div>
+            <span class="hint">${t('detail.octave')}</span>
+            <div class="seg" id="oct">${[-2, -1, 0, 1, 2].map(o => `<button data-v="${o}" class="${o === (ch.oct || 0) ? 'on' : ''}">${o > 0 ? '+' + o : o}</button>`).join('')}</div>
             <button id="listen">${t('detail.listen')}</button>
             <button id="del" ${ch.sec !== 'B' && gridChords().length < 2 ? 'disabled' : ''}>${t('detail.delete')}</button>
           </div>
@@ -1421,7 +1425,7 @@
   function stepEvents(q, tl) {
     const e = tl[q], ch = S.chords[e.i], P = pattern(), ev = [];
     const C = S.parts.chords, D2 = S.parts.double, B = S.parts.bass, D = S.parts.drums, M = S.parts.mel;
-    const m = meter(), sw = q % 2 && !m.compound ? P.swing : 0, pos = q % m.L, cp = ownMeter() ? pos : compPos(pos), v = H.voicing(ch, keyFor(ch), 59 + 7 * S.parts.chords.reg);
+    const m = meter(), sw = q % 2 && !m.compound ? P.swing : 0, pos = q % m.L, cp = ownMeter() ? pos : compPos(pos), v = H.voicing(ch, keyFor(ch), chordCenter(ch, S.parts.chords.reg));
     // Nombre de mesures de la section A, calculé paresseusement (une seule fois par tick même si les deux parts le demandent).
     let _barsA = -1;
     const barsA = () => _barsA >= 0 ? _barsA : (_barsA = Math.max(1, Math.round(gridChords().reduce((s, c) => s + c.beats, 0) * 2 / m.L)));
@@ -1483,7 +1487,7 @@
           if (w === 'second' && bar < half) return;
         }
       }
-      const voi = H.voicing(ch, keyFor(ch), 59 + 7 * (part.reg || 0));
+      const voi = H.voicing(ch, keyFor(ch), chordCenter(ch, part.reg || 0));
       const notes = voicingForAir(voi.notes, part.air || 0);
       const dm = durMul(part);
       if (part.play !== 'style') {
@@ -1645,7 +1649,7 @@
 
     function chord(ch) {
       init();
-      const v = H.voicing(ch, keyFor(ch), 59 + 7 * S.parts.chords.reg), t = ctx.currentTime + .03;
+      const v = H.voicing(ch, keyFor(ch), chordCenter(ch, S.parts.chords.reg)), t = ctx.currentTime + .03;
       if (S.parts.bass.on) note(v.bass, t, 1.3, .9, 'bass', 'bass');
       if (isArp()) arpCycle(v).slice(0, 8).forEach((n, i) => note(n, t + i * .11, .5, .7, 'keys', 'chords'));
       else v.notes.forEach((n, i) => note(n, t + i * .018, 1.3, .7, 'keys', 'chords'));
@@ -1950,10 +1954,11 @@
     if (b.id === 'del') return removeSelected();
     if (b.parentElement.id === 'instrView') { S.instrView = b.dataset.v; save(); return renderDetail(); }
     if (b.parentElement.id === 'beats') { pushUndo(); S.chords[sel].beats = +b.dataset.v; return changed(true); }
+    if (b.parentElement.id === 'oct') { pushUndo(); S.chords[sel].oct = +b.dataset.v; changed(true); if (!Player.playing()) Player.chord(S.chords[sel]); return; }
     if (b.dataset.repl != null) {
       if (mapClick === 'listen') return Player.chord(repl[+b.dataset.repl].ch); // prévisualisation seule
       pushUndo();
-      S.chords[sel] = repl[+b.dataset.repl].ch;
+      S.chords[sel] = Object.assign(repl[+b.dataset.repl].ch, { oct: S.chords[sel].oct || 0 });
     } else if (b.dataset.next != null) {
       if (mapClick === 'listen') return Player.chord(next[+b.dataset.next].ch);
       pushUndo();

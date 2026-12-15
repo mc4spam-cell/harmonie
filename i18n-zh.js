@@ -203,6 +203,7 @@ window.__i18nAdd('zh', {
 
   'detail.notes': '和弦音',
   'detail.mode': '推荐调式',
+  'detail.octave': '八度',
   'detail.duration': '时长',
   'detail.listen': '聆听',
   'detail.delete': '删除',

@@ -203,6 +203,7 @@ window.__i18nAdd('ru', {
 
   'detail.notes': 'Ноты аккорда',
   'detail.mode': 'Рекомендованный лад',
+  'detail.octave': 'Октава',
   'detail.duration': 'Длительность',
   'detail.listen': 'Слушать',
   'detail.delete': 'Удалить',

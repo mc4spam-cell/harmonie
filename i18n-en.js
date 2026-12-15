@@ -219,6 +219,7 @@ window.__i18nAdd('en', {
   // Détail de l'accord
   'detail.notes': 'Chord notes',
   'detail.mode': 'Recommended mode',
+  'detail.octave': 'Octave',
   'detail.duration': 'Duration',
   'detail.listen': 'Listen',
   'detail.delete': 'Delete',

@@ -203,6 +203,7 @@ window.__i18nAdd('fr', {
 
   'detail.notes': "Notes de l'accord",
   'detail.mode': 'Mode conseillé',
+  'detail.octave': 'Octave',
   'detail.duration': 'Durée',
   'detail.listen': 'Écouter',
   'detail.delete': 'Supprimer',

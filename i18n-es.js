@@ -203,6 +203,7 @@ window.__i18nAdd('es', {
 
   'detail.notes': 'Notas del acorde',
   'detail.mode': 'Modo recomendado',
+  'detail.octave': 'Octava',
   'detail.duration': 'Duración',
   'detail.listen': 'Escuchar',
   'detail.delete': 'Eliminar',

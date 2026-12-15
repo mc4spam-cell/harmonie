@@ -203,6 +203,7 @@ window.__i18nAdd('de', {
 
   'detail.notes': 'Akkordtöne',
   'detail.mode': 'Empfohlener Modus',
+  'detail.octave': 'Oktave',
   'detail.duration': 'Dauer',
   'detail.listen': 'Hören',
   'detail.delete': 'Löschen',
