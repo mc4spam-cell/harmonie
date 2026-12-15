@@ -89,6 +89,16 @@
   const info = ch => H.chordInfo(ch, keyFor(ch));
   // Centre de voicing : registre global de la partie + éventuel décalage d'octave propre à l'accord (ch.oct).
   const chordCenter = (ch, reg) => 59 + 7 * (reg || 0) + 12 * (ch.oct || 0);
+  // Ancrage de la basse aux mêmes bornes que bassLine (dépend de bass.color, bornes 0.1 et 0.9).
+  function bassAnchor(midi) {
+    const c = S.parts.bass.color, ec = Math.max(.1, Math.min(.9, c)), cr = (ec - .1) / .8;
+    const lo = cr <= .5 ? Math.round(28 - 5 * cr * 2) : 23;
+    const hi = cr <= .5 ? 64 : Math.round(64 + 8 * (cr - .5) * 2);
+    let r = midi;
+    while (r > hi) r -= 12;
+    while (r < lo) r += 12;
+    return r;
+  }
   // Ce que le moteur harmonique attend : la couleur et la longueur sont celles du panneau Accords.
   const meter = () => H.meterInfo(S.meter);
   const hstate = () => ({ tonic: S.tonic, minor: S.minor, style: S.style, mood: S.mood, meter: S.meter, color: S.parts.chords.color, bars: S.parts.chords.bars, chords: S.chords });
@@ -325,9 +335,9 @@
         inBridge = true;
         head = `<div class="sect">${t('grid.bridge', keyName(keyFor(ch)), t('bridge.form.' + (S.bridge.form === 'AABA' ? 'aaba' : 'ab') + '.short'))}</div>`;
       }
-      // Octave scientifique : la basse du voicing décalée de l'offset propre à l'accord (ch.oct).
+      // Octave scientifique : la basse ancrée aux bornes pilotées par bass.color (comme le fait bassLine).
       const v = H.voicing(ch, keyFor(ch));
-      const octLabel = pretty(c.root) + (Math.floor(v.bass / 12) - 1 + (ch.oct || 0));
+      const octLabel = pretty(c.root) + (Math.floor(bassAnchor(v.bass + 12 * (ch.oct || 0)) / 12) - 1);
       return `${head}<button class="card fn-${ch.func}${ch.beats * 2 < L ? ' narrow' : ''}${i === sel ? ' sel' : ''}${i === playingIdx ? ' playing' : ''}"
         style="grid-column: span ${Math.min(2 * L, Math.round(ch.beats * 2))}" data-i="${i}" title="${ch.why}">
         <span class="roman">${ch.roman}</span><span class="name">${pretty(c.name)}</span>
@@ -909,7 +919,7 @@
   // ---------- Mélodie et basse écrites ----------
   // Recalculées seulement quand la grille, la tonalité ou leurs réglages changent : elles restent les mêmes d'une boucle à l'autre.
 
-  const gridSig = () => [playOrder().map(i => S.chords[i]).map(c => [c.semis, c.q, c.mode, c.beats, c.up, c.km]), S.tonic, S.minor];
+  const gridSig = () => [playOrder().map(i => S.chords[i]).map(c => [c.semis, c.q, c.mode, c.beats, c.up, c.km, c.oct || 0]), S.tonic, S.minor];
   function cached(cache, sig, make) {
     const k = JSON.stringify(sig);
     if (cache.key !== k) {
@@ -1541,10 +1551,11 @@
       if (C.dens < .33 && !e.start && pos !== m.split) b = null;
       if (b && B.on && !bassWritten()) {
         const d = b[2] * bassDurScale();
-        add('bass', v.bass + (b[0] === '5' ? v.fifth : b[0] === '3' ? v.third : b[0] === '8' ? 12 : 0), sw, d, b[1], 'bass');
+        const bNote = v.bass + (b[0] === '5' ? v.fifth : b[0] === '3' ? v.third : b[0] === '8' ? 12 : 0);
+        add('bass', bassAnchor(bNote + 12 * (ch.oct || 0)), sw, d, b[1], 'bass');
       }
     } else if (e.start && B.on && !bassWritten()) {
-      add('bass', v.bass, 0, Math.min(ch.beats, 4) * 2 * .95, .9, 'bass');
+      add('bass', bassAnchor(v.bass + 12 * (ch.oct || 0)), 0, Math.min(ch.beats, 4) * 2 * .95, .9, 'bass');
     }
     return inBreakBeat ? ev.filter(x => x.track !== 'drums' && x.track !== 'bass') : ev;
   }
@@ -1655,7 +1666,7 @@
     function chord(ch) {
       init();
       const v = H.voicing(ch, keyFor(ch), chordCenter(ch, S.parts.chords.reg)), t = ctx.currentTime + .03;
-      if (S.parts.bass.on) note(v.bass, t, 1.3, .9, 'bass', 'bass');
+      if (S.parts.bass.on) note(bassAnchor(v.bass + 12 * (ch.oct || 0)), t, 1.3, .9, 'bass', 'bass');
       if (isArp()) arpCycle(v).slice(0, 8).forEach((n, i) => note(n, t + i * .11, .5, .7, 'keys', 'chords'));
       else v.notes.forEach((n, i) => note(n, t + i * .018, 1.3, .7, 'keys', 'chords'));
     }
