@@ -84,8 +84,9 @@
   .transport { display: flex; gap: 8px; margin: 16px 0; flex-wrap: wrap; align-items: center; }
   .spacer { flex: 1; }
 
-  .grid { display: grid; grid-template-columns: repeat(var(--cols, 32), 1fr); gap: 6px; } /* une colonne par croche, quatre mesures par ligne */
+  .grid { display: grid; grid-template-columns: repeat(var(--cols, 32), 1fr); gap: 6px; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; } /* une colonne par croche, quatre mesures par ligne */
   .zhead { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+  .zhead #clickMode { margin-left: auto; }
   .zhead h2 { margin: 0; }
   .zhead .seg button { padding: 4px 12px; font-size: 13px; }
   [hidden] { display: none !important; }
@@ -238,8 +239,7 @@
   .legend .l-root::before { background: var(--D); } .legend .l-ct::before { background: var(--accent); }
   .legend .l-st::before { border: 2px solid var(--T); width: 6px; height: 6px; }
 
-  .d-sug-head { display: flex; justify-content: flex-end; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
-  .d-sug { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 10px; }
+  .d-sug { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
   .group { margin-bottom: 10px; }
   .group .gl { font-size: 12px; color: var(--muted); margin-bottom: 5px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -514,7 +514,8 @@
 
   <section class="zone" aria-labelledby="zGrid">
     <div class="zhead"><h2 id="zGrid" data-i18n="zone.song">Song</h2>
-      <div class="seg" id="view"><button data-v="grid" data-i18n="view.grid">Grid</button><button data-v="disc" data-i18n="view.disc">Disc</button><button data-v="map" data-i18n="view.map">Map</button></div></div>
+      <div class="seg" id="view"><button data-v="grid" data-i18n="view.grid">Grid</button><button data-v="disc" data-i18n="view.disc">Disc</button><button data-v="map" data-i18n="view.map">Map</button></div>
+      <div class="seg" id="clickMode" data-i18n-attr="title:map.click.title"><button data-v="listen" data-i18n="map.click.listen">Listen</button><button data-v="insert" data-i18n="map.click.insert">Insert after</button><button data-v="replace" data-i18n="map.click.replace">Replace</button></div></div>
     <div id="grid" class="grid"></div>
     <div id="disc" class="disc" hidden></div>
     <div id="map" class="map" hidden></div>

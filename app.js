@@ -575,7 +575,6 @@
         ${hasB ? `<div class="seg" id="mapSec"><button data-v="A" class="${L.section === 'A' ? 'on' : ''}">${t('map.gridA')}</button><button data-v="B" class="${L.section === 'B' ? 'on' : ''}">${t('map.bridgeB')}</button></div>` : ''}
         <span class="hint">${keyName(k)} · ${H.STYLES[S.style].label}</span>
         <span class="spacer"></span>
-        <div class="seg" id="mapClick" title="${t('map.click.title')}">${['listen', 'insert', 'replace'].map(v => `<button data-v="${v}" class="${mapClick === v ? 'on' : ''}">${t('map.click.' + v)}</button>`).join('')}</div>
         <button id="mapAll" class="toggle${mapAll ? ' on' : ''}" title="${t('map.allTransitions.title')}">${t('map.allTransitions')}</button>
       </div>
       <div class="map-wrap">
@@ -850,9 +849,6 @@
           <div class="modeline">${pretty(c.root)} ${scaleName(c)}</div>
           <div class="notes">${c.scaleNotes.map(pretty).join('  ')}</div>
         </div>
-      </div>
-      <div class="d-sug-head">
-        <div class="seg" id="sugClick" title="${t('map.click.title')}">${['listen', 'insert', 'replace'].map(v => `<button data-v="${v}" class="${mapClick === v ? 'on' : ''}">${t('map.click.' + v)}</button>`).join('')}</div>
       </div>
       <div class="d-sug">
         <div><h4>${t('detail.replaceBy')}</h4>${groups(repl, 'group', replOrder, 'repl', replLabel) || `<p class="hint">${t('detail.noAlternative')}</p>`}</div>
@@ -1912,6 +1908,15 @@
     renderDisc();
     renderMap();
   });
+  $('#clickMode').addEventListener('click', e => {
+    if (!e.target.dataset.v) return;
+    mapClick = e.target.dataset.v;
+    syncClickMode();
+    renderMap();
+  });
+  function syncClickMode() {
+    for (const b of $('#clickMode').children) b.classList.toggle('on', b.dataset.v === mapClick);
+  }
   $('#disc').addEventListener('click', e => {
     const node = e.target.closest('.node');
     if (node) select(+node.dataset.i, true);
@@ -1922,7 +1927,6 @@
     const b = e.target.closest('button');
     if (!b) return;
     if (b.id === 'mapAll') { mapAll = !mapAll; return renderMap(); }
-    if (b.parentElement.id === 'mapClick') { mapClick = b.dataset.v; return renderMap(); }
     if (b.parentElement.id === 'mapSec') {
       const i = S.chords.findIndex(c => secOf(c) === b.dataset.v);
       if (i >= 0) { mapPin = null; select(i, false); }
@@ -1946,7 +1950,6 @@
     if (b.id === 'del') return removeSelected();
     if (b.parentElement.id === 'instrView') { S.instrView = b.dataset.v; save(); return renderDetail(); }
     if (b.parentElement.id === 'beats') { pushUndo(); S.chords[sel].beats = +b.dataset.v; return changed(true); }
-    if (b.parentElement.id === 'sugClick') { mapClick = b.dataset.v; renderMap(); return renderDetail(); }
     if (b.dataset.repl != null) {
       if (mapClick === 'listen') return Player.chord(repl[+b.dataset.repl].ch); // prévisualisation seule
       pushUndo();
@@ -1996,5 +1999,6 @@
 
   // ---------- Démarrage ----------
 
+  syncClickMode();
   if (S.chords.length) { sel = 0; changed(true); } else generate();
 })();
