@@ -27,7 +27,10 @@
   S.bridge = Object.assign({ type: 'none', bars: 4, form: 'AB' }, S.bridge);
   if (!H.METERS[S.meter]) S.meter = '4/4'; // signature rythmique
   if (S.meterOwn == null) S.meterOwn = true; // motifs écrits pour la mesure (valse, 6/8, 7/8, 12/8 blues) plutôt que dérivés du 4/4
-  if (!S.instrView) S.instrView = 'piano'; // vue des notes de l'accord : piano, basse ou guitare
+  // Migration : l'ancien sélecteur ne connaissait que piano/bass/guitar, on retombe sur les variantes par défaut.
+  if (!S.instrView) S.instrView = 'piano';
+  else if (S.instrView === 'bass') S.instrView = 'bass4';
+  else if (S.instrView === 'guitar') S.instrView = 'guitar6';
   migrate();
   if (!H.STYLES[S.style]) {
     S.style = { jazz: 'jazz', bossa: 'bossa-nova', rock: 'rock-classique', electro: 'electro', hiphop: 'boom-bap', downtempo: 'downtempo',
@@ -665,8 +668,17 @@
   // ---------- Vues instrument : guitare et basse avec doigtés ----------
   // Doigts de la main gauche : 1 index, 2 majeur, 3 annulaire, 4 auriculaire ; 0 = corde à vide.
 
-  const GUITAR = [40, 45, 50, 55, 59, 64]; // mi la ré sol si mi, du grave à l'aigu
-  const BASS4 = [28, 33, 38, 43];          // mi la ré sol
+  // Accordages standards, du grave à l'aigu. Chaque entrée = MIDI de la corde à vide + nom court affiché.
+  const TUNINGS = {
+    guitar6: { midi: [40, 45, 50, 55, 59, 64], names: ['E', 'A', 'D', 'G', 'B', 'e'] },      // mi la ré sol si mi
+    guitar7: { midi: [35, 40, 45, 50, 55, 59, 64], names: ['B', 'E', 'A', 'D', 'G', 'B', 'e'] }, // si grave mi la ré sol si mi
+    bass4:   { midi: [28, 33, 38, 43], names: ['E', 'A', 'D', 'G'] },                          // mi la ré sol
+    bass5:   { midi: [23, 28, 33, 38, 43], names: ['B', 'E', 'A', 'D', 'G'] },                 // si mi la ré sol
+    uke:     { midi: [55, 60, 64, 69], names: ['G', 'C', 'E', 'A'] },                          // sol do mi la (low-G)
+  };
+  // Alias historique conservé pour un code qui l'utilisait.
+  const GUITAR = TUNINGS.guitar6.midi;
+  const BASS4 = TUNINGS.bass4.midi;
   const PC_NAMES = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
   const shapeCache = new Map();
 
@@ -692,20 +704,21 @@
 
   // Meilleure position de l'accord sur le manche : fondamentale à la basse, cordes jouées sans trou, tierce (ou sus)
   // et septième présentes, écart de quatre cases au plus ; on préfère les positions basses, les cordes à vide et les accords complets.
-  function guitarShape(c, iv) {
-    const id = c.rootPc + ':' + iv.join(',');
+  function guitarShape(c, iv, tuning) {
+    tuning = tuning || GUITAR;
+    const N = tuning.length, id = N + ':' + c.rootPc + ':' + iv.join(',');
     if (shapeCache.has(id)) return shapeCache.get(id);
     const want = new Set(c.pcs), root = c.rootPc, ivm = iv.map(x => x % 12);
     const third = ivm.find(x => x >= 2 && x <= 5), seventh = ivm.find(x => x === 10 || x === 11);
     const ess = [0, third, seventh].filter(x => x != null).map(x => (root + x) % 12);
-    const minStrings = Math.min(4, want.size + 1);
+    const minStrings = Math.min(N <= 4 ? 3 : 4, want.size + 1);
     let best = null, bestScore = -Infinity;
     const evaluate = frets => {
       const sounding = [];
       frets.forEach((f, i) => { if (f >= 0) sounding.push(i); });
       if (sounding.length < minStrings || sounding[sounding.length - 1] - sounding[0] + 1 !== sounding.length) return;
-      if ((GUITAR[sounding[0]] + frets[sounding[0]]) % 12 !== root) return;
-      const got = new Set(sounding.map(i => (GUITAR[i] + frets[i]) % 12));
+      if ((tuning[sounding[0]] + frets[sounding[0]]) % 12 !== root) return;
+      const got = new Set(sounding.map(i => (tuning[i] + frets[i]) % 12));
       if (ess.some(pc => !got.has(pc))) return;
       const fretted = frets.filter(f => f > 0), lo = fretted.length ? Math.min(...fretted) : 0, hi = fretted.length ? Math.max(...fretted) : 0;
       if (hi - lo > 3) return;
@@ -717,14 +730,14 @@
       if (score > bestScore) { bestScore = score; best = { frets: frets.slice(), fingers: fg.fingers, barre: fg.barre }; }
     };
     for (let start = 0; start <= 9; start++) {
-      const opts = GUITAR.map(open => {
+      const opts = tuning.map(open => {
         const o = [-1];
         if (want.has(open % 12)) o.push(0);
         for (let f = Math.max(1, start); f <= start + 3; f++) if (want.has((open + f) % 12)) o.push(f);
         return o;
       });
       const cur = [];
-      const rec = si => { if (si === 6) return evaluate(cur); for (const f of opts[si]) { cur[si] = f; rec(si + 1); } };
+      const rec = si => { if (si === N) return evaluate(cur); for (const f of opts[si]) { cur[si] = f; rec(si + 1); } };
       rec(0);
     }
     shapeCache.set(id, best);
@@ -740,16 +753,18 @@
   const DEGREE = { 0: '1', 1: '♭9', 2: '9', 3: '♭3', 4: '3', 5: '4', 6: '♭5', 7: '5', 8: '♯5', 9: '6', 10: '♭7', 11: '7' };
 
   // Diagramme horizontal, comme pour la basse : mi aigu en haut, mi grave en bas, sillet à gauche.
-  function guitarView(c, iv) {
-    const sh = guitarShape(c, iv);
-    if (!sh) return '<p class="hint">Pas de position confortable trouvée pour cet accord à la guitare.</p>';
+  function guitarView(c, iv, tuningKey) {
+    const T = TUNINGS[tuningKey || 'guitar6'], tun = T.midi, N = tun.length;
+    const sh = guitarShape(c, iv, tun);
+    if (!sh) return `<p class="hint">${t('fretboard.noShape')}</p>`;
     const fretted = sh.frets.filter(f => f > 0), top = fretted.length ? Math.max(...fretted) : 0;
-    const base = top <= 5 ? 1 : Math.min(...fretted), NUT = 40, W = 44, Y = s => 16 + (5 - s) * 20, cx = f => NUT + (f - base + .5) * W;
+    const base = top <= 5 ? 1 : Math.min(...fretted), NUT = 40, W = 44, Y = s => 16 + (N - 1 - s) * 20, cx = f => NUT + (f - base + .5) * W;
+    const height = 16 + (N - 1) * 20 + 30; // place pour le numéro de case en bas
     let g = '';
-    for (let s = 0; s < 6; s++) g += `<line class="string" x1="${NUT}" x2="${NUT + 5 * W}" y1="${Y(s)}" y2="${Y(s)}"/>`;
-    g += `<line class="fret${base === 1 ? ' nut' : ''}" x1="${NUT}" x2="${NUT}" y1="${Y(5)}" y2="${Y(0)}"/>`;
+    for (let s = 0; s < N; s++) g += `<line class="string" x1="${NUT}" x2="${NUT + 5 * W}" y1="${Y(s)}" y2="${Y(s)}"/>`;
+    g += `<line class="fret${base === 1 ? ' nut' : ''}" x1="${NUT}" x2="${NUT}" y1="${Y(N - 1)}" y2="${Y(0)}"/>`;
     for (let k = 1; k <= 5; k++) {
-      g += `<line class="fret" x1="${NUT + k * W}" x2="${NUT + k * W}" y1="${Y(5)}" y2="${Y(0)}"/>`;
+      g += `<line class="fret" x1="${NUT + k * W}" x2="${NUT + k * W}" y1="${Y(N - 1)}" y2="${Y(0)}"/>`;
       g += `<text class="fr" x="${NUT + (k - .5) * W}" y="${Y(0) + 20}">${base + k - 1}</text>`;
     }
     if (sh.barre) {
@@ -757,7 +772,7 @@
       g += `<rect class="barre" x="${cx(sh.barre.fret) - 9}" y="${y1 - 9}" width="18" height="${y2 - y1 + 18}" rx="9"/>`;
     }
     sh.frets.forEach((f, s) => {
-      const pc = (GUITAR[s] + Math.max(0, f)) % 12, deg = DEGREE[(pc - c.rootPc + 12) % 12];
+      const pc = (tun[s] + Math.max(0, f)) % 12, deg = DEGREE[(pc - c.rootPc + 12) % 12];
       if (f < 0) g += `<text class="mark" x="${NUT - 18}" y="${Y(s)}">×</text>`;
       else if (f === 0) g += `<circle class="open${pc === c.rootPc ? ' root' : ''}" cx="${NUT - 18}" cy="${Y(s)}" r="5"><title>${noteName(c, pc)} (${deg}) ${t('fretboard.open')}</title></circle>`;
       else if (!(sh.barre && f === sh.barre.fret && sh.fingers[s] === 1 && s !== sh.barre.to)) {
@@ -765,50 +780,54 @@
       }
       if (f >= 0) g += `<text class="nn" x="${NUT + 5 * W + 16}" y="${Y(s)}">${noteName(c, pc)}</text><text class="dg" x="${NUT + 5 * W + 40}" y="${Y(s)}">${deg}</text>`;
     });
-    for (let s = 0; s < 6; s++) g += `<text class="sn" x="10" y="${Y(s)}">${['E', 'A', 'D', 'G', 'B', 'e'][s]}</text>`;
+    for (let s = 0; s < N; s++) g += `<text class="sn" x="10" y="${Y(s)}">${T.names[s]}</text>`;
     const tab = sh.frets.map(f => (f < 0 ? 'x' : f)).join(' ');
-    return `<div class="fretboard"><svg viewBox="0 0 320 146" class="gtr" role="img" aria-label="${t('fretboard.aria.guitar')}">${g}</svg>
+    return `<div class="fretboard"><svg viewBox="0 0 320 ${height}" class="gtr" role="img" aria-label="${t('fretboard.aria.guitar')}">${g}</svg>
       <div class="fb-info"><div class="tab">${tab}</div></div></div>`;
   }
 
-  // Basse : une case par doigt autour de la fondamentale (sur la corde de mi, ou de la si elle tombe trop haut).
-  function bassView(c, iv) {
-    let s0 = 0, rf = (c.rootPc - 4 + 12) % 12;
-    if (rf > 7) { s0 = 1; rf = (c.rootPc - 9 + 12) % 12; }
-    // accord mineur : fondamentale à l'index (la tierce mineure tombe dans la case) ; sinon au majeur, l'index restant libre pour la tierce
+  // Basse : une case par doigt autour de la fondamentale (sur la corde de mi/si, ou de la plus haute si elle tombe trop haut).
+  function bassView(c, iv, tuningKey) {
+    const T = TUNINGS[tuningKey || 'bass4'], tun = T.midi, N = tun.length;
+    // Choix de la corde d'ancrage : on cherche la plus grave qui met la fondamentale à ≤ 7 cases.
+    let s0 = 0, rf = (c.rootPc - (tun[0] % 12) + 12) % 12;
+    while (rf > 7 && s0 < N - 1) { s0++; rf = (c.rootPc - (tun[s0] % 12) + 12) % 12; }
     const minor3 = iv.some(x => x % 12 === 3) && !iv.some(x => x % 12 === 4);
     const base = Math.max(1, minor3 ? rf : rf - 1), frets = [0, base, base + 1, base + 2, base + 3];
-    const tones = new Set(iv.map(x => (c.rootPc + x) % 12)), X = k => 30 + k * 48, Y = s => 22 + (3 - s) * 24;
+    const tones = new Set(iv.map(x => (c.rootPc + x) % 12)), X = k => 30 + k * 48, Y = s => 22 + (N - 1 - s) * 24;
+    const height = 22 + (N - 1) * 24 + 30;
     let g = '';
-    for (let s = 0; s < 4; s++) g += `<line class="string" x1="${X(0)}" x2="${X(4) + 24}" y1="${Y(s)}" y2="${Y(s)}"/><text class="sn" x="12" y="${Y(s)}">${['E', 'A', 'D', 'G'][s]}</text>`;
-    g += `<line class="fret nut" x1="${X(0) + 24}" x2="${X(0) + 24}" y1="${Y(3)}" y2="${Y(0)}"/>`;
-    for (let k = 1; k <= 4; k++) g += `<line class="fret" x1="${X(k) + 24}" x2="${X(k) + 24}" y1="${Y(3)}" y2="${Y(0)}"/><text class="fr" x="${X(k)}" y="${Y(0) + 22}">${frets[k]}</text>`;
+    for (let s = 0; s < N; s++) g += `<line class="string" x1="${X(0)}" x2="${X(4) + 24}" y1="${Y(s)}" y2="${Y(s)}"/><text class="sn" x="12" y="${Y(s)}">${T.names[s]}</text>`;
+    g += `<line class="fret nut" x1="${X(0) + 24}" x2="${X(0) + 24}" y1="${Y(N - 1)}" y2="${Y(0)}"/>`;
+    for (let k = 1; k <= 4; k++) g += `<line class="fret" x1="${X(k) + 24}" x2="${X(k) + 24}" y1="${Y(N - 1)}" y2="${Y(0)}"/><text class="fr" x="${X(k)}" y="${Y(0) + 22}">${frets[k]}</text>`;
     const order = [];
-    for (let s = 0; s < 4; s++) frets.forEach((f, k) => {
-      if (k === 0 && base > 1) return; // corde à vide seulement en première position
-      const pc = (BASS4[s] + f) % 12;
+    for (let s = 0; s < N; s++) frets.forEach((f, k) => {
+      if (k === 0 && base > 1) return;
+      const pc = (tun[s] + f) % 12;
       if (!tones.has(pc)) return;
       const finger = f === 0 ? 0 : f - base + 1, deg = DEGREE[(pc - c.rootPc + 12) % 12], isRoot = pc === c.rootPc;
       if (s >= s0) order.push({ s, f, deg, isRoot });
       g += `<g class="dot${isRoot ? ' root' : ''}${f === 0 ? ' open' : ''}"><title>${noteName(c, pc)} (${deg}) — ${f === 0 ? t('fretboard.open') : t('fretboard.finger', finger)}</title>
         <circle cx="${X(k)}" cy="${Y(s)}" r="9"/><text x="${X(k)}" y="${Y(s)}">${finger}</text></g>`;
     });
-    // arpège conseillé : depuis la fondamentale, en montant
     const path = order.filter(o => o.s > s0 || (o.s === s0 && o.f >= rf)).sort((a, b) => a.s - b.s || a.f - b.f).slice(0, 5).map(o => o.deg).join(' – ');
-    const strName = s0 ? t('fretboard.string.A') : t('fretboard.string.lowE');
-    return `<div class="fretboard"><svg viewBox="0 0 270 118" class="bass" role="img" aria-label="${t('fretboard.aria.bass')}">${g}</svg>
+    const strName = T.names[s0];
+    return `<div class="fretboard"><svg viewBox="0 0 270 ${height}" class="bass" role="img" aria-label="${t('fretboard.aria.bass')}">${g}</svg>
       <div class="fb-info"><p class="hint">${t('fretboard.oneFinger', base, strName)}</p>
       <p class="hint">${t('fretboard.arp', path)}</p></div></div>`;
   }
 
-  // Sélecteur Piano/Basse/Guitare, renvoyé séparément pour pouvoir l'ancrer à côté du nom de l'accord sur mobile.
+  // Sélecteur Piano/Basse 4/Basse 5/Guitare 6/Guitare 7/Ukulele.
+  const INSTR_VIEWS = ['piano', 'bass4', 'bass5', 'guitar6', 'guitar7', 'uke'];
   function instrumentSelector() {
-    return `<div class="seg" id="instrView">${['piano', 'bass', 'guitar'].map(v =>
+    return `<div class="seg" id="instrView">${INSTR_VIEWS.map(v =>
       `<button data-v="${v}" class="${v === S.instrView ? 'on' : ''}">${t('instr.' + v)}</button>`).join('')}</div>`;
   }
   function instrumentDiagram(c, ch) {
-    const iv = H.Q[ch.q].iv;
-    const view = S.instrView === 'guitar' ? guitarView(c, iv) : S.instrView === 'bass' ? bassView(c, iv) : keyboard(c);
+    const iv = H.Q[ch.q].iv, v = S.instrView;
+    const view = v === 'bass4' || v === 'bass5' ? bassView(c, iv, v)
+      : v === 'guitar6' || v === 'guitar7' || v === 'uke' ? guitarView(c, iv, v)
+      : keyboard(c);
     const legend = S.instrView === 'piano' ? '' : `<div class="legend"><span class="l-root">${t('kb.root')}</span><span class="l-ct">${t('kb.chord')}</span><span class="l-fg">${t('fretboard.legend')}</span></div>`;
     return view + legend;
   }
