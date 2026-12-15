@@ -325,10 +325,12 @@
         inBridge = true;
         head = `<div class="sect">${t('grid.bridge', keyName(keyFor(ch)), t('bridge.form.' + (S.bridge.form === 'AABA' ? 'aaba' : 'ab') + '.short'))}</div>`;
       }
+      const oct = ch.oct || 0;
       return `${head}<button class="card fn-${ch.func}${ch.beats * 2 < L ? ' narrow' : ''}${i === sel ? ' sel' : ''}${i === playingIdx ? ' playing' : ''}"
         style="grid-column: span ${Math.min(2 * L, Math.round(ch.beats * 2))}" data-i="${i}" title="${ch.why}">
         <span class="roman">${ch.roman}</span><span class="name">${pretty(c.name)}</span>
-        <span class="mode">${pretty(c.root)} ${scaleName(c)}</span></button>`;
+        <span class="mode">${pretty(c.root)} ${scaleName(c)}</span>
+        ${oct ? `<span class="oct">${oct > 0 ? '+' + oct : oct}</span>` : ''}</button>`;
     }).join('');
   }
 
