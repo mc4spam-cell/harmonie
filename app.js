@@ -78,13 +78,6 @@
   let sel = -1, playingIdx = -1, repl = [], next = [];
   const undoStack = [];
 
-  const PRESETS_STORE = 'harmonie.presets';
-  function loadPresets() {
-    try { return JSON.parse(localStorage.getItem(PRESETS_STORE)) || {}; } catch (e) { return {}; }
-  }
-  function savePresets(all) {
-    try { localStorage.setItem(PRESETS_STORE, JSON.stringify(all)); } catch (e) { /* stockage indisponible */ }
-  }
   function load() {
     try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { return {}; }
   }
@@ -1902,49 +1895,84 @@
       () => window.prompt(t('prompt.copyGrid'), text));
   });
 
-  // Presets : snapshot complet de S (grille + réglages) dans localStorage sous une clé dédiée.
-  function renderPresets() {
-    const all = loadPresets(), sel = $('#presetSel');
-    const current = sel.value;
-    sel.innerHTML = `<option value="">${t('preset.pick')}</option>` +
-      Object.keys(all).sort().map(n => `<option value="${n.replace(/"/g, '&quot;')}">${n}</option>`).join('');
-    if (current && all[current]) sel.value = current;
-    $('#presetDel').disabled = !sel.value;
+  // Presets : export/import XML sur le disque. Trois sections — général, instruments, grille.
+  // Les textes générés (noms d'accords, explications, nom du morceau) ne sont pas sauvegardés,
+  // ils sont recalculés au chargement par le moteur.
+  const GENERAL_KEYS = ['tonic', 'minor', 'style', 'tempo', 'mood', 'meter', 'meterOwn', 'bright'];
+  const xmlEsc = s => String(s).replace(/[<>&"']/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' }[c]));
+  const xmlAttrs = (obj, skip) => Object.entries(obj)
+    .filter(([k, v]) => !(skip || []).includes(k) && (typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean'))
+    .map(([k, v]) => ` ${k}="${xmlEsc(v)}"`).join('');
+  function presetToXml() {
+    const gen = GENERAL_KEYS.reduce((o, k) => (S[k] !== undefined ? (o[k] = S[k], o) : o), {});
+    let xml = '<?xml version="1.0" encoding="UTF-8"?>\n<harmonie version="1">\n';
+    xml += `  <general${xmlAttrs(gen)}>\n`;
+    if (S.bridge) xml += `    <bridge${xmlAttrs(S.bridge)}/>\n`;
+    xml += '  </general>\n  <instruments>\n';
+    for (const [id, part] of Object.entries(S.parts || {})) {
+      xml += `    <part id="${xmlEsc(id)}"${xmlAttrs(part)}/>\n`;
+    }
+    xml += '  </instruments>\n  <grid>\n';
+    for (const c of S.chords || []) {
+      xml += `    <chord${xmlAttrs(c)}/>\n`;
+    }
+    xml += '  </grid>\n</harmonie>\n';
+    return xml;
+  }
+  function parseAttrs(el, skip) {
+    const o = {};
+    for (const a of el.attributes) {
+      if ((skip || []).includes(a.name)) continue;
+      const v = a.value;
+      o[a.name] = v === 'true' ? true : v === 'false' ? false : v !== '' && !isNaN(+v) ? +v : v;
+    }
+    return o;
+  }
+  function xmlToPreset(xmlStr) {
+    const doc = new DOMParser().parseFromString(xmlStr, 'text/xml');
+    if (doc.querySelector('parsererror')) throw new Error('invalid');
+    const root = doc.querySelector('harmonie');
+    if (!root) throw new Error('unexpected');
+    const gen = root.querySelector(':scope > general');
+    const out = gen ? parseAttrs(gen) : {};
+    const bridgeEl = gen ? gen.querySelector(':scope > bridge') : null;
+    if (bridgeEl) out.bridge = parseAttrs(bridgeEl);
+    const parts = {};
+    for (const p of root.querySelectorAll(':scope > instruments > part')) parts[p.getAttribute('id')] = parseAttrs(p, ['id']);
+    if (Object.keys(parts).length) out.parts = parts;
+    const chords = [];
+    for (const c of root.querySelectorAll(':scope > grid > chord')) chords.push(parseAttrs(c));
+    out.chords = chords;
+    return out;
   }
   $('#presetSave').addEventListener('click', () => {
-    const name = (window.prompt(t('preset.promptName'), '') || '').trim();
+    const name = (window.prompt(t('preset.promptName'), 'harmonie') || '').trim();
     if (!name) return;
-    const all = loadPresets();
-    if (all[name] && !window.confirm(t('preset.overwrite', name))) return;
-    all[name] = JSON.parse(JSON.stringify(S));
-    savePresets(all);
-    renderPresets();
-    $('#presetSel').value = name;
-    $('#presetDel').disabled = false;
-    toast(t('preset.saved', name));
+    const blob = new Blob([presetToXml()], { type: 'application/xml' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${name.replace(/[/\\:*?"<>|]/g, '_')}.xml`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast(t('preset.saved', a.download));
   });
-  $('#presetSel').addEventListener('change', e => {
-    const name = e.target.value;
-    $('#presetDel').disabled = !name;
-    if (!name) return;
-    const all = loadPresets();
-    if (!all[name]) return;
-    pushUndo();
-    for (const k of Object.keys(S)) delete S[k];
-    Object.assign(S, JSON.parse(JSON.stringify(all[name])));
-    sel = Math.min(S.chords.length - 1, 0);
-    changed(true);
-    toast(t('preset.loaded', name));
+  $('#presetLoad').addEventListener('click', () => $('#presetFile').click());
+  $('#presetFile').addEventListener('change', async e => {
+    const file = e.target.files[0];
+    e.target.value = ''; // réinitialise pour pouvoir recharger le même fichier
+    if (!file) return;
+    try {
+      const txt = await file.text();
+      const data = xmlToPreset(txt);
+      pushUndo();
+      Object.assign(S, data);
+      sel = S.chords.length ? 0 : -1;
+      changed(true);
+      toast(t('preset.loaded', file.name));
+    } catch (err) {
+      toast(t('preset.invalid'));
+    }
   });
-  $('#presetDel').addEventListener('click', () => {
-    const name = $('#presetSel').value;
-    if (!name || !window.confirm(t('preset.confirmDelete', name))) return;
-    const all = loadPresets();
-    delete all[name];
-    savePresets(all);
-    renderPresets();
-  });
-  renderPresets();
 
   // Panneaux d'instruments : un seul jeu d'écouteurs, l'instrument et le réglage sont lus sur l'élément.
   const partOf = el => el.closest('.part').dataset.part;
