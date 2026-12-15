@@ -190,7 +190,7 @@
   .d-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 6px; }
   .d-name { font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
   .d-head .d-meta { margin: 0; }
-  .d-head #instrView { margin: 0 0 0 auto; }
+  .d-head #instrView { margin: 0; flex-basis: 100%; justify-content: flex-start; }
   .d-meta { display: flex; gap: 8px; align-items: center; margin: 2px 0 8px; }
   .badge { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--fn); color: var(--fn); }
   .why { margin: 0 0 12px; color: var(--muted); }
@@ -341,7 +341,6 @@
     .d-top { gap: 10px; }
     .d-name { font-size: 22px; }
     .d-head { gap: 6px 10px; margin-bottom: 4px; }
-    .d-head #instrView { margin-left: auto; }
     .d-head #instrView button { padding: 3px 9px; font-size: 11px; }
     .d-meta .badge { font-size: 11px; padding: 1px 7px; }
     .why { margin: 0 0 8px; font-size: 13px; }
@@ -428,7 +427,7 @@
   #langSheet button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
 
   /* adaptations RTL : en-tête et miniplay se retournent (dormant depuis la réduction des langues) */
-  html[dir="rtl"] .d-head #instrView { margin-left: 0; margin-right: auto; }
+  html[dir="rtl"] .d-head #instrView { justify-content: flex-end; }
 
   @media (max-width: 760px) {
     #lang { width: 26px; height: 26px; font-size: 13px; }
