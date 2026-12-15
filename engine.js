@@ -1414,19 +1414,49 @@
     const seed = o.seed >>> 0, variant = o.variant, out = [], home = makeKey(state.tonic, state.minor);
     const color = o.color == null ? .5 : o.color, vari = o.vari || 0;
     const rhythm = o.rhythm && o.rhythm !== 'auto' ? o.rhythm : BASS_NATURAL[variant];
-    const LO = 36, HI = 57;
+    // `color` pilote la plage d'octaves de la basse (bornes extrêmes à 0.1 / 0.9) :
+    //   0.1 → E1..E4, une seule octave autorisée autour de la basse de l'accord ;
+    //   0.5 → B0..E4, ±1 octave ;
+    //   0.9 → B0..C5, large sans contrainte autre que les bornes.
+    const ec = Math.max(.1, Math.min(.9, color)), cr = (ec - .1) / .8;
+    const LO = cr <= .5 ? Math.round(28 - 5 * cr * 2) : 23;
+    const HI = cr <= .5 ? 64 : Math.round(64 + 8 * (cr - .5) * 2);
+    const radius = cr <= .5 ? 6 + 24 * cr : 18 + 48 * (cr - .5);
     const near = (pc, ref) => {
       let best = null;
       for (let m = LO; m <= HI; m++) if (m % 12 === pc && (best == null || Math.abs(m - ref) < Math.abs(best - ref))) best = m;
       return best;
     };
+    // snap une note à l'octave la plus proche qui tienne dans la fenêtre [LO..HI] ∩ [ref±radius].
+    const snap = (m, ref) => {
+      const lo = Math.max(LO, ref - radius), hi = Math.min(HI, ref + radius);
+      let r = m;
+      while (r < lo) r += 12;
+      while (r > hi) r -= 12;
+      if (r >= lo && r <= hi) return r;
+      // la pitch class ne rentre pas dans la fenêtre : octave la plus proche dans les bornes absolues.
+      const pc = ((m % 12) + 12) % 12;
+      let best = null;
+      for (let x = LO; x <= HI; x++) if (x % 12 === pc && (best == null || Math.abs(x - ref) < Math.abs(best - ref))) best = x;
+      return best != null ? best : m;
+    };
+    // Octave demandée pour la basse = celle de l'arpège qui supporte l'accord (v.bass + 12·oct).
+    // Si elle sort des bornes absolues [LO..HI], on la ramène à l'octave la plus proche de même pitch-class dans les bornes :
+    // ex. un accord à F5, color=0.1 (bornes E1..E4) → F3 ; même chose à color=0.5 (B0..E4) ; à color=0.9 (B0..C5) → F4.
+    const anchor = midi => {
+      let r = midi;
+      while (r > HI) r -= 12;
+      while (r < LO) r += 12;
+      return r;
+    };
     const infos = state.chords.map(ch => {
       const key = keyOf(state, ch), v = voicing(ch, key), inf = chordInfo(ch, key);
-      return { root: v.bass, third: v.third, fifth: v.fifth, iv: Q[ch.q].iv, pcs: inf.pcs, scale: inf.scalePcs, len: ch.beats * 4 };
+      return { root: anchor(v.bass + 12 * (ch.oct || 0)), third: v.third, fifth: v.fifth, iv: Q[ch.q].iv, pcs: inf.pcs, scale: inf.scalePcs, len: ch.beats * 4 };
     });
     const mt = meterInfo(state.meter), B16 = mt.B16, pumpAt = new Set(mt.starts16.filter((x, k) => k % 2 === 0));
     const total = infos.reduce((a, c) => a + c.len, 0), N = o.bars > 0 ? o.bars : Math.ceil(total / B16);
-    const pedal = near(home.pc, 43);
+    const fallbackRef = Math.min(HI - 6, Math.max(LO + 6, 43));
+    const pedal = near(home.pc, fallbackRef);
 
     // grosse caisse : une ligne par mesure, demandée une seule fois
     const kickLines = {};
@@ -1477,7 +1507,7 @@
       // walking : une hauteur par temps
       const beatPitch = [];
       if (variant === 'walk') {
-        let cur = near(c.root % 12, prev == null ? 43 : prev);
+        let cur = near(c.root % 12, prev == null ? fallbackRef : prev);
         beatPitch.push(cur);
         const target = near(nx.root % 12, cur);
         for (let k = 1; k < n; k++) {
@@ -1546,7 +1576,7 @@
           else if (variant === 'walk') m = beatPitch[Math.min(n - 1, Math.floor((sl.t - t) / 4 + 1e-6))];
           else if (variant === 'pedal') m = pedal; // la tonique du morceau, quel que soit l'accord
           else if (variant === 'riff') m = degPitch(c, sl.deg || riffDeg(Math.floor(sl.t) % B16));
-          else if (variant === 'line') m = k === 0 ? near(c.root % 12, prev == null ? 43 : prev) : step(cur, lineTarget, j === slots.length - 1 ? 3 : 4);
+          else if (variant === 'line') m = k === 0 ? near(c.root % 12, prev == null ? fallbackRef : prev) : step(cur, lineTarget, j === slots.length - 1 ? 3 : 4);
           else if (variant === 'random') m = c.root + (k ? tones[Math.floor(rng() * tones.length)] : 0);
           else m = c.root;
           k++;
@@ -1565,12 +1595,14 @@
       }
       // variation : notes redoublées (parfois à l'octave) ou écourtées
       for (const nt of notes) {
+        nt.m = snap(nt.m, c.root);
         out.push(nt);
         if (nt.t === t || nt.d < 4 || !Number.isInteger(nt.d) || nt.g || nt.ant) continue;
         const r = rng();
         if (r < vari * .3) {
           nt.d /= 2;
-          out.push({ t: nt.t + nt.d, d: nt.d, m: nt.m + (nt.m + 12 <= HI + 4 && rng() < .4 ? 12 : 0) });
+          const dm = nt.m + (nt.m + 12 <= HI + 4 && rng() < .4 ? 12 : 0);
+          out.push({ t: nt.t + nt.d, d: nt.d, m: snap(dm, c.root) });
         } else if (r < vari * .45) nt.d /= 2;
       }
       t += c.len;
