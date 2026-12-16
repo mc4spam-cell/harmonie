@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ansicht Scheibe — Harmonie-Dokumentation</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="de_index.html">← Zurück zum Index</a>
+
+<h1>Ansicht Scheibe</h1>
+<p class="lede">Die <strong>Scheibe</strong> ordnet die Akkorde des Stücks auf dem Quintenzirkel an. Auf einen Blick sieht man, ob das Raster nahe an der Tonart bleibt oder sich von ihr entfernt, welche Akkorde dominieren und wie sie aufeinander folgen. Es ist eine Analyseansicht, nützlich, um ein Raster zu verstehen oder zwei Ziehungen zu vergleichen.</p>
+
+<h2>Überblick über die Oberfläche</h2>
+<figure>
+  <img src="screenshots/de/disc.png" alt="Ansicht Scheibe: Quintenzirkel mit den Akkorden des Stücks und Informationsfeld rechts">
+  <figcaption>Die Ansicht Scheibe eines Jazz-Rasters in C-Dur mit einer Brücke in A-Moll.</figcaption>
+</figure>
+
+<h2>Funktionen und Bedienelemente</h2>
+
+<h3>Der Kreis</h3>
+<ul>
+  <li>Die <strong>Tonika steht oben</strong>; die Positionen sind im Abstand einer Quinte (30°) angeordnet, daher klingen zwei benachbarte Akkorde auf der Scheibe für das Ohr nah beieinander.</li>
+  <li><strong>Äußerer Ring</strong>: Dur-Akkorde und Dominanten. <strong>Innerer Ring</strong>: Moll-, halbverminderte und verminderte Akkorde, neben ihrer Dur-Paralleltonart platziert (Am unter C, Em unter G).</li>
+  <li>Der <strong>getönte Sektor</strong> umfasst I, IV, V und ihre Parallelen: er ist das Herz der Tonart. Ein Akkord außerhalb dieses Sektors ist ein Lehnakkord oder eine Modulation.</li>
+  <li>Die <strong>Größe jedes Punktes</strong> wächst mit der Zeit, die auf diesem Akkord verbracht wird: je größer, desto länger verweilt man dort.</li>
+  <li>Die Farbe der Umrandung folgt der Funktion (<span class="T">Tonika</span>, <span class="SD">Subdominante</span>, <span class="D">Dominante</span>); eine gepunktete Umrandung kennzeichnet einen Akkord der Brücke.</li>
+  <li><strong>Pfeile</strong>: die Übergänge in der Spielreihenfolge, einschließlich der Rückkehr zum Anfang. Ihre Stärke wächst mit der Anzahl der Durchgänge; sie sind gepunktet, wenn sie über die Brücke laufen.</li>
+</ul>
+<p><strong>Klick auf einen Punkt</strong>: wählt den ersten Akkord an dieser Position aus, spielt ihn und öffnet sein Detailfenster (siehe <a href="de_grid.html">Raster und Detail eines Akkords</a>).</p>
+
+<h3>Das Informationsfeld</h3>
+<table>
+  <tr><th>Information</th><th>Lesart</th></tr>
+  <tr><td>Tonart (C-Dur)</td><td>Die Haupttonart des Stücks.</td></tr>
+  <tr><td>Stil · Tempo · Brücke</td><td>Erinnerung an Stil, Tempo und Tonart der Brücke, falls vorhanden.</td></tr>
+  <tr><td>Dreifarbige Leiste</td><td>Verteilung der Zeit auf Tonika, Subdominante und Dominante in Prozent. Ein sehr „tonikales“ Raster wirkt stabil; viel Dominante erzeugt Spannung.</td></tr>
+  <tr><td>Zähler</td><td>Anzahl der verschiedenen Akkorde, der auf der Scheibe belegten Positionen und der Sekundärdominanten bzw. Durchgangsakkorde.</td></tr>
+</table>
+
+<h2>Modale Fenster</h2>
+<p>Die Ansicht Scheibe öffnet kein Fenster.</p>
+
+<h2>Anwendungsbeispiele</h2>
+<div class="example" data-label="Die Kühnheit eines Rasters messen">
+<p>Vergleichen Sie ein erzeugtes Raster mit einer Farbe von Akkorde 1 auf 10 und einem anderen auf 90: das zweite belegt mehr Positionen, verlässt den getönten Sektor häufiger und zählt mehr Sekundärdominanten.</p>
+</div>
+<div class="example" data-label="Die Wirkung einer Brücke sehen">
+<p>Fügen Sie eine Brücke mit <span class="ui">Dominant-Tonart</span> hinzu: Es erscheinen neue gepunktete Punkte eine Quinte weiter, und gepunktete Pfeile verbinden das Raster mit der Brücke.</p>
+</div>
+
+<footer>Dokumentation erstellt am 16. Dezember 2026 · Harmonie</footer>
+</main>
+</body>
+</html>

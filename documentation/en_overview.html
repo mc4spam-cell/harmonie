@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started — Harmonie Documentation</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="en_index.html">← Back to Documentation Index</a>
+
+<h1>Getting started</h1>
+<p class="lede">Harmonie generates a complete chord sequence, with its modes, a bass, a melody and drums, from a few choices: a style, a key, a meter, a mood. You listen to the result, retouch it chord by chord, then save it or export it as MIDI to a music software.</p>
+<p>This page is for anyone discovering the application: a composer stuck for an idea, a musician who wants accompaniment to practise with, a student who wants to understand why a chord "sounds" right. It presents the layout of the screen and a first complete walkthrough. No sign-up is needed: the application runs entirely in the browser.</p>
+
+<h2>Interface overview</h2>
+<figure>
+  <img src="screenshots/en/overview.png" alt="Main screen of Harmonie: header, General area, instrument panels and action bar at the bottom">
+  <figcaption>The main screen, as it appears on opening (1440 px wide).</figcaption>
+</figure>
+<p>The screen is read from top to bottom, in the order you work:</p>
+<table>
+  <tr><th>Area</th><th>Role</th><th>Detailed page</th></tr>
+  <tr><td>Header</td><td>Application name, the <span class="ui">i</span> button (shortcuts and information) and the language flag.</td><td><a href="en_help-language.html">Help and languages</a></td></tr>
+  <tr><td><strong>General</strong></td><td>The settings that concern the whole piece: family and style, key, meter, tempo, mood, brightness, bridge.</td><td><a href="en_general.html">General area</a></td></tr>
+  <tr><td><strong>Instruments</strong></td><td>Five panels (Chords 1, Chords 2, Bass, Melody, Drums) with the same groups of settings.</td><td><a href="en_instruments.html">Instruments</a></td></tr>
+  <tr><td><strong>Song</strong></td><td>The result, under four views to choose from: Grid, Disc, Map, Score. Below the view, the detail panel of the selected chord.</td><td><a href="en_grid.html">Grid</a>, <a href="en_disc.html">Disc</a>, <a href="en_map.html">Map</a>, <a href="en_score.html">Score</a></td></tr>
+  <tr><td>Action bar (at the bottom, always visible)</td><td><span class="ui">▶ Play</span>, <span class="ui">Save preset</span>, <span class="ui">Import</span>, <span class="ui">Export</span>.</td><td><a href="en_transport.html">Listen, save, export</a></td></tr>
+</table>
+
+<h2>Functions and controls</h2>
+<h3>What the application does for you</h3>
+<p>Harmonie applies rules of music theory (and not statistics on existing pieces): it chooses degrees (I, ii, IV, V, vi, borrowed chords…), enriches them (secondary dominants, passing chords) and assigns to each chord a suggested mode for improvising or writing a melody. Each displayed chord carries its function, identified by a colour that stays constant throughout the application:</p>
+<table>
+  <tr><th>Colour</th><th>Function</th><th>What the ear perceives</th></tr>
+  <tr><td class="T">Blue-green</td><td>Tonic (T)</td><td>Rest, the point of arrival.</td></tr>
+  <tr><td class="SD">Amber</td><td>Subdominant (SD)</td><td>The departure, moving away.</td></tr>
+  <tr><td class="D">Coral</td><td>Dominant (D)</td><td>Tension, calling for resolution.</td></tr>
+</table>
+
+<h3>Generate, then retouch</h3>
+<p>The working principle is always the same: you <strong>generate</strong> a complete grid, then you <strong>retouch</strong> it. The <span class="ui">↻ Regenerate</span> and <span class="ui">↻ Regenerate all</span> buttons make a new draw; the <span class="ui">Undo</span> button (or <kbd>⌘Z</kbd> / <kbd>Ctrl+Z</kbd>) goes back if the new draw is less pleasing.</p>
+<p>Some settings produce a new grid (style, mode, meter, mood, grid length), others only change the rendering of the existing grid (key, tempo, volume, brightness…). Each page of this documentation specifies on which side each setting lies.</p>
+
+<h3>Where your data is kept</h3>
+<p>The whole state of your work (settings, grid, displayed view, language) is saved automatically in the browser, at every change. When you reopen the page in the same browser, you find your piece as you left it. Nothing is sent to a server, and nothing is shared between devices: to carry a piece, use <span class="ui">Save preset</span> then <span class="ui">Import</span> (see <a href="en_transport.html">Listen, save, export</a>).</p>
+<div class="warning" data-label="Warning">Clearing the site's data in the browser erases the current piece. Save a file beforehand if you care about your work.</div>
+
+<h3>On a narrow screen</h3>
+<p>On a phone (width of 760 px or less), the interface switches to tabs: <em>General</em>, <em>Instruments</em>, <em>Grid</em>, <em>Map</em>, <em>Disc</em>, <em>Score</em>, with an action bar at the bottom offering playback and a new draw. The functions are the same as on a computer.</p>
+
+<h2>Modal windows</h2>
+<p>The main screen opens only two windows: the keyboard shortcuts window (<span class="ui">i</span> button) and the language choice (flag). They are described in <a href="en_help-language.html">Help and languages</a>. The <span class="ui">Save preset</span> and <span class="ui">Import</span> buttons open the browser's file dialogs, described in <a href="en_transport.html">Listen, save, export</a>.</p>
+
+<h2>Usage examples</h2>
+<div class="example" data-label="Example 1 — A melancholic bossa grid in 2 minutes">
+<ol>
+  <li>In <strong>Family</strong>, choose <span class="ui">World music</span>, then a style (for example <span class="ui">Bossa nova</span>).</li>
+  <li>In <strong>Mood</strong>, choose <span class="ui">Melancholic</span>: the mode switches to minor, the tempo slows down, the brightness drops and a new grid is generated.</li>
+  <li>Press <span class="ui">▶ Play</span> (or <kbd>Space</kbd>). The grid loops.</li>
+  <li>A chord doesn't suit you? Click it in the grid, then choose a replacement under <strong>Replace with</strong>.</li>
+</ol>
+</div>
+<div class="example" data-label="Example 2 — An accompaniment to work on a piece">
+<p>Choose the style and the key of the piece you are working on, mute the <strong>Melody</strong> (switch on the panel, or the <kbd>M</kbd> key) to leave room for your instrument, set the <strong>Tempo</strong> slower than the original, then start playback. The detail panel indicates for each chord the mode to use for improvising.</p>
+</div>
+<div class="example" data-label="Example 3 — From the browser to the music software">
+<p>Once the grid is satisfactory, click <span class="ui">Export</span>: a MIDI file is downloaded, with one track per instrument and the name of each chord as a marker. Open it in your software (Ableton Live, Logic, GarageBand, MuseScore…) to change the sounds and arrange.</p>
+</div>
+
+<footer>Documentation generated on December 16, 2026 · Harmonie</footer>
+</main>
+</body>
+</html>

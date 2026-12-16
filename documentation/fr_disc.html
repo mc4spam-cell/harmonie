@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vue Disque — Documentation Harmonie</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="fr_index.html">← Retour à l'index</a>
+
+<h1>Vue Disque</h1>
+<p class="lede">Le <strong>Disque</strong> place les accords du morceau sur le cycle des quintes. D'un coup d'œil, on voit si la grille reste près de la tonalité ou s'en éloigne, quels accords dominent et comment ils s'enchaînent. C'est une vue d'analyse, utile pour comprendre une grille ou comparer deux tirages.</p>
+
+<h2>Vue d'ensemble de l'interface</h2>
+<figure>
+  <img src="screenshots/fr/disc.png" alt="Vue Disque : cycle des quintes avec les accords du morceau et panneau d'informations à droite">
+  <figcaption>La vue Disque d'une grille Jazz en Do majeur avec un pont en La mineur.</figcaption>
+</figure>
+
+<h2>Fonctions et contrôles</h2>
+
+<h3>Le cercle</h3>
+<ul>
+  <li>La <strong>tonique est en haut</strong> ; les positions sont espacées d'une quinte (30°), donc deux accords voisins sur le disque sont proches à l'oreille.</li>
+  <li><strong>Anneau extérieur</strong> : accords majeurs et dominantes. <strong>Anneau intérieur</strong> : accords mineurs, demi-diminués et diminués, placés à côté de leur relatif majeur (Am sous C, Em sous G).</li>
+  <li>Le <strong>secteur teinté</strong> réunit I, IV, V et leurs relatifs : c'est le cœur de la tonalité. Un accord hors de ce secteur est un emprunt ou une modulation.</li>
+  <li>La <strong>taille de chaque point</strong> grandit avec le temps passé sur cet accord : plus il est gros, plus on y reste.</li>
+  <li>La couleur du contour suit la fonction (<span class="T">tonique</span>, <span class="SD">sous-dominante</span>, <span class="D">dominante</span>) ; un contour pointillé signale un accord du pont.</li>
+  <li><strong>Flèches</strong> : les enchaînements dans l'ordre de jeu, retour au début compris. Leur épaisseur grandit avec le nombre de passages ; elles sont en pointillés quand elles passent par le pont.</li>
+</ul>
+<p><strong>Clic sur un point</strong> : sélectionne le premier accord à cette position, le joue et ouvre son panneau de détail (voir <a href="fr_grid.html">Grille et détail d'un accord</a>).</p>
+
+<h3>Le panneau d'informations</h3>
+<table>
+  <tr><th>Information</th><th>Lecture</th></tr>
+  <tr><td>Tonalité (C majeur)</td><td>La tonalité principale du morceau.</td></tr>
+  <tr><td>Style · tempo · pont</td><td>Rappel du style, du tempo et de la tonalité du pont s'il existe.</td></tr>
+  <tr><td>Barre tricolore</td><td>Répartition du temps entre tonique, sous-dominante et dominante, en pourcentage. Une grille très « tonique » est stable ; beaucoup de dominante crée de la tension.</td></tr>
+  <tr><td>Compteurs</td><td>Nombre d'accords distincts, de positions occupées sur le disque, et de dominantes secondaires ou accords de passage.</td></tr>
+</table>
+
+<h2>Fenêtres modales</h2>
+<p>La vue Disque n'ouvre aucune fenêtre.</p>
+
+<h2>Exemples d'utilisation</h2>
+<div class="example" data-label="Mesurer l'audace d'une grille">
+<p>Comparez une grille générée avec une Couleur d'Accords 1 à 10 et une autre à 90 : la seconde occupe plus de positions, sort davantage du secteur teinté et compte plus de dominantes secondaires.</p>
+</div>
+<div class="example" data-label="Voir l'effet d'un pont">
+<p>Ajoutez un pont <span class="ui">Ton de la dominante</span> : de nouveaux points pointillés apparaissent une quinte plus loin, et des flèches pointillées relient la grille au pont.</p>
+</div>
+
+<footer>Documentation générée le 16 décembre 2026 · Harmonie</footer>
+</main>
+</body>
+</html>

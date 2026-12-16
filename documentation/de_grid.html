@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raster und Detail eines Akkords — Dokumentation Harmonie</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="de_index.html">← Zurück zum Index</a>
+
+<h1>Raster und Detail eines Akkords</h1>
+<p class="lede">Die Ansicht <strong>Raster</strong> im Bereich Stück zeigt die Akkorde in der Reihenfolge, in der sie gespielt werden. Ein Klick auf einen Akkord öffnet seinen <strong>Detailbereich</strong>: seine Töne, sein Griffbild für Klavier, Bass oder Gitarre, den empfohlenen Modus und vor allem die Akkorde, die ihn ersetzen oder ihm folgen können. Es ist das wichtigste Werkzeug zur Überarbeitung.</p>
+
+<h2>Überblick über die Oberfläche</h2>
+<figure>
+  <img src="screenshots/de/grid.png" alt="Bereich Stück in der Ansicht Raster: Abschnitte A und Brücke, Akkord Em7 ausgewählt, Detailbereich darunter">
+  <figcaption>Die Ansicht Raster, mit der dritten Karte (Em7) ausgewählt und ihrem Detailbereich.</figcaption>
+</figure>
+
+<h2>Funktionen und Bedienelemente</h2>
+
+<h3>Ansichtswahl und Klickmodus</h3>
+<p>Oben im Bereich Stück wechselt die Auswahl <span class="ui">Raster</span> · <span class="ui">Scheibe</span> · <span class="ui">Karte</span> · <span class="ui">Noten</span> die Darstellung desselben Stücks; die gewählte Ansicht wird gespeichert. Rechts legt <span class="ui">Hören</span> · <span class="ui">Danach einfügen</span> · <span class="ui">Ersetzen</span> fest, was ein Klick auf einen Akkord der <a href="de_map.html">Karte</a> bewirkt.</p>
+
+<h3>Die Akkordkarten</h3>
+<p>Eine Karte pro Akkord, in Spalten proportional zu seiner Dauer (ein halber Takt nimmt eine halbe Breite ein). Jede Karte zeigt:</p>
+<ul>
+  <li>oben links die <strong>römische Bezifferung</strong> (I, iii, V/iii, ♭VII…), also die Stellung des Akkords in der Tonart;</li>
+  <li>in der Mitte den <strong>Akkordnamen</strong> (Cmaj9, B7♭13…);</li>
+  <li>darunter den <strong>empfohlenen Modus</strong> (C ionisch, E phrygisch…);</li>
+  <li>oben rechts die <strong>Basstonnote und ihre Oktave</strong> (C3, B2…);</li>
+  <li>einen farbigen Streifen links: <span class="T">Tonika</span>, <span class="SD">Subdominante</span> oder <span class="D">Dominante</span>.</li>
+</ul>
+<p>Die Überschriften « A · C-Dur » und « Brücke (B) · A-Moll · Form A B » trennen das Raster von der Brücke. Beim Überfahren einer Karte zeigt eine Sprechblase die harmonische Begründung des Akkords (zum Beispiel « Dominante secondaire — crée une tension qui se résout sur iii »). Während der Wiedergabe wird die gerade gespielte Karte hervorgehoben.</p>
+<p><strong>Klick auf eine Karte</strong>: wählt den Akkord aus (bernsteinfarbener Umriss), spielt ihn ab und öffnet seinen Detailbereich. Die Pfeiltasten <kbd>←</kbd> <kbd>→</kbd> wechseln zum vorherigen oder nächsten Akkord; <kbd>Entf</kbd> oder <kbd>⌫</kbd> entfernt ihn.</p>
+
+<h3>Detailbereich: Kopf und Einstellungen des Akkords</h3>
+<figure>
+  <img src="screenshots/de/grid-detail.png" alt="Detailbereich von Em7: Klavieransicht, Dauer, Oktave, Hören, Löschen, Akkordtöne, empfohlener Modus, Ersetzen durch, Weiter mit">
+  <figcaption>Der Detailbereich des Akkords Em7.</figcaption>
+</figure>
+<table>
+  <tr><th>Element</th><th>Rolle und Wirkung</th></tr>
+  <tr><td>Name, Bezifferung, Funktion</td><td>Erinnerung an den ausgewählten Akkord (Em7 · iii · Tonika), gefolgt von seiner harmonischen Erklärung.</td></tr>
+  <tr><td><span class="ui">Klavier</span> · <span class="ui">Bass 4</span> · <span class="ui">Bass 5</span> · <span class="ui">Gitarre 6</span> · <span class="ui">Gitarre 7</span> · <span class="ui">Ukulele</span></td><td>Instrument des Schemas rechts. Die Wahl wird gespeichert und mit der Ansicht Noten geteilt.</td></tr>
+  <tr><td>Dauer</td><td><em>Halber Takt</em> (oder <em>Taktanfang</em>, wenn sich der Takt nicht in zwei gleiche Hälften teilt), <em>1 Takt</em>, <em>2 Takte</em>. Ändert nur die Dauer dieses Akkords, ohne neu zu generieren.</td></tr>
+  <tr><td>Oktave</td><td>−2 bis +2: verschiebt diesen Akkord (und seinen Bass) um eine oder zwei Oktaven, um einen Lagensprung zu vermeiden oder einen Kontrast zu schaffen.</td></tr>
+  <tr><td><span class="ui">Hören</span></td><td>Spielt den Akkord allein, mit seinem Bass, gemäß den Einstellungen von Akkorde 1.</td></tr>
+  <tr><td><span class="ui">Löschen</span></td><td>Entfernt den Akkord aus dem Raster. Ausgegraut, wenn das Raster nur noch einen Akkord zählt. Rückgängig zu machen.</td></tr>
+</table>
+
+<h3>Akkordtöne und empfohlener Modus</h3>
+<p><strong>Akkordtöne</strong>: die Töne, geschrieben in der Schreibweise der Tonart (E G B D). Das Schema platziert sie auf dem gewählten Instrument, mit drei Markierungen: <span class="D">Grundton</span>, <span class="SD">Akkordtöne</span>, <span class="T">○ Modustöne</span> (am Klavier).</p>
+<p><strong>Empfohlener Modus</strong>: die Tonleiter, die über diesem Akkord zum Improvisieren oder Schreiben einer Melodie verwendet wird, mit ihren Tönen (E phrygisch: E F G A B C D).</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px">
+<figure>
+  <img src="screenshots/de/grid-detail-guitar.png" alt="Detail des Akkords in der Ansicht Gitarre 6: Diagramm des Griffbretts und Tabulatur">
+  <figcaption>Ansicht <span class="ui">Gitarre 6</span>: horizontales Diagramm (Bund links, hohe Saite oben), nummerierte Finger, Tabulatur darunter.</figcaption>
+</figure>
+<figure>
+  <img src="screenshots/de/grid-detail-bass.png" alt="Detail des Akkords in der Ansicht Bass 4">
+  <figcaption>Ansicht <span class="ui">Bass 4</span>: Lage des Akkords auf dem Bassgriffbrett und empfohlenes Arpeggio.</figcaption>
+</figure>
+</div>
+<p>Griffkonventionen: Ziffern 1 bis 4 = Zeigefinger, Mittelfinger, Ringfinger, kleiner Finger; 0 oder ○ = leere Saite; × = abgedämpfte Saite. Jeder Ton ist mit seiner Stufe angegeben (1, ♭3, 5, ♭7…). Die Gitarre sucht eine spielbare Lage: Grundton im Bass, Terz und Septime vorhanden, Abstand von höchstens drei Bünden, bei Bedarf mit Barré.</p>
+
+<h3>Ersetzen durch</h3>
+<p>Alternativen mit gleicher Dauer wie der ausgewählte Akkord, in Familien gruppiert. Ein Klick ersetzt den Akkord (rückgängig zu machen) und spielt ihn ab.</p>
+<table>
+  <tr><th>Gruppe</th><th>Inhalt</th><th>Wann verwenden</th></tr>
+  <tr><td>Andere Farbe</td><td>Dieselbe Stufe mit einer anderen Qualität (C6, Cmaj7, C6/9, Cmaj13…).</td><td>Funktion und Bass behalten, den Klang ändern.</td></tr>
+  <tr><td>Gleiche Funktion</td><td>Andere Stufen gleicher Funktion (für Em7: Cmaj9, Am11, E♭maj13).</td><td>Den Akkord wechseln, ohne die Fortschreitung zu brechen.</td></tr>
+  <tr><td>Zum nächsten Akkord</td><td>Akkorde, die den folgenden Akkord vorbereiten: Zwischendominante (V/vi), Tritonus-Substitution (subV/vi), verminderter Durchgangsakkord (vii°/vi), relatives ii (ii/vi).</td><td>Eine Spannung erzeugen, die zum folgenden Akkord führt.</td></tr>
+</table>
+<p>Ohne passende Alternative zeigt der Bereich « Keine offensichtliche Alternative an dieser Stelle. »</p>
+
+<h3>Weiter mit</h3>
+<p>Höchstens 12 Akkorde, die dem ausgewählten Akkord folgen können, eingeteilt in drei Stufen nach ihrer Wahrscheinlichkeit im gewählten Stil, in der Stimmung und der Farbe:</p>
+<table>
+  <tr><th>Stufe</th><th>Wahrscheinlichkeit</th><th>Wirkung im Ohr</th></tr>
+  <tr><td>erwartet</td><td>16 % und mehr</td><td>Natürliche, idiomatische Fortschreitung.</td></tr>
+  <tr><td>farbig</td><td>6 % bis 16 %</td><td>Eigenständiger, bleibt aber flüssig.</td></tr>
+  <tr><td>überraschend</td><td>weniger als 6 %</td><td>Ausgeprägte Wirkung, mit Absicht einsetzen.</td></tr>
+</table>
+<p>Ein Klick <strong>fügt</strong> den Akkord unmittelbar nach dem ausgewählten Akkord ein, mit einer Dauer von einem Takt (rückgängig zu machen). Das Raster verlängert sich entsprechend.</p>
+
+<h2>Modale Fenster</h2>
+<p>Die Ansicht Raster öffnet kein Fenster: alle Überarbeitungen erfolgen im Detailbereich unterhalb des Rasters.</p>
+
+<h2>Anwendungsbeispiele</h2>
+<div class="example" data-label="Eine Kadenz jazziger machen">
+<p>Wählen Sie den Akkord, der der finalen Tonika vorausgeht (zum Beispiel G13). Wählen Sie unter <strong>Ersetzen durch › Zum nächsten Akkord</strong> die Tritonus-Substitution (D♭7, bezeichnet als subV): Der Bass fällt dann um einen Halbton zur Tonika ab.</p>
+</div>
+<div class="example" data-label="Ein Raster von vier Takten verlängern">
+<p>Wählen Sie den letzten Akkord und klicken Sie dann auf einen <em>erwarteten</em> Akkord unter <strong>Weiter mit</strong>: Er wird an die Folge angehängt. Wiederholen Sie dies, um eine Phrase aufzubauen, und hören Sie sich jede Ergänzung an.</p>
+</div>
+<div class="example" data-label="Einen Gitarrengriff finden">
+<p>Wählen Sie <span class="ui">Gitarre 6</span> und blättern Sie mit <kbd>→</kbd> durch das Raster: Diagramm und Tabulatur jedes Akkords werden angezeigt, während er klingt.</p>
+</div>
+
+<footer>Dokumentation erstellt am 16. Dezember 2026 · Harmonie</footer>
+</main>
+</body>
+</html>

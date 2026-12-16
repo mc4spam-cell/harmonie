@@ -528,6 +528,8 @@ Les raccourcis sont inactifs quand le focus est sur un champ de saisie (liste, c
 
 Le clic sur le fond de la fenêtre des raccourcis la ferme.
 
+Sous l'auteur et la date, le lien **Documentation** (clé `about.doc`) ouvre, dans un nouvel onglet, `documentation/<langue>_index.html` dans la langue courante de l'interface (fr, en, de ou es ; anglais pour les autres langues). La documentation utilisateur vit dans `documentation/` (pages `<langue>_<page>.html`, captures `screenshots/<langue>/`, thème `assets/theme.css` repris de l'application) ; `documentation/index.html` redirige vers la langue mémorisée par l'application ou celle du navigateur.
+
 ## 14. Habillages
 
 Deux habillages, choisis par le sélecteur **Classique / Studio** de l'en-tête. Le choix est mémorisé (`harmonie.look`) et appliqué avant l'affichage, pour éviter un clignotement.

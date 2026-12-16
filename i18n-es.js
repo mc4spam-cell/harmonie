@@ -275,6 +275,7 @@ window.__i18nAdd('es', {
   'sc.undo': 'Deshacer',
   'about.author': 'Autor',
   'about.updated': 'Última actualización',
+  'about.doc': 'Documentación',
 
   'fn.T': 'Tónica',
   'fn.SD': 'Subdominante',

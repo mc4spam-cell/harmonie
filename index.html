@@ -15,14 +15,6 @@
     --T: #5fb8ac; --SD: #e3b04b; --D: #e57c63;
     --key-w: #e9e6df; --key-b: #2a2d33;
   }
-  @media (prefers-color-scheme: light) {
-    :root {
-      --bg: #f5f3ee; --panel: #ffffff; --panel2: #f0ede6; --line: #dcd8ce;
-      --text: #22242a; --muted: #6b7079; --accent: #b77d12; --accent-ink: #ffffff;
-      --T: #2f8f83; --SD: #b77d12; --D: #c9553b;
-      --key-w: #ffffff; --key-b: #33363d;
-    }
-  }
   * { box-sizing: border-box; }
   body {
     margin: 0; background: var(--bg); color: var(--text);
@@ -419,8 +411,6 @@
   }
 
   /* ===================== Habillage « Studio » : minimal, filets fins, une seule couleur d'accent ===================== */
-  @media (prefers-color-scheme: light) {
-  }
   /* cadres : un filet très fin, angles à peine adoucis ; le titre de zone est posé sur le filet */
 
   /* commandes : texte et filets, sans boîtes */
@@ -460,6 +450,7 @@
   dl.sc { margin: 0; padding: 16px 18px 18px; display: grid; grid-template-columns: auto 1fr; gap: 11px 16px; align-items: baseline; }
   dl.sc dt { margin: 0; white-space: nowrap; }
   dl.sc dd { margin: 0; color: var(--muted); }
+  .sc-credits a { color: var(--accent); }
   .sc-credits { margin: 0; padding: 12px 18px 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); line-height: 1.6; }
 
   /* sélecteur de langue : bouton rond affichant le drapeau courant, à droite du bouton d'aide.
@@ -604,7 +595,8 @@
   </dl>
   <p class="sc-credits">
     <span data-i18n="about.author">Author</span> : MC4Spam<br>
-    <span data-i18n="about.updated">Last update</span> : <span id="aboutDate"></span>
+    <span data-i18n="about.updated">Last update</span> : <span id="aboutDate"></span><br>
+    <a id="docLink" href="documentation/en_index.html" target="_blank" rel="noopener" data-i18n="about.doc">Documentation</a>
   </p>
 </dialog>
 <dialog id="langSheet" aria-labelledby="langTitle">
@@ -626,7 +618,13 @@
     };
     fmtDate();
     window.addEventListener('langchange', fmtDate);
-    btn.addEventListener('click', () => { btn.setAttribute('aria-expanded', 'true'); dlg.showModal(); });
+    // Lien vers la documentation dans la langue courante (documentée en fr, en, de, es ; sinon anglais).
+    const docLink = document.getElementById('docLink');
+    btn.addEventListener('click', () => {
+      const l = (window.i18n && window.i18n.lang) || 'en';
+      docLink.href = 'documentation/' + (['fr', 'en', 'de', 'es'].includes(l) ? l : 'en') + '_index.html';
+      btn.setAttribute('aria-expanded', 'true'); dlg.showModal();
+    });
     dlg.addEventListener('close', () => btn.setAttribute('aria-expanded', 'false'));
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); }); // clic sur le fond
   })();

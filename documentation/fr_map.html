@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vue Carte — Documentation Harmonie</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="fr_index.html">← Retour à l'index</a>
+
+<h1>Vue Carte</h1>
+<p class="lede">La <strong>Carte</strong> montre tous les accords disponibles dans la tonalité, rangés par fonction, avec le chemin suivi par le morceau et les suites les plus probables de chaque accord. Elle sert à la fois à comprendre une grille et à en composer une à la souris, en insérant ou remplaçant des accords directement depuis la carte.</p>
+
+<h2>Vue d'ensemble de l'interface</h2>
+<figure>
+  <img src="screenshots/fr/map.png" alt="Vue Carte : trois colonnes Tonique, Sous-dominante, Dominante, accords du morceau reliés par le chemin, emprunts en bas">
+  <figcaption>La Carte de Do majeur en style Jazz, accord I (Cmaj9) sélectionné.</figcaption>
+</figure>
+
+<h2>Fonctions et contrôles</h2>
+
+<h3>Barre de la carte</h3>
+<table>
+  <tr><th>Contrôle</th><th>Effet</th></tr>
+  <tr><td><span class="ui">Grille A</span> / <span class="ui">Pont B</span></td><td>Affiche la carte de la tonalité de la grille ou de celle du pont (présent seulement s'il y a un pont).</td></tr>
+  <tr><td>« C majeur · Jazz »</td><td>Rappel de la tonalité et du style dont dépendent les probabilités.</td></tr>
+  <tr><td><span class="ui">Toutes les transitions</span></td><td>Affiche toutes les transitions possibles dans ce style, y compris les dominantes secondaires absentes du morceau. Un second clic revient à l'affichage normal.</td></tr>
+</table>
+
+<h3>Colonnes et accords</h3>
+<ul>
+  <li>Trois colonnes : <span class="T">Tonique</span> (repos), <span class="SD">Sous-dominante</span> (départ), <span class="D">Dominante</span> (tension). Chaque cercle porte le chiffrage romain et le nom de l'accord.</li>
+  <li>Sous la ligne <strong>Emprunts</strong>, en pointillés : les accords empruntés à d'autres modes (♭III, iv, ♭VI, ♭VII, ♭II, v, ♯ivø…).</li>
+  <li>Les accords présents dans le morceau sont pleins ; le petit nombre dessous indique leurs positions dans l'ordre de jeu (« 1 · 5 » : premier et cinquième accord).</li>
+  <li>Les <strong>dominantes secondaires</strong> (V/iii, subV/V…) sont de petits rectangles accrochés à l'accord qu'elles préparent. Elles apparaissent si elles sont dans le morceau, si leur cible est survolée ou sélectionnée, ou avec <span class="ui">Toutes les transitions</span>.</li>
+  <li>Le <strong>chemin du morceau</strong> : des flèches grises courbes relient les accords successifs.</li>
+</ul>
+
+<h3>Survol d'un accord</h3>
+<figure>
+  <img src="screenshots/fr/map-hover.png" alt="Carte avec l'accord V (G13sus4) survolé : flèches vers I 49 %, vi 23 %, IV 14 %, iii 8 %">
+  <figcaption>Survol de l'accord V : ses suites possibles et leur probabilité.</figcaption>
+</figure>
+<p>Survoler un accord affiche ses flèches sortantes avec la probabilité de chaque suite (à partir de 3 %), calculée selon le style, l'ambiance et la couleur. Sous la carte, une ligne résume l'accord : nom, fonction, explication, positions dans le morceau et durée, et les quatre « Suites les plus naturelles ». La légende rappelle les trois signes : chemin du morceau, emprunt, dominante secondaire → sa cible.</p>
+
+<h3>Clic sur un accord : Écouter, Insérer après, Remplacer</h3>
+<p>Le sélecteur à droite de l'en-tête Morceau décide de l'effet d'un clic sur la carte :</p>
+<table>
+  <tr><th>Mode</th><th>Effet du clic</th></tr>
+  <tr><td><span class="ui">Écouter</span></td><td>Joue l'accord. S'il est dans le morceau, sa première occurrence est sélectionnée ; sinon il reste épinglé, en évidence avec ses suites, pour l'explorer.</td></tr>
+  <tr><td><span class="ui">Insérer après</span></td><td>Insère l'accord après l'accord sélectionné, pour une mesure. Annulable.</td></tr>
+  <tr><td><span class="ui">Remplacer</span></td><td>Remplace l'accord sélectionné, en gardant sa durée. Annulable.</td></tr>
+</table>
+<p>Dans tous les cas, l'accord est joué si la lecture est arrêtée. Pendant la lecture, l'accord en cours s'allume sur la carte et le dernier enchaînement s'anime.</p>
+
+<h2>Fenêtres modales</h2>
+<p>La vue Carte n'ouvre aucune fenêtre ; sous la carte s'affiche le panneau de détail de l'accord sélectionné (voir <a href="fr_grid.html">Grille et détail d'un accord</a>).</p>
+
+<h2>Exemples d'utilisation</h2>
+<div class="example" data-label="Composer à la souris">
+<p>Sélectionnez le premier accord dans la grille, passez la carte en <span class="ui">Insérer après</span>, puis cliquez successivement sur ii, V et I : la suite ii–V–I s'ajoute derrière le premier accord. Revenez en <span class="ui">Écouter</span> pour explorer sans rien modifier.</p>
+</div>
+<div class="example" data-label="Essayer un emprunt">
+<p>Sélectionnez un IV, passez en <span class="ui">Remplacer</span> et cliquez sur <em>iv</em> (Fm) dans les emprunts : la sous-dominante mineure donne une couleur nostalgique typique des ballades.</p>
+</div>
+
+<footer>Documentation générée le 16 décembre 2026 · Harmonie</footer>
+</main>
+</body>
+</html>

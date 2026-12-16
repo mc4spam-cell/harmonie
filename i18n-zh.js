@@ -275,6 +275,7 @@ window.__i18nAdd('zh', {
   'sc.undo': '撤销',
   'about.author': '作者',
   'about.updated': '最近更新',
+  'about.doc': '使用文档',
 
   'fn.T': '主音',
   'fn.SD': '下属',

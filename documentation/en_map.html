@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map View — Harmonie Documentation</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="en_index.html">← Back to Documentation Index</a>
+
+<h1>Map View</h1>
+<p class="lede">The <strong>Map</strong> shows all the chords available in the key, grouped by function, with the path taken by the song and the most likely successions of each chord. It serves both to understand a grid and to compose one with the mouse, by inserting or replacing chords directly from the map.</p>
+
+<h2>Interface overview</h2>
+<figure>
+  <img src="screenshots/en/map.png" alt="Map view: three columns Tonic, Subdominant, Dominant, song chords linked by the path, borrowed chords at the bottom">
+  <figcaption>The Map of C major in Jazz style, chord I (Cmaj9) selected.</figcaption>
+</figure>
+
+<h2>Functions and controls</h2>
+
+<h3>Map bar</h3>
+<table>
+  <tr><th>Control</th><th>Effect</th></tr>
+  <tr><td><span class="ui">Grid A</span> / <span class="ui">Bridge B</span></td><td>Shows the map of the key of the grid or of the bridge (present only if there is a bridge).</td></tr>
+  <tr><td>“C major · Jazz”</td><td>Reminder of the key and style on which the probabilities depend.</td></tr>
+  <tr><td><span class="ui">All transitions</span></td><td>Shows all possible transitions in this style, including secondary dominants that are absent from the song. A second click returns to the normal display.</td></tr>
+</table>
+
+<h3>Columns and chords</h3>
+<ul>
+  <li>Three columns: <span class="T">Tonic</span> (rest), <span class="SD">Subdominant</span> (departure), <span class="D">Dominant</span> (tension). Each circle shows the Roman numeral and the name of the chord.</li>
+  <li>Below the <strong>Borrowed</strong> line, in dotted lines: chords borrowed from other modes (♭III, iv, ♭VI, ♭VII, ♭II, v, ♯ivø…).</li>
+  <li>Chords present in the song are filled; the small number below them gives their positions in playing order (“1 · 5”: first and fifth chord).</li>
+  <li><strong>Secondary dominants</strong> (V/iii, subV/V…) are small rectangles attached to the chord they prepare. They appear if they are in the song, if their target is hovered or selected, or with <span class="ui">All transitions</span>.</li>
+  <li>The <strong>song path</strong>: curved grey arrows link successive chords.</li>
+</ul>
+
+<h3>Hovering over a chord</h3>
+<figure>
+  <img src="screenshots/en/map-hover.png" alt="Map with chord V (G13sus4) hovered: arrows to I 49%, vi 23%, IV 14%, iii 8%">
+  <figcaption>Hovering over chord V: its possible successions and their probability.</figcaption>
+</figure>
+<p>Hovering over a chord shows its outgoing arrows with the probability of each succession (from 3%), calculated according to style, mood and colour. Below the map, a line summarises the chord: name, function, explanation, positions in the song and duration, and the four “Most natural sequels”. The legend recalls the three signs: song path, borrowed, secondary dominant → its target.</p>
+
+<h3>Clicking a chord: Listen, Insert after, Replace</h3>
+<p>The selector to the right of the Song header decides what a click on the map does:</p>
+<table>
+  <tr><th>Mode</th><th>Effect of a click</th></tr>
+  <tr><td><span class="ui">Listen</span></td><td>Plays the chord. If it is in the song, its first occurrence is selected; otherwise it stays pinned, highlighted with its successions, so you can explore it.</td></tr>
+  <tr><td><span class="ui">Insert after</span></td><td>Inserts the chord after the selected chord, for one bar. Undoable.</td></tr>
+  <tr><td><span class="ui">Replace</span></td><td>Replaces the selected chord, keeping its duration. Undoable.</td></tr>
+</table>
+<p>In all cases, the chord is played if playback is stopped. During playback, the current chord lights up on the map and the last progression animates.</p>
+
+<h2>Modal windows</h2>
+<p>The Map view opens no window; below the map, the detail panel of the selected chord is displayed (see <a href="en_grid.html">Grid and chord detail</a>).</p>
+
+<h2>Usage examples</h2>
+<div class="example" data-label="Composing with the mouse">
+<p>Select the first chord in the grid, switch the map to <span class="ui">Insert after</span>, then click successively on ii, V and I: the ii–V–I progression is added after the first chord. Switch back to <span class="ui">Listen</span> to explore without changing anything.</p>
+</div>
+<div class="example" data-label="Trying a borrowed chord">
+<p>Select a IV, switch to <span class="ui">Replace</span> and click on <em>iv</em> (Fm) among the borrowed chords: the minor subdominant gives a nostalgic colour typical of ballads.</p>
+</div>
+
+<footer>Documentation generated on December 16, 2026 · Harmonie</footer>
+</main>
+</body>
+</html>

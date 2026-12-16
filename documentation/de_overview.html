@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Einstieg — Dokumentation Harmonie</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="de_index.html">← Zurück zum Index</a>
+
+<h1>Einstieg</h1>
+<p class="lede">Harmonie erzeugt eine vollständige Akkordfolge mit ihren Modi, einem Bass, einer Melodie und einem Schlagzeug, aus wenigen Entscheidungen: einem Stil, einer Tonart, einer Taktart, einer Stimmung. Man hört sich das Ergebnis an, überarbeitet es Akkord für Akkord und speichert es oder exportiert es als MIDI in eine Musiksoftware.</p>
+<p>Diese Seite richtet sich an alle, die die Anwendung neu entdecken: Komponistinnen und Komponisten auf Ideensuche, Musikerinnen und Musiker, die eine Begleitung zum Üben möchten, Schülerinnen und Schüler, die verstehen wollen, warum ein Akkord „klingt“. Sie stellt die Anordnung des Bildschirms und einen ersten vollständigen Durchgang vor. Es ist keine Anmeldung nötig: Die Anwendung läuft vollständig im Browser.</p>
+
+<h2>Überblick über die Oberfläche</h2>
+<figure>
+  <img src="screenshots/de/overview.png" alt="Hauptbildschirm von Harmonie: Kopfzeile, Bereich Allgemein, Instrumentenpanels und Aktionsleiste unten">
+  <figcaption>Der Hauptbildschirm, so wie er beim Öffnen erscheint (Breite 1440 px).</figcaption>
+</figure>
+<p>Der Bildschirm wird von oben nach unten gelesen, in der Reihenfolge, in der man arbeitet:</p>
+<table>
+  <tr><th>Bereich</th><th>Aufgabe</th><th>Detailseite</th></tr>
+  <tr><td>Kopfzeile</td><td>Name der Anwendung, Schaltfläche <span class="ui">i</span> (Tastaturkürzel und Informationen) und Flagge der Sprache.</td><td><a href="de_help-language.html">Hilfe und Sprachen</a></td></tr>
+  <tr><td><strong>Allgemein</strong></td><td>Die Einstellungen, die das ganze Stück betreffen: Familie und Stil, Tonart, Taktart, Tempo, Stimmung, Helligkeit, Brücke.</td><td><a href="de_general.html">Bereich Allgemein</a></td></tr>
+  <tr><td><strong>Instrumente</strong></td><td>Fünf Panels (Akkorde 1, Akkorde 2, Bass, Melodie, Schlagzeug) mit denselben Einstellungsgruppen.</td><td><a href="de_instruments.html">Instrumente</a></td></tr>
+  <tr><td><strong>Stück</strong></td><td>Das Ergebnis in vier wählbaren Ansichten: Raster, Scheibe, Karte, Noten. Unter der Ansicht das Detailpanel des gewählten Akkords.</td><td><a href="de_grid.html">Raster</a>, <a href="de_disc.html">Scheibe</a>, <a href="de_map.html">Karte</a>, <a href="de_score.html">Noten</a></td></tr>
+  <tr><td>Aktionsleiste (unten, immer sichtbar)</td><td><span class="ui">▶ Wiedergabe</span>, <span class="ui">Speichern</span>, <span class="ui">Importieren</span>, <span class="ui">Exportieren</span>.</td><td><a href="de_transport.html">Anhören, speichern, exportieren</a></td></tr>
+</table>
+
+<h2>Funktionen und Bedienelemente</h2>
+<h3>Was die Anwendung für Sie tut</h3>
+<p>Harmonie wendet Regeln der Musiktheorie an (und keine Statistiken über bestehende Stücke): Sie wählt Stufen (I, ii, IV, V, vi, Leihakkorde…), reichert sie an (Zwischendominanten, Durchgangsakkorde) und ordnet jedem Akkord einen empfohlenen Modus zum Improvisieren oder Schreiben einer Melodie zu. Jeder angezeigte Akkord trägt seine Funktion, erkennbar an einer festen Farbe in der ganzen Anwendung:</p>
+<table>
+  <tr><th>Farbe</th><th>Funktion</th><th>Was das Ohr wahrnimmt</th></tr>
+  <tr><td class="T">Blaugrün</td><td>Tonika (T)</td><td>Die Ruhe, der Zielpunkt.</td></tr>
+  <tr><td class="SD">Bernstein</td><td>Subdominante (SD)</td><td>Der Aufbruch, die Entfernung.</td></tr>
+  <tr><td class="D">Koralle</td><td>Dominante (D)</td><td>Die Spannung, die nach Auflösung verlangt.</td></tr>
+</table>
+
+<h3>Erzeugen, dann überarbeiten</h3>
+<p>Das Arbeitsprinzip bleibt immer dasselbe: Man <strong>erzeugt</strong> ein vollständiges Raster und <strong>überarbeitet</strong> es anschließend. Die Schaltflächen <span class="ui">↻ Neu</span> und <span class="ui">↻ Alles neu</span> ziehen eine neue Version; die Schaltfläche <span class="ui">Rückgängig</span> (oder <kbd>⌘Z</kbd> / <kbd>Ctrl+Z</kbd>) macht den Schritt rückgängig, wenn die neue Version weniger gefällt.</p>
+<p>Manche Einstellungen erzeugen ein neues Raster (Stil, Modus, Taktart, Stimmung, Länge des Rasters), andere ändern nur die Darstellung des bestehenden Rasters (Tonart, Tempo, Lautstärke, Helligkeit…). Jede Seite dieser Dokumentation gibt genau an, zu welcher Gruppe eine Einstellung gehört.</p>
+
+<h3>Wo Ihre Daten gespeichert werden</h3>
+<p>Der gesamte Arbeitsstand (Einstellungen, Raster, angezeigte Ansicht, Sprache) wird bei jeder Änderung automatisch im Browser gespeichert. Öffnet man die Seite im selben Browser wieder, findet man das Stück so vor, wie man es verlassen hat. Nichts wird an einen Server gesendet, und nichts wird zwischen Geräten geteilt: Um ein Stück zu übertragen, verwenden Sie <span class="ui">Speichern</span> und danach <span class="ui">Importieren</span> (siehe <a href="de_transport.html">Anhören, speichern, exportieren</a>).</p>
+<div class="warning" data-label="Achtung">Die Website-Daten im Browser zu leeren, löscht das aktuelle Stück. Speichern Sie vorher eine Datei, wenn Ihnen Ihre Arbeit wichtig ist.</div>
+
+<h3>Auf einem schmalen Bildschirm</h3>
+<p>Auf dem Telefon (Breite 760 px oder weniger) wechselt die Oberfläche zu Registerkarten: <em>Allgemein</em>, <em>Instrumente</em>, <em>Raster</em>, <em>Karte</em>, <em>Scheibe</em>, <em>Noten</em>, mit einer Aktionsleiste unten, die Wiedergabe und eine neue Version anbietet. Die Funktionen sind dieselben wie am Computer.</p>
+
+<h2>Dialogfenster</h2>
+<p>Der Hauptbildschirm öffnet nur zwei Fenster: das der Tastaturkürzel (Schaltfläche <span class="ui">i</span>) und die Sprachauswahl (Flagge). Sie werden unter <a href="de_help-language.html">Hilfe und Sprachen</a> beschrieben. Die Schaltflächen <span class="ui">Speichern</span> und <span class="ui">Importieren</span> öffnen die Dateidialoge des Browsers, beschrieben unter <a href="de_transport.html">Anhören, speichern, exportieren</a>.</p>
+
+<h2>Anwendungsbeispiele</h2>
+<div class="example" data-label="Beispiel 1 — Ein melancholisches Bossa-Raster in 2 Minuten">
+<ol>
+  <li>Wählen Sie unter <strong>Familie</strong> den Eintrag <span class="ui">Weltmusik</span> und dann einen Stil (zum Beispiel <span class="ui">Bossa nova</span>).</li>
+  <li>Wählen Sie unter <strong>Stimmung</strong> den Eintrag <span class="ui">Melancholisch</span>: Der Modus wechselt zu Moll, das Tempo wird langsamer, die Helligkeit sinkt, und ein neues Raster wird erzeugt.</li>
+  <li>Drücken Sie <span class="ui">▶ Wiedergabe</span> (oder <kbd>Leertaste</kbd>). Das Raster läuft in einer Schleife.</li>
+  <li>Gefällt ein Akkord nicht? Klicken Sie ihn im Raster an und wählen Sie unter <strong>Ersetzen durch</strong> einen Ersatz.</li>
+</ol>
+</div>
+<div class="example" data-label="Beispiel 2 — Eine Begleitung zum Einüben eines Stücks">
+<p>Wählen Sie Stil und Tonart des Stücks, das Sie üben möchten, schalten Sie die <strong>Melodie</strong> aus (Schalter im Panel oder Taste <kbd>M</kbd>), damit Ihr Instrument Platz hat, stellen Sie das <strong>Tempo</strong> langsamer als das Original ein und starten Sie die Wiedergabe. Das Detailpanel zeigt für jeden Akkord den Modus an, den Sie zum Improvisieren verwenden können.</p>
+</div>
+<div class="example" data-label="Beispiel 3 — Vom Browser zur Musiksoftware">
+<p>Wenn das Raster Ihnen zusagt, klicken Sie auf <span class="ui">Exportieren</span>: Eine MIDI-Datei wird heruntergeladen, mit einer Spur pro Instrument und dem Namen jedes Akkords als Marker. Öffnen Sie sie in Ihrer Software (Ableton Live, Logic, GarageBand, MuseScore…), um die Klänge zu ändern und das Stück zu arrangieren.</p>
+</div>
+
+<footer>Dokumentation erstellt am 16. Dezember 2026 · Harmonie</footer>
+</main>
+</body>
+</html>

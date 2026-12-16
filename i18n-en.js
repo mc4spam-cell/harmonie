@@ -294,6 +294,7 @@ window.__i18nAdd('en', {
   'sc.undo': 'Undo',
   'about.author': 'Author',
   'about.updated': 'Last update',
+  'about.doc': 'Documentation',
 
   // Fonctions harmoniques
   'fn.T': 'Tonic',

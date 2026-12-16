@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listen, save, export — Harmonie Documentation</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="en_index.html">← Back to Documentation Index</a>
+
+<h1>Listen, save, export</h1>
+<p class="lede">The bar fixed at the bottom of the screen stays visible at all times. It is used to play the piece, save it to a file, reload a saved file and export it as MIDI to music software.</p>
+
+<h2>Interface overview</h2>
+<figure>
+  <img src="screenshots/en/transport.png" alt="Action bar: Play, Save preset, Import, Export">
+  <figcaption>The action bar, at the bottom of the screen.</figcaption>
+</figure>
+
+<h2>Functions and controls</h2>
+
+<h3>▶ Play / ■ Stop</h3>
+<p>Starts or stops playback (shortcut <kbd>Space</kbd>). The piece loops <strong>in a loop</strong>, in playing order (grid, then bridge depending on the chosen form), until it is stopped. During playback the button becomes <span class="ui">■ Stop</span> and the chord being played is highlighted in the Grid, the Disc, the Map and the Score.</p>
+<p>Settings remain editable during playback: volume, brightness and most instrument settings take effect on the next bar without cutting the sound. Only the activated instruments are played.</p>
+<div class="tip" data-label="Tip">The sound is produced by the browser (synthesis, no samples). If nothing comes out, check that the tab is not muted and that the device volume is turned up.</div>
+
+<h3>Save</h3>
+<p>Downloads a <code>.json</code> file that contains the whole piece: general settings (key, mode, style, tempo, mood, meter, own patterns, brightness), bridge, settings of the five instruments and chord grid. Suggested name: <code>harmonie-&lt;style&gt;-&lt;tonic&gt;[m]-&lt;tempo&gt;bpm.json</code>, for example <code>harmonie-jazz-C-132bpm.json</code> (a sharp is written <code>s</code>, and an <code>m</code> marks minor).</p>
+<p>This file lets you keep several pieces, move them to another device or share them. The language and the displayed view are not saved in it.</p>
+<div class="warning" data-label="Good to know">The button's tooltip mentions an “XML file”: the file produced is actually in JSON format.</div>
+
+<h3>Import</h3>
+<p>Reloads a file produced by <span class="ui">Save preset</span>. The current piece is replaced; the operation can be <strong>undone</strong> (<span class="ui">Undo</span> or <kbd>⌘Z</kbd> restores the previous piece — verified).</p>
+
+<h3>Export</h3>
+<p>Downloads a standard MIDI file (<code>.mid</code>), produced by the same calculation as playback: what you hear is what you get.</p>
+<table>
+  <tr><th>Content</th><th>Details</th></tr>
+  <tr><td>Tracks</td><td>One track per activated instrument that has notes: Chords, Chords 2, Bass, Melody, Drums (channel 10, General MIDI sounds). A muted part is not exported.</td></tr>
+  <tr><td>Markers</td><td>The name of each chord, placed at its start (visible in the marker track of the software). Special characters are simplified: <code>B°7</code> becomes <code>Bdim7</code>, accents disappear.</td></tr>
+  <tr><td>Meter</td><td>The time signature of the piece; 3/4 and the /12 meters are written with a denominator accepted by MIDI (/2, /8).</td></tr>
+  <tr><td>Tempo</td><td>Rounded to the nearest “clean” tempo among 50, 60, 64, 75, 80, 96, 100, 120, 125, 150, 160, 192 and 200 bpm, to avoid tempo drift on import in some software (Ableton Live in particular). Verified examples: 132 → 125 bpm, 90 → 96 bpm.</td></tr>
+  <tr><td>Volume</td><td>The volume of each instrument is written on its track.</td></tr>
+  <tr><td>File name</td><td><code>harmonie-&lt;style&gt;-&lt;tonic&gt;[m]-&lt;tempo&gt;bpm.mid</code>, with the rounded tempo (for example <code>harmonie-jazz-C-125bpm.mid</code>).</td></tr>
+</table>
+<p>After the export, a message summarises the number of notes per part, and the tempo rounding if applicable, for example: “MIDI: Chords 116 · Bass 48 · Melody 52 · Drums 161 notes · 132 → 125 bpm”.</p>
+<p>The brightness and the timbres of the application are not transmitted as such: the destination software plays the file with its own sounds.</p>
+
+<h2>Modal windows</h2>
+
+<h3>Save: file download</h3>
+<ol class="chain">
+  <li>Click <span class="ui">Save preset</span>.</li>
+  <li>The browser downloads the file, or opens its “Save as” dialog if you have set it up that way; the suggested name can be edited.</li>
+  <li>Message “Saved: harmonie-jazz-C-132bpm.json”. The current piece is not modified.</li>
+</ol>
+
+<h3>Import: choosing the file</h3>
+<ol class="chain">
+  <li>Click <span class="ui">Import</span>.</li>
+  <li>The system file selection box opens, limited to <code>.json</code> files.</li>
+  <li>Valid file: the piece is loaded (settings, instruments, grid) and the message “Loaded: &lt;file name&gt;” is displayed. Unrecognised file: nothing changes and the message “Unreadable file.” is displayed. Closing the box without choosing does nothing.</li>
+</ol>
+<table>
+  <tr><th>Field</th><th>Required</th><th>Validation</th></tr>
+  <tr><td>File</td><td>yes</td><td>Must be a file saved by Harmonie (format <code>harmonie-preset</code>). The same file can be reloaded several times.</td></tr>
+</table>
+
+<h3>Export: MIDI download</h3>
+<ol class="chain">
+  <li>Click <span class="ui">Export</span>.</li>
+  <li>The browser downloads the <code>.mid</code> file.</li>
+  <li>Summary message (notes per part, tempo rounding). The piece is not modified.</li>
+</ol>
+
+<h2>Usage examples</h2>
+<div class="example" data-label="Keeping several versions of a piece">
+<p>Save the version you like, then experiment freely with <span class="ui">↻ Regenerate all</span>. To go back to the saved version, import the file.</p>
+</div>
+<div class="example" data-label="Moving into Ableton Live or GarageBand">
+<p>Set the tempo to a value from the list (for example 120) so that the file keeps exactly that tempo, mute the instruments you do not need, then click <span class="ui">Export</span>. Drag the file into the software: each instrument arrives on its own track and the markers give the name of the chords.</p>
+</div>
+
+<footer>Documentation generated on December 16, 2026 · Harmonie</footer>
+</main>
+</body>
+</html>

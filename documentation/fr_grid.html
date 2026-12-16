@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grille et détail d'un accord — Documentation Harmonie</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="fr_index.html">← Retour à l'index</a>
+
+<h1>Grille et détail d'un accord</h1>
+<p class="lede">La vue <strong>Grille</strong> de la zone Morceau présente les accords dans l'ordre où ils sont joués. Un clic sur un accord ouvre son <strong>panneau de détail</strong> : ses notes, son doigté au piano, à la basse ou à la guitare, le mode conseillé, et surtout les accords qui peuvent le remplacer ou le suivre. C'est l'outil principal de retouche.</p>
+
+<h2>Vue d'ensemble de l'interface</h2>
+<figure>
+  <img src="screenshots/fr/grid.png" alt="Zone Morceau en vue Grille : sections A et Pont, accord Em7 sélectionné, panneau de détail en dessous">
+  <figcaption>La vue Grille, avec la troisième carte (Em7) sélectionnée et son panneau de détail.</figcaption>
+</figure>
+
+<h2>Fonctions et contrôles</h2>
+
+<h3>Sélecteur de vue et mode de clic</h3>
+<p>En haut de la zone Morceau, le sélecteur <span class="ui">Grille</span> · <span class="ui">Disque</span> · <span class="ui">Carte</span> · <span class="ui">Partition</span> change la représentation du même morceau ; la vue choisie est mémorisée. À droite, <span class="ui">Écouter</span> · <span class="ui">Insérer après</span> · <span class="ui">Remplacer</span> règle ce que fait un clic sur un accord de la <a href="fr_map.html">Carte</a>.</p>
+
+<h3>Les cartes d'accord</h3>
+<p>Une carte par accord, en colonnes proportionnelles à sa durée (une demi-mesure occupe une demi-largeur). Chaque carte affiche :</p>
+<ul>
+  <li>en haut à gauche, le <strong>chiffrage romain</strong> (I, iii, V/iii, ♭VII…), c'est-à-dire la place de l'accord dans la tonalité ;</li>
+  <li>au centre, le <strong>nom de l'accord</strong> (Cmaj9, B7♭13…) ;</li>
+  <li>dessous, le <strong>mode conseillé</strong> (C ionien, E phrygien…) ;</li>
+  <li>en haut à droite, la <strong>note de basse et son octave</strong> (C3, B2…) ;</li>
+  <li>un liseré de couleur à gauche : <span class="T">tonique</span>, <span class="SD">sous-dominante</span> ou <span class="D">dominante</span>.</li>
+</ul>
+<p>Les en-têtes « A · C majeur » et « Pont (B) · A mineur · forme A B » séparent la grille et le pont. Le survol d'une carte affiche en bulle la raison harmonique de l'accord (par exemple « Dominante secondaire — crée une tension qui se résout sur iii »). Pendant la lecture, la carte jouée est surlignée.</p>
+<p><strong>Clic sur une carte</strong> : sélectionne l'accord (contour ambre), le joue et ouvre son panneau de détail. Les flèches <kbd>←</kbd> <kbd>→</kbd> passent à l'accord précédent ou suivant ; <kbd>Suppr</kbd> ou <kbd>⌫</kbd> le retire.</p>
+
+<h3>Panneau de détail : en-tête et réglages de l'accord</h3>
+<figure>
+  <img src="screenshots/fr/grid-detail.png" alt="Panneau de détail de Em7 : vue piano, durée, octave, Écouter, Supprimer, notes de l'accord, mode conseillé, Remplacer par, Continuer avec">
+  <figcaption>Le panneau de détail de l'accord Em7.</figcaption>
+</figure>
+<table>
+  <tr><th>Élément</th><th>Rôle et effet</th></tr>
+  <tr><td>Nom, chiffrage, fonction</td><td>Rappel de l'accord sélectionné (Em7 · iii · Tonique), suivi de son explication harmonique.</td></tr>
+  <tr><td><span class="ui">Piano</span> · <span class="ui">Basse 4</span> · <span class="ui">Basse 5</span> · <span class="ui">Guitare 6</span> · <span class="ui">Guitare 7</span> · <span class="ui">Ukulele</span></td><td>Instrument du schéma de droite. Le choix est mémorisé et partagé avec la vue Partition.</td></tr>
+  <tr><td>Durée</td><td><em>Demi-mesure</em> (ou <em>Début de mesure</em> quand la mesure ne se coupe pas en deux moitiés égales), <em>1 mesure</em>, <em>2 mesures</em>. Change la durée de cet accord seul, sans régénérer.</td></tr>
+  <tr><td>Octave</td><td>−2 à +2 : déplace cet accord (et sa basse) d'une ou deux octaves, pour éviter un saut de registre ou créer un contraste.</td></tr>
+  <tr><td><span class="ui">Écouter</span></td><td>Joue l'accord seul, avec sa basse, selon les réglages d'Accords 1.</td></tr>
+  <tr><td><span class="ui">Supprimer</span></td><td>Retire l'accord de la grille. Grisé quand la grille ne compte plus qu'un accord. Annulable.</td></tr>
+</table>
+
+<h3>Notes de l'accord et mode conseillé</h3>
+<p><strong>Notes de l'accord</strong> : les notes, écrites dans l'orthographe de la tonalité (E G B D). Le schéma les place sur l'instrument choisi, avec trois repères : <span class="D">fondamentale</span>, <span class="SD">notes de l'accord</span>, <span class="T">○ notes du mode</span> (au piano).</p>
+<p><strong>Mode conseillé</strong> : la gamme à utiliser sur cet accord pour improviser ou écrire une mélodie, avec ses notes (E phrygien : E F G A B C D).</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px">
+<figure>
+  <img src="screenshots/fr/grid-detail-guitar.png" alt="Détail de l'accord en vue Guitare 6 : diagramme du manche et tablature">
+  <figcaption>Vue <span class="ui">Guitare 6</span> : diagramme horizontal (sillet à gauche, corde aiguë en haut), doigts numérotés, tablature dessous.</figcaption>
+</figure>
+<figure>
+  <img src="screenshots/fr/grid-detail-bass.png" alt="Détail de l'accord en vue Basse 4">
+  <figcaption>Vue <span class="ui">Basse 4</span> : position de l'accord sur le manche de basse et arpège conseillé.</figcaption>
+</figure>
+</div>
+<p>Conventions des doigtés : chiffres 1 à 4 = index, majeur, annulaire, auriculaire ; 0 ou ○ = corde à vide ; × = corde étouffée. Chaque note est indiquée avec son degré (1, ♭3, 5, ♭7…). La guitare cherche une position jouable : fondamentale à la basse, tierce et septième présentes, écart de trois cases au plus, barré si nécessaire.</p>
+
+<h3>Remplacer par</h3>
+<p>Des alternatives de même durée que l'accord sélectionné, regroupées en familles. Un clic remplace l'accord (annulable) et le joue.</p>
+<table>
+  <tr><th>Groupe</th><th>Contenu</th><th>Quand l'utiliser</th></tr>
+  <tr><td>Autre couleur</td><td>Le même degré avec une autre qualité (C6, Cmaj7, C6/9, Cmaj13…).</td><td>Garder la fonction et la basse, changer la saveur.</td></tr>
+  <tr><td>Même fonction</td><td>D'autres degrés de même fonction (pour Em7 : Cmaj9, Am11, E♭maj13).</td><td>Changer d'accord sans casser l'enchaînement.</td></tr>
+  <tr><td>Vers l'accord suivant</td><td>Des accords qui préparent l'accord suivant : dominante secondaire (V/vi), substitution tritonique (subV/vi), diminué de passage (vii°/vi), ii relatif (ii/vi).</td><td>Créer une tension qui mène à l'accord suivant.</td></tr>
+</table>
+<p>Sans alternative pertinente, le panneau affiche « Pas d'alternative évidente à cet endroit. »</p>
+
+<h3>Continuer avec</h3>
+<p>Au plus 12 accords qui peuvent suivre l'accord sélectionné, classés en trois paliers selon leur probabilité dans le style, l'ambiance et la couleur choisis :</p>
+<table>
+  <tr><th>Palier</th><th>Probabilité</th><th>Effet à l'oreille</th></tr>
+  <tr><td>attendu</td><td>16 % et plus</td><td>Enchaînement naturel, idiomatique.</td></tr>
+  <tr><td>coloré</td><td>de 6 % à 16 %</td><td>Plus original, reste fluide.</td></tr>
+  <tr><td>surprenant</td><td>moins de 6 %</td><td>Effet marqué, à placer avec intention.</td></tr>
+</table>
+<p>Un clic <strong>insère</strong> l'accord juste après l'accord sélectionné, pour une durée d'une mesure (annulable). La grille s'allonge d'autant.</p>
+
+<h2>Fenêtres modales</h2>
+<p>La vue Grille n'ouvre aucune fenêtre : toutes les retouches se font dans le panneau de détail, sous la grille.</p>
+
+<h2>Exemples d'utilisation</h2>
+<div class="example" data-label="Rendre une cadence plus jazz">
+<p>Sélectionnez l'accord qui précède la tonique finale (par exemple G13). Dans <strong>Remplacer par › Vers l'accord suivant</strong>, choisissez la substitution tritonique (D♭7, notée subV) : la basse descend alors par demi-ton vers la tonique.</p>
+</div>
+<div class="example" data-label="Allonger une grille de quatre mesures">
+<p>Sélectionnez le dernier accord, puis cliquez sur un accord <em>attendu</em> de <strong>Continuer avec</strong> : il s'ajoute à la suite. Répétez pour construire une phrase, en écoutant chaque ajout.</p>
+</div>
+<div class="example" data-label="Trouver un doigté de guitare">
+<p>Choisissez <span class="ui">Guitare 6</span>, puis parcourez la grille avec <kbd>→</kbd> : le diagramme et la tablature de chaque accord s'affichent pendant qu'il sonne.</p>
+</div>
+
+<footer>Documentation générée le 16 décembre 2026 · Harmonie</footer>
+</main>
+</body>
+</html>

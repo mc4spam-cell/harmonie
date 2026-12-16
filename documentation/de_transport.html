@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abspielen, speichern, exportieren — Dokumentation Harmonie</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="de_index.html">← Zurück zum Index</a>
+
+<h1>Abspielen, speichern, exportieren</h1>
+<p class="lede">Die am unteren Bildschirmrand fixierte Leiste bleibt ständig sichtbar. Sie dient dazu, das Stück abzuspielen, in einer Datei zu sichern, eine Sicherung wieder zu laden und es als MIDI in eine Musiksoftware zu exportieren.</p>
+
+<h2>Überblick über die Oberfläche</h2>
+<figure>
+  <img src="screenshots/de/transport.png" alt="Aktionsleiste: Wiedergabe, Speichern, Importieren, Exportieren">
+  <figcaption>Die Aktionsleiste am unteren Bildschirmrand.</figcaption>
+</figure>
+
+<h2>Funktionen und Bedienelemente</h2>
+
+<h3>▶ Wiedergabe / ■ Stopp</h3>
+<p>Startet oder stoppt die Wiedergabe (Tastenkürzel <kbd>Leertaste</kbd>). Das Stück läuft <strong>in einer Schleife</strong>, in der Spielreihenfolge (Raster, danach Brücke je nach gewählter Form), bis man es anhält. Während der Wiedergabe wechselt die Schaltfläche zu <span class="ui">■ Stopp</span>, und der gerade klingende Akkord wird im Raster, in der Scheibe, auf der Karte und in der Partitur hervorgehoben.</p>
+<p>Die Einstellungen bleiben während der Wiedergabe veränderbar: Lautstärke, Helligkeit und die meisten Instrumenteneinstellungen wirken ab dem nächsten Durchgang, ohne dass der Klang unterbrochen wird. Nur die aktivierten Instrumente werden gespielt.</p>
+<div class="tip" data-label="Tipp">Der Klang wird vom Browser erzeugt (Synthese, ohne Samples). Wenn nichts zu hören ist, prüfen Sie, dass der Tab nicht stummgeschaltet ist und die Lautstärke des Geräts aufgedreht ist.</div>
+
+<h3>Speichern</h3>
+<p>Lädt eine <code>.json</code>-Datei herunter, die das gesamte Stück enthält: allgemeine Einstellungen (Tonart, Modus, Stil, Tempo, Stimmung, Takt, eigene Muster, Helligkeit), Brücke, Einstellungen der fünf Instrumente und Akkordraster. Vorgeschlagener Name: <code>harmonie-&lt;stil&gt;-&lt;grundton&gt;[m]-&lt;tempo&gt;bpm.json</code>, zum Beispiel <code>harmonie-jazz-C-132bpm.json</code> (das Kreuz wird als <code>s</code> geschrieben, ein <code>m</code> kennzeichnet Moll).</p>
+<p>Mit dieser Datei lassen sich mehrere Stücke aufbewahren, auf ein anderes Gerät übertragen oder teilen. Sprache und angezeigte Ansicht werden darin nicht gespeichert.</p>
+<div class="warning" data-label="Zu beachten">Die Hilfeblase der Schaltfläche spricht von einer „XML-Datei“: Die erzeugte Datei liegt tatsächlich im JSON-Format vor.</div>
+
+<h3>Importieren</h3>
+<p>Lädt eine Datei, die mit <span class="ui">Speichern</span> erzeugt wurde. Das aktuelle Stück wird ersetzt; der Vorgang ist <strong>rückgängig zu machen</strong> (<span class="ui">Rückgängig</span> oder <kbd>⌘Z</kbd> stellt das vorherige Stück wieder her — geprüft).</p>
+
+<h3>Exportieren</h3>
+<p>Lädt eine standardmäßige MIDI-Datei (<code>.mid</code>) herunter, die mit derselben Berechnung wie die Wiedergabe erzeugt wird: Was man hört, ist auch das, was man erhält.</p>
+<table>
+  <tr><th>Inhalt</th><th>Details</th></tr>
+  <tr><td>Spuren</td><td>Eine Spur pro aktiviertem Instrument mit Noten: Akkorde, Akkorde 2, Basse, Melodie, Batterie (Kanal 10, General-MIDI-Klänge). Ein abgeschaltetes Instrument wird nicht exportiert.</td></tr>
+  <tr><td>Marker</td><td>Der Name jedes Akkords, am Beginn des Akkords platziert (sichtbar in der Marker-Spur der Software). Sonderzeichen werden vereinfacht: <code>B°7</code> wird zu <code>Bdim7</code>, Akzente entfallen.</td></tr>
+  <tr><td>Takt</td><td>Die Taktart des Stücks; 3/4 und die Takte in /12 werden mit einem im MIDI zulässigen Nenner geschrieben (/2, /8).</td></tr>
+  <tr><td>Tempo</td><td>Auf das nächstgelegene „runde“ Tempo gerundet aus 50, 60, 64, 75, 80, 96, 100, 120, 125, 150, 160, 192 und 200 bpm, um Tempoabweichungen beim Import in manchen Programmen (insbesondere Ableton Live) zu vermeiden. Geprüfte Beispiele: 132 → 125 bpm, 90 → 96 bpm.</td></tr>
+  <tr><td>Lautstärke</td><td>Die Lautstärke jedes Instruments wird auf seiner Spur geschrieben.</td></tr>
+  <tr><td>Dateiname</td><td><code>harmonie-&lt;stil&gt;-&lt;grundton&gt;[m]-&lt;tempo&gt;bpm.mid</code>, mit dem gerundeten Tempo (zum Beispiel <code>harmonie-jazz-C-125bpm.mid</code>).</td></tr>
+</table>
+<p>Nach dem Export fasst eine Meldung die Anzahl der Noten je Stimme zusammen und nennt gegebenenfalls die Tempo-Rundung, zum Beispiel: „MIDI: Akkorde 116 · Basse 48 · Melodie 52 · Batterie 161 Noten · 132 → 125 bpm“.</p>
+<p>Helligkeit und Klangfarben der Anwendung werden nicht unverändert übernommen: Die Zielsoftware spielt die Datei mit ihren eigenen Klängen ab.</p>
+
+<h2>Modale Fenster</h2>
+
+<h3>Speichern: Herunterladen der Datei</h3>
+<ol class="chain">
+  <li>Klick auf <span class="ui">Speichern</span>.</li>
+  <li>Der Browser lädt die Datei herunter oder öffnet sein Fenster „Speichern unter“, falls Sie dies so eingestellt haben; der vorgeschlagene Name kann geändert werden.</li>
+  <li>Meldung „Gespeichert: harmonie-jazz-C-132bpm.json“. Das aktuelle Stück bleibt unverändert.</li>
+</ol>
+
+<h3>Importieren: Dateiauswahl</h3>
+<ol class="chain">
+  <li>Klick auf <span class="ui">Importieren</span>.</li>
+  <li>Das Dateiauswahlfenster des Systems öffnet sich, beschränkt auf <code>.json</code>-Dateien.</li>
+  <li>Gültige Datei: Das Stück wird geladen (Einstellungen, Instrumente, Raster), und die Meldung „Geladen: &lt;Dateiname&gt;“ erscheint. Nicht erkannte Datei: Nichts ändert sich, und die Meldung „Datei nicht lesbar.“ erscheint. Schließen des Fensters ohne Auswahl bewirkt nichts.</li>
+</ol>
+<table>
+  <tr><th>Feld</th><th>Pflichtfeld</th><th>Prüfung</th></tr>
+  <tr><td>Datei</td><td>ja</td><td>Muss eine von Harmonie gespeicherte Datei sein (Format <code>harmonie-preset</code>). Dieselbe Datei kann mehrfach geladen werden.</td></tr>
+</table>
+
+<h3>Exportieren: MIDI-Download</h3>
+<ol class="chain">
+  <li>Klick auf <span class="ui">Exportieren</span>.</li>
+  <li>Der Browser lädt die Datei <code>.mid</code> herunter.</li>
+  <li>Zusammenfassende Meldung (Noten je Stimme, Tempo-Rundung). Das Stück wird nicht verändert.</li>
+</ol>
+
+<h2>Anwendungsbeispiele</h2>
+<div class="example" data-label="Mehrere Fassungen eines Stücks aufbewahren">
+<p>Speichern Sie die Fassung, die Ihnen gefällt, und experimentieren Sie dann frei mit <span class="ui">↻ Alles neu</span>. Um zur gespeicherten Fassung zurückzukehren, importieren Sie die Datei.</p>
+</div>
+<div class="example" data-label="In Ableton Live oder GarageBand weiterarbeiten">
+<p>Stellen Sie das Tempo auf einen Wert aus der Liste (zum Beispiel 120), damit die Datei genau dieses Tempo behält, schalten Sie die Instrumente ab, die Sie nicht brauchen, und klicken Sie dann auf <span class="ui">Exportieren</span>. Ziehen Sie die Datei in die Software: Jedes Instrument landet auf seiner Spur, und die Marker geben die Namen der Akkorde an.</p>
+</div>
+
+<footer>Dokumentation erstellt am 16. Dezember 2026 · Harmonie</footer>
+</main>
+</body>
+</html>

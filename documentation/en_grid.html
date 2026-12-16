@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grid and chord detail — Harmonie Documentation</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="en_index.html">← Back to Documentation Index</a>
+
+<h1>Grid and chord detail</h1>
+<p class="lede">The <strong>Grid</strong> view of the Song zone shows the chords in the order they are played. Clicking a chord opens its <strong>detail panel</strong>: its notes, its fingering on piano, bass or guitar, the suggested mode, and above all the chords that can replace it or follow it. It is the main tool for editing.</p>
+
+<h2>Interface overview</h2>
+<figure>
+  <img src="screenshots/en/grid.png" alt="Song zone in Grid view: sections A and Bridge, chord Em7 selected, detail panel below">
+  <figcaption>The Grid view, with the third card (Em7) selected and its detail panel.</figcaption>
+</figure>
+
+<h2>Functions and controls</h2>
+
+<h3>View selector and click mode</h3>
+<p>At the top of the Song zone, the <span class="ui">Grid</span> · <span class="ui">Disc</span> · <span class="ui">Map</span> · <span class="ui">Score</span> selector changes how the same piece is displayed; the chosen view is remembered. On the right, <span class="ui">Listen</span> · <span class="ui">Insert after</span> · <span class="ui">Replace</span> sets what a click on a chord in the <a href="en_map.html">Map</a> does.</p>
+
+<h3>Chord cards</h3>
+<p>One card per chord, in columns proportional to its duration (a half-bar takes up half the width). Each card shows:</p>
+<ul>
+  <li>at the top left, the <strong>Roman numeral</strong> (I, iii, V/iii, ♭VII…), i.e. the position of the chord in the key;</li>
+  <li>in the centre, the <strong>chord name</strong> (Cmaj9, B7♭13…);</li>
+  <li>below, the <strong>suggested mode</strong> (C ionian, E phrygian…);</li>
+  <li>at the top right, the <strong>bass note and its octave</strong> (C3, B2…);</li>
+  <li>a coloured edge on the left: <span class="T">tonic</span>, <span class="SD">subdominant</span> or <span class="D">dominant</span>.</li>
+</ul>
+<p>The headings "A · C major" and "Bridge (B) · A minor · form A B" separate the grid and the bridge. Hovering over a card shows the harmonic reason for the chord in a tooltip (for example "Dominante secondaire — crée une tension qui se résout sur iii"). During playback, the card being played is highlighted.</p>
+<p><strong>Clicking a card</strong>: selects the chord (amber outline), plays it and opens its detail panel. The <kbd>←</kbd> <kbd>→</kbd> arrows move to the previous or next chord; <kbd>Delete</kbd> or <kbd>⌫</kbd> removes it.</p>
+
+<h3>Detail panel: header and chord settings</h3>
+<figure>
+  <img src="screenshots/en/grid-detail.png" alt="Detail panel for Em7: piano view, duration, octave, Listen, Delete, chord notes, suggested mode, Replace with, Continue with">
+  <figcaption>The detail panel for the Em7 chord.</figcaption>
+</figure>
+<table>
+  <tr><th>Element</th><th>Role and effect</th></tr>
+  <tr><td>Name, numeral, function</td><td>Reminder of the selected chord (Em7 · iii · Tonic), followed by its harmonic explanation.</td></tr>
+  <tr><td><span class="ui">Piano</span> · <span class="ui">Bass 4</span> · <span class="ui">Bass 5</span> · <span class="ui">Guitar 6</span> · <span class="ui">Guitar 7</span> · <span class="ui">Ukulele</span></td><td>Instrument of the diagram on the right. The choice is remembered and shared with the Score view.</td></tr>
+  <tr><td>Duration</td><td><em>Half-bar</em> (or <em>Beat start</em> when the bar cannot be split into two equal halves), <em>1 bar</em>, <em>2 bars</em>. Changes the duration of this chord only, without regenerating.</td></tr>
+  <tr><td>Octave</td><td>−2 to +2: moves this chord (and its bass) up or down one or two octaves, to avoid a jump in register or to create a contrast.</td></tr>
+  <tr><td><span class="ui">Listen</span></td><td>Plays the chord alone, with its bass, according to the Chords 1 settings.</td></tr>
+  <tr><td><span class="ui">Delete</span></td><td>Removes the chord from the grid. Greyed out when the grid has only one chord left. Undoable.</td></tr>
+</table>
+
+<h3>Chord notes and suggested mode</h3>
+<p><strong>Chord notes</strong>: the notes, written in the spelling of the key (E G B D). The diagram places them on the chosen instrument, with three markers: <span class="D">root</span>, <span class="SD">chord notes</span>, <span class="T">○ mode notes</span> (on piano).</p>
+<p><strong>Suggested mode</strong>: the scale to use over this chord when improvising or writing a melody, with its notes (E phrygian: E F G A B C D).</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px">
+<figure>
+  <img src="screenshots/en/grid-detail-guitar.png" alt="Chord detail in Guitar 6 view: fretboard diagram and tablature">
+  <figcaption><span class="ui">Guitar 6</span> view: horizontal diagram (nut on the left, highest string at the top), numbered fingers, tablature below.</figcaption>
+</figure>
+<figure>
+  <img src="screenshots/en/grid-detail-bass.png" alt="Chord detail in Bass 4 view">
+  <figcaption><span class="ui">Bass 4</span> view: position of the chord on the bass neck and suggested arpeggio.</figcaption>
+</figure>
+</div>
+<p>Fingering conventions: numbers 1 to 4 = index, middle, ring, little finger; 0 or ○ = open string; × = muted string. Each note is shown with its degree (1, ♭3, 5, ♭7…). The guitar looks for a playable position: root on the bass, third and seventh present, a span of three frets at most, barre if necessary.</p>
+
+<h3>Replace with</h3>
+<p>Alternatives of the same duration as the selected chord, grouped into families. A click replaces the chord (undoable) and plays it.</p>
+<table>
+  <tr><th>Group</th><th>Content</th><th>When to use it</th></tr>
+  <tr><td>Different color</td><td>The same degree with another quality (C6, Cmaj7, C6/9, Cmaj13…).</td><td>Keep the function and the bass, change the flavour.</td></tr>
+  <tr><td>Same function</td><td>Other degrees with the same function (for Em7: Cmaj9, Am11, E♭maj13).</td><td>Change chord without breaking the progression.</td></tr>
+  <tr><td>Toward next chord</td><td>Chords that prepare the next chord: secondary dominant (V/vi), tritone substitution (subV/vi), passing diminished (vii°/vi), relative ii (ii/vi).</td><td>Create a tension that leads to the next chord.</td></tr>
+</table>
+<p>When there is no relevant alternative, the panel shows "No obvious alternative here."</p>
+
+<h3>Continue with</h3>
+<p>Up to 12 chords that can follow the selected chord, ranked in three tiers according to their probability in the chosen style, mood and colour:</p>
+<table>
+  <tr><th>Tier</th><th>Probability</th><th>Effect on the ear</th></tr>
+  <tr><td>expected</td><td>16 % and more</td><td>Natural, idiomatic progression.</td></tr>
+  <tr><td>colorful</td><td>6 % to 16 %</td><td>More original, still fluid.</td></tr>
+  <tr><td>surprising</td><td>less than 6 %</td><td>Marked effect, to place with intention.</td></tr>
+</table>
+<p>A click <strong>inserts</strong> the chord right after the selected chord, for a duration of one bar (undoable). The grid grows by the same amount.</p>
+
+<h2>Modal windows</h2>
+<p>The Grid view opens no windows: all edits are made in the detail panel, below the grid.</p>
+
+<h2>Usage examples</h2>
+<div class="example" data-label="Make a cadence more jazzy">
+<p>Select the chord that precedes the final tonic (for example G13). Under <strong>Replace with › Toward next chord</strong>, choose the tritone substitution (D♭7, noted subV): the bass then descends by a semitone to the tonic.</p>
+</div>
+<div class="example" data-label="Extend a four-bar grid">
+<p>Select the last chord, then click an <em>expected</em> chord under <strong>Continue with</strong>: it is added to the end. Repeat to build a phrase, listening to each addition.</p>
+</div>
+<div class="example" data-label="Find a guitar fingering">
+<p>Choose <span class="ui">Guitar 6</span>, then move through the grid with <kbd>→</kbd>: the diagram and tablature of each chord are shown while it sounds.</p>
+</div>
+
+<footer>Documentation generated on December 16, 2026 · Harmonie</footer>
+</main>
+</body>
+</html>

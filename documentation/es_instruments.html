@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instrumentos — Documentación Harmonie</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="es_index.html">← Volver al índice</a>
+
+<h1>Instrumentos</h1>
+<p class="lede">Cinco paneles regulan la forma en que se toca la pieza: <strong>Acordes 1</strong>, <strong>Acordes 2</strong>, <strong>Bajo</strong>, <strong>Melodía</strong> y <strong>Batería</strong>. Comparten la misma organización, de modo que un ajuste aprendido en uno se encuentra en los demás.</p>
+<p>Pasa el cursor sobre un ajuste en la aplicación: un globo recuerda lo que hace. Esta página detalla los rangos de los cursores y el efecto de cada opción.</p>
+
+<h2>Vista general de la interfaz</h2>
+<figure>
+  <img src="screenshots/es/instruments.png" alt="Zona Instrumentos: paneles Acordes 1, Acordes 2 (desactivado), Bajo, Melodía y Batería">
+  <figcaption>La zona Instrumentos. Acordes 2 está desactivado (atenuado); las otras cuatro partes suenan.</figcaption>
+</figure>
+
+<h2>Funciones y controles</h2>
+
+<h3>Ajustes comunes a todos los paneles</h3>
+<table>
+  <tr><th>Control</th><th>Tipo</th><th>Efecto</th></tr>
+  <tr><td>Interruptor (a la izquierda del nombre)</td><td>activado / apagado</td><td>Apagado, el instrumento no suena ni se exporta a MIDI, y su panel queda atenuado. Sus ajustes se conservan. Atajos: <kbd>M</kbd> para la melodía, <kbd>B</kbd> para la batería.</td></tr>
+  <tr><td><span class="ui">↻ Regenerar</span></td><td>botón</td><td>Nueva tirada solo para este instrumento, y activa la parte si estaba apagada. En Acordes 1, es una nueva rejilla de acordes (atajo <kbd>G</kbd>); en los demás, una nueva línea con la misma rejilla (<kbd>N</kbd> para la melodía).</td></tr>
+  <tr><td>Toque</td><td>lista</td><td>La manera de tocar (detallada por instrumento más abajo).</td></tr>
+  <tr><td>Color</td><td>cursor 0–100</td><td>Riqueza de las notas: de notas seguras (0) a notas más coloreadas (100). Sentido preciso por instrumento más abajo.</td></tr>
+  <tr><td>Variación</td><td>cursor 0–100</td><td>En 0, cada compás se repite idéntico; al subir, se añaden o quitan golpes y las repeticiones cambian. A partir de 95, dos compases consecutivos son claramente distintos.</td></tr>
+  <tr><td>Volumen</td><td>cursor 0–100</td><td>Nivel de la parte, en directo. 80 es el nivel nominal; 0 la silencia sin apagarla. Al escuchar, la curva es cuadrática (40 ≈ un cuarto del nivel nominal).</td></tr>
+  <tr><td>Dinámica</td><td>cursor 0–100</td><td>Contraste de los acentos según la posición en el compás. 0: todas las notas al mismo nivel, toque plano; 50: acentos naturales; 100: tiempos fuertes muy marcados, ataques enérgicos.</td></tr>
+</table>
+<p>Los valores de los cursores aparecen a la derecha de cada uno. Se aplican desde la siguiente reproducción, salvo el <strong>Color de Acordes 1</strong> y sus <strong>Compases</strong>, que afectan a la generación de la rejilla.</p>
+
+<h3>Acordes 1</h3>
+<p>La parte armónica principal: también fija la propia rejilla.</p>
+<table>
+  <tr><th>Ajuste</th><th>Valores</th><th>Efecto</th></tr>
+  <tr><td>Toque</td><td>Patrón del estilo · En bloque · Arpegio ascendente · Arpegio descendente · Arpegio ida y vuelta · Arpegio aleatorio</td><td><em>Patrón del estilo</em>: el acompañamiento típico del estilo (bombeo, skank de reggae, comping de jazz…). <em>En bloque</em>: el acorde completo en cada cambio. <em>Arpegios</em>: las notas del acorde una tras otra, en el sentido elegido, sin invadir nunca el acorde siguiente.</td></tr>
+  <tr><td>Patrón <em>(visible solo en arpegio)</em></td><td>Regular · Lento · Gallop · Charleston · Tresillo · Alberti</td><td>Ritmo del arpegio: regular en corcheas, más lento, gallop (larga-breve-breve), charleston, tresillo (3+3+2), bajo de Alberti (grave-agudo-medio-agudo).</td></tr>
+  <tr><td>Compases</td><td>4 · 8 · 12 · 16 compases</td><td>Longitud de la rejilla. <strong>Genera una nueva rejilla.</strong></td></tr>
+  <tr><td>Registro</td><td>Grave · Medio · Agudo</td><td>Altura de los acordes (desplazamiento de una quinta por escalón).</td></tr>
+  <tr><td>Timbre</td><td>Auto · Piano · Guitarra · Pad · Pulsado · Órgano · Distorsionado · Metales · Sinte</td><td><em>Auto</em> sigue el estilo (guitarra para el rock, distorsionado para el metal, piano eléctrico para el jazz, pad para la electrónica…). Los demás valores imponen un sonido.</td></tr>
+  <tr><td>Densidad</td><td>0–100</td><td>Con el toque <em>Patrón del estilo</em>: por debajo de 33, un acorde sostenido por cambio; de 33 a 66, el patrón del estilo; por encima de 66, todas las corcheas. En arpegio, una densidad por debajo de 50 agujerea el arpegio (silencios).</td></tr>
+  <tr><td>Duración</td><td>0–100</td><td>Longitud de las notas: 0 = staccato (picado), 50 = normal, 100 = sostenido.</td></tr>
+  <tr><td>Aireado</td><td>0–100</td><td>Aligera el acorde quitando notas, conservando la nota superior. 0 = acorde completo; 100 = acorde reducido a lo esencial.</td></tr>
+  <tr><td>Color</td><td>0–100</td><td>Riqueza armónica de la <strong>próxima</strong> rejilla: cuanto más sube, más extensiones (novenas, treceavas), préstamos, dominantes secundarias y acordes de paso, y más grados distintos. Solo actúa tras <span class="ui">↻ Regenerar</span>.</td></tr>
+</table>
+<figure>
+  <img src="screenshots/es/instruments-arpeggio.png" alt="Panel Acordes 1 en Arpegio ascendente, con el selector Patrón visible" style="max-width:280px">
+  <figcaption>En arpegio, el selector <span class="ui">Patrón</span> aparece bajo <span class="ui">Toque</span>.</figcaption>
+</figure>
+<div class="example" data-label="Ejemplo verificado — Color">Con el estilo Jazz, un color de 0 da rejillas del tipo <code>C6 · Dm7 · G7 · Am7 · Cmaj7</code> (acordes de cuatro sonidos sencillos); hacia 100 aparecen <code>Dm9</code>, <code>G9</code>, <code>Am9</code>. El sorteo sigue siendo aleatorio: regenera varias veces para comparar.</div>
+
+<h3>Acordes 2</h3>
+<p>Un segundo instrumento de acordes, apagado por defecto, para doblar o responder a Acordes 1 (por ejemplo, una guitarra sobre un piano). Retoma las mismas rejillas con su propio toque, su propio sonido y su propio volumen.</p>
+<figure>
+  <img src="screenshots/es/instruments-chords2.png" alt="Panel Acordes 2 activado" style="max-width:280px">
+  <figcaption>Acordes 2 activado.</figcaption>
+</figure>
+<table>
+  <tr><th>Ajuste</th><th>Diferencia con Acordes 1</th></tr>
+  <tr><td>Dónde</td><td>Sustituye a <em>Compases</em>: <em>En todas</em>, <em>Compases impares</em>, <em>Compases pares</em>, <em>Primera mitad</em>, <em>Segunda mitad</em> (de la rejilla A, puente no contado). Fuera de eso, Acordes 2 calla.</td></tr>
+  <tr><td>Timbre</td><td>Sonido propio de este segundo instrumento (Guitarra por defecto; <em>Auto</em> sigue el estilo).</td></tr>
+  <tr><td>Sin Color</td><td>Toca los acordes de la rejilla, sin influir en su generación.</td></tr>
+</table>
+<p>Toque, Patrón, Registro, Densidad, Duración, Aireado, Variación, Volumen (60 por defecto) y Dinámica funcionan como en Acordes 1.</p>
+
+<h3>Bajo</h3>
+<p>Dos ajustes distintos: <strong>Toque</strong> indica <em>qué notas</em>, <strong>Ritmo</strong> indica <em>cuándo</em>.</p>
+<table>
+  <tr><th>Toque</th><th>Notas que suenan</th></tr>
+  <tr><td>Patrón del estilo</td><td>El bajo integrado en el patrón del estilo (el Ritmo queda entonces atenuado).</td></tr>
+  <tr><td>Fundamental</td><td>La fundamental sola.</td></tr>
+  <tr><td>Fundamental y quinta</td><td>Alternancia fundamental / quinta (country, polka).</td></tr>
+  <tr><td>Fundamental y octava</td><td>Alternancia fundamental / octava (disco).</td></tr>
+  <tr><td>Arpegio</td><td>Las notas del acorde en sentido ascendente; en ida y vuelta cuando el color supera 60.</td></tr>
+  <tr><td>Walking bass</td><td>Una nota por tiempo, por movimientos conjuntos, con una aproximación a la fundamental siguiente (jazz).</td></tr>
+  <tr><td>Pedal</td><td>La tónica de la pieza, sostenida bajo todos los acordes.</td></tr>
+  <tr><td>Riff</td><td>Un motivo corto tocado una vez, transpuesto a cada acorde.</td></tr>
+  <tr><td>Línea cantabile</td><td>Una línea melódica conjunta, de ritmo libre.</td></tr>
+  <tr><td>Aleatorio</td><td>Notas del acorde elegidas al azar.</td></tr>
+</table>
+<table>
+  <tr><th>Ritmo</th><th>Colocación</th></tr>
+  <tr><td>Según el toque</td><td>El valor natural del toque (blancas para la fundamental, negras para la quinta y el walking bass, corcheas para la octava, redondas para el pedal).</td></tr>
+  <tr><td>Redondas · Blancas · Negras · Corcheas · Tresillos · Semicorcheas</td><td>Valor fijo.</td></tr>
+  <tr><td>Sincopado (3+3+2)</td><td>Tres notas por blanca, al estilo del tresillo.</td></tr>
+  <tr><td>Bombeo (tiempos 1 y 3)</td><td>Una nota en el primer y el tercer tiempo.</td></tr>
+  <tr><td>Anticipado</td><td>Sincopado; la última nota llega una corchea antes del cambio de acorde, ya sobre la fundamental siguiente.</td></tr>
+  <tr><td>Con notas fantasma</td><td>Negras, intercaladas con notas apagadas.</td></tr>
+  <tr><td>En el bombo</td><td>Una nota en cada golpe de bombo de la batería.</td></tr>
+</table>
+<p><strong>Compases</strong> (<em>Toda la rejilla</em>, o motivo de 1, 2, 4, 8 compases): longitud de la línea, repetida después en los siguientes acordes. Un motivo corto da un bajo repetitivo, fácil de memorizar. <strong>Duraciones variables</strong> (0–100) acorta algunas notas al azar para un fraseo más vivo. <strong>Color</strong>: notas seguras (0) a aproximaciones cromáticas (100).</p>
+
+<h3>Melodía</h3>
+<table>
+  <tr><th>Ajuste</th><th>Valores</th><th>Efecto</th></tr>
+  <tr><td>Toque</td><td>Notas largas · Duraciones mixtas · Notas rápidas</td><td>Duración de las notas: sobre todo blancas y negras; de corchea a blanca; de semicorchea a negra.</td></tr>
+  <tr><td>Compases</td><td>Toda la rejilla · motivo de 1, 2, 4, 8 compases</td><td>Longitud de la frase, repetida en los acordes siguientes.</td></tr>
+  <tr><td>Octava</td><td>Muy grave (−2) · Grave (−1) · Medio · Agudo (+1) · Muy agudo (+2)</td><td>Registro de la melodía, por octavas.</td></tr>
+  <tr><td>Contorno</td><td>Libre · Ascendente · Descendente</td><td>Pendiente general de las frases: ascendente (impulso), descendente (calma, tristeza).</td></tr>
+  <tr><td>Dónde</td><td>Todos los acordes · Acordes impares · Acordes pares · Solo en la tónica</td><td>Acordes sobre los que se posa la melodía; en los demás, calla (toque de pregunta y respuesta).</td></tr>
+  <tr><td>Estribillo</td><td>Ninguno · Cada 2, 4 u 8 compases</td><td>Alterna estrofa y estribillo por bloques de N compases; el estribillo repite el mismo motivo en cada pasada.</td></tr>
+  <tr><td>Respiración</td><td>0–100 (25 por defecto)</td><td>0: frase continua; 100: melodía muy aireada, con silencios frecuentes y finales de frase respirados.</td></tr>
+  <tr><td>Glissando</td><td>0–100</td><td>Enlaza las notas: 0 separadas, valores medios legato, parte alta del rango portamento (deslizado).</td></tr>
+  <tr><td>Color</td><td>0–100</td><td>De las notas del acorde (0, muy consonante) a las notas del modo y a intervalos más amplios (100).</td></tr>
+</table>
+<p>La melodía viene apagada por defecto. El atajo <kbd>N</kbd> genera una nueva y la activa.</p>
+
+<h3>Batería</h3>
+<table>
+  <tr><th>Ajuste</th><th>Valores</th><th>Efecto</th></tr>
+  <tr><td>Toque</td><td>Suave · Estable · Enérgica</td><td>Nivel de intensidad; cada estilo tiene sus patrones para cada uno de los tres niveles.</td></tr>
+  <tr><td>Fills</td><td>Sin fill · Cada 2, 4, 8 o 16 compases</td><td>Un redoble al final del ciclo; el mismo fill vuelve en cada vuelta. Las variaciones también se repiten en este ciclo.</td></tr>
+  <tr><td>Estilo de variación</td><td>Recto · Notas fantasma · Síncopas · Relajado · Denso</td><td>Un grano que se añade a los patrones, combinable con los fills: toque recto, notas pequeñas de caja, contratiempos, toque detrás del tiempo, patrón cargado.</td></tr>
+  <tr><td>Breaks</td><td>Ninguno · Cada 4, 8 o 16 compases</td><td>Batería y bajo callan en el último tiempo del compás correspondiente (el «stop» de un grupo); los acordes continúan.</td></tr>
+  <tr><td>Color</td><td>0–100</td><td>Por debajo de 20: kit despojado, charles en los tiempos; por debajo de 33: ni charles abierto ni notas fantasma; por encima de 66: notas fantasma y charles abiertos.</td></tr>
+  <tr><td>Dinámica</td><td>0–100</td><td>Por encima de 85 aproximadamente, golpe apoyado; en lo más alto, en toque enérgico, el charles se abre en los tiempos.</td></tr>
+</table>
+
+<h2>Ventanas modales</h2>
+<p>Los paneles de instrumentos no abren ninguna ventana; sus listas son menús desplegables del navegador.</p>
+
+<h2>Ejemplos de uso</h2>
+<div class="example" data-label="Balada piano-voz">
+<p>Acordes 1: Toque <em>Arpegio ida y vuelta</em>, Patrón <em>Lento</em>, Timbre <em>Piano</em>, Duración 80. Bajo: <em>Fundamental</em>, Ritmo <em>Redondas</em>. Batería apagada (<kbd>B</kbd>). Melodía: <em>Notas largas</em>, Respiración 50, Contorno <em>Descendente</em>.</p>
+</div>
+<div class="example" data-label="Groove funk">
+<p>Acordes 1: <em>Patrón del estilo</em>, Densidad 80, Duración 20 (staccato). Bajo: <em>Fundamental y octava</em>, Ritmo <em>Con notas fantasma</em>, Color 70. Batería: <em>Enérgica</em>, Estilo de variación <em>Notas fantasma</em>, Breaks cada 8 compases.</p>
+</div>
+<div class="example" data-label="Guitarra en respuesta al piano">
+<p>Activa Acordes 2, Timbre <em>Guitarra</em>, Registro <em>Agudo</em>, Dónde <em>Compases pares</em>, Volumen 50: la guitarra interviene un compás de cada dos, por encima del piano.</p>
+</div>
+
+<footer>Documentación generada el 16 de diciembre de 2026 · Harmonie</footer>
+</main>
+</body>
+</html>

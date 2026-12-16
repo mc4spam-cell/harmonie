@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escuchar, guardar, exportar — Documentación Harmonie</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="es_index.html">← Volver al índice</a>
+
+<h1>Escuchar, guardar, exportar</h1>
+<p class="lede">La barra fijada en la parte inferior de la pantalla permanece visible en todo momento. Sirve para escuchar la pieza, guardarla en un archivo, volver a cargar una copia guardada y exportarla en MIDI a un programa de música.</p>
+
+<h2>Vista general de la interfaz</h2>
+<figure>
+  <img src="screenshots/es/transport.png" alt="Barra de acciones: Reproducir, Guardar, Importar, Exportar">
+  <figcaption>La barra de acciones, en la parte inferior de la pantalla.</figcaption>
+</figure>
+
+<h2>Funciones y controles</h2>
+
+<h3>▶ Reproducir / ■ Parar</h3>
+<p>Inicia o detiene la reproducción (atajo <kbd>Espacio</kbd>). La pieza se repite <strong>en bucle</strong>, en el orden de interpretación (rejilla y, después, puente según la forma elegida), hasta que se detiene. Durante la reproducción, el botón pasa a <span class="ui">■ Parar</span> y el acorde que suena se resalta en la Rejilla, el Disco, el Mapa y la Partitura.</p>
+<p>Los ajustes siguen siendo modificables durante la reproducción: el volumen, el brillo y la mayoría de ajustes de instrumentos se oyen en la vuelta siguiente, sin cortar el sonido. Solo suenan los instrumentos activados.</p>
+<div class="tip" data-label="Consejo">El sonido lo genera el navegador (síntesis, sin muestras). Si no sale nada, compruebe que la pestaña no está silenciada y que el volumen del dispositivo no está a cero.</div>
+
+<h3>Guardar</h3>
+<p>Descarga un archivo <code>.json</code> que contiene toda la pieza: ajustes generales (tonalidad, modo, estilo, tempo, ambiente, compás, motivos propios, brillo), puente, ajustes de los cinco instrumentos y rejilla de acordes. Nombre propuesto: <code>harmonie-&lt;estilo&gt;-&lt;tónica&gt;[m]-&lt;tempo&gt;bpm.json</code>, por ejemplo <code>harmonie-jazz-C-132bpm.json</code> (el sostenido se escribe <code>s</code>; una <code>m</code> indica menor).</p>
+<p>Este archivo permite conservar varias piezas, llevarlas a otro dispositivo o compartirlas. El idioma y la vista mostrada no se guardan en él.</p>
+<div class="warning" data-label="Para saber">El globo de ayuda del botón habla de un «archivo XML»: el archivo producido es en realidad de formato JSON.</div>
+
+<h3>Importar</h3>
+<p>Vuelve a cargar un archivo producido por <span class="ui">Guardar</span>. La pieza en curso se reemplaza; la operación es <strong>anulable</strong> (<span class="ui">Deshacer</span> o <kbd>⌘Z</kbd> restaura la pieza anterior — verificado).</p>
+
+<h3>Exportar</h3>
+<p>Descarga un archivo MIDI estándar (<code>.mid</code>), producido con el mismo cálculo que la reproducción: lo que se oye es lo que se obtiene.</p>
+<table>
+  <tr><th>Contenido</th><th>Detalle</th></tr>
+  <tr><td>Pistas</td><td>Una pista por instrumento activado y que tenga notas: Acordes, Acordes 2, Bajo, Melodía, Batería (canal 10, sonidos General MIDI). Una parte desactivada no se exporta.</td></tr>
+  <tr><td>Marcadores</td><td>El nombre de cada acorde, colocado al inicio de este (visible en la pista de marcadores del programa). Los caracteres especiales se simplifican: <code>B°7</code> pasa a <code>Bdim7</code>, los acentos desaparecen.</td></tr>
+  <tr><td>Compás</td><td>La fórmula de compás de la pieza; 3/4 y los compases en /12 se escriben con un denominador admitido por MIDI (/2, /8).</td></tr>
+  <tr><td>Tempo</td><td>Redondeado al tempo «limpio» más cercano entre 50, 60, 64, 75, 80, 96, 100, 120, 125, 150, 160, 192 y 200 bpm, para evitar desvíos de tempo al importar en algunos programas (Ableton Live en particular). Ejemplos verificados: 132 → 125 bpm, 90 → 96 bpm.</td></tr>
+  <tr><td>Volumen</td><td>El volumen de cada instrumento se escribe en su pista.</td></tr>
+  <tr><td>Nombre del archivo</td><td><code>harmonie-&lt;estilo&gt;-&lt;tónica&gt;[m]-&lt;tempo&gt;bpm.mid</code>, con el tempo redondeado (por ejemplo <code>harmonie-jazz-C-125bpm.mid</code>).</td></tr>
+</table>
+<p>Tras la exportación, un mensaje resume el número de notas por parte y, si procede, el redondeo del tempo, por ejemplo: «MIDI: Acordes 116 · Bajo 48 · Melodía 52 · Batería 161 notas · 132 → 125 bpm».</p>
+<p>El brillo y los timbres de la aplicación no se transmiten tal cual: el programa de destino reproduce el archivo con sus propios sonidos.</p>
+
+<h2>Ventanas modales</h2>
+
+<h3>Guardar: descarga del archivo</h3>
+<ol class="chain">
+  <li>Clic en <span class="ui">Guardar</span>.</li>
+  <li>El navegador descarga el archivo, o abre su cuadro «Guardar como» si así lo ha configurado; el nombre propuesto es modificable.</li>
+  <li>Mensaje «Guardado: harmonie-jazz-C-132bpm.json». La pieza en curso no se modifica.</li>
+</ol>
+
+<h3>Importar: elección del archivo</h3>
+<ol class="chain">
+  <li>Clic en <span class="ui">Importar</span>.</li>
+  <li>Se abre el cuadro de selección de archivos del sistema, limitado a los archivos <code>.json</code>.</li>
+  <li>Archivo válido: la pieza se carga (ajustes, instrumentos, rejilla) y aparece el mensaje «Cargado: &lt;nombre del archivo&gt;». Archivo no reconocido: nada cambia y aparece el mensaje «Archivo ilegible.». Cerrar el cuadro sin elegir no hace nada.</li>
+</ol>
+<table>
+  <tr><th>Campo</th><th>Obligatorio</th><th>Validación</th></tr>
+  <tr><td>Archivo</td><td>sí</td><td>Debe ser un archivo guardado por Harmonie (formato <code>harmonie-preset</code>). El mismo archivo puede volver a cargarse varias veces.</td></tr>
+</table>
+
+<h3>Exportar: descarga MIDI</h3>
+<ol class="chain">
+  <li>Clic en <span class="ui">Exportar</span>.</li>
+  <li>El navegador descarga el archivo <code>.mid</code>.</li>
+  <li>Mensaje de resumen (notas por parte, redondeo del tempo). La pieza no se modifica.</li>
+</ol>
+
+<h2>Ejemplos de uso</h2>
+<div class="example" data-label="Conservar varias versiones de una pieza">
+<p>Guarde la versión que le guste y experimente libremente con <span class="ui">↻ Regenerar todo</span>. Para volver a la versión guardada, importe el archivo.</p>
+</div>
+<div class="example" data-label="Pasar a Ableton Live o GarageBand">
+<p>Ajuste el tempo a un valor de la lista (por ejemplo 120) para que el archivo conserve exactamente ese tempo, desactive los instrumentos que no necesite y haga clic en <span class="ui">Exportar</span>. Arrastre el archivo al programa: cada instrumento llega a su pista y los marcadores indican el nombre de los acordes.</p>
+</div>
+
+<footer>Documentación generada el 16 de diciembre de 2026 · Harmonie</footer>
+</main>
+</body>
+</html>

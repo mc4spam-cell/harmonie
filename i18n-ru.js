@@ -275,6 +275,7 @@ window.__i18nAdd('ru', {
   'sc.undo': 'Отменить',
   'about.author': 'Автор',
   'about.updated': 'Последнее обновление',
+  'about.doc': 'Документация',
 
   'fn.T': 'Тоника',
   'fn.SD': 'Субдоминанта',

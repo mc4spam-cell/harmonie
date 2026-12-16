@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instruments — Documentation Harmonie</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="fr_index.html">← Retour à l'index</a>
+
+<h1>Instruments</h1>
+<p class="lede">Cinq panneaux règlent la façon dont le morceau est joué : <strong>Accords 1</strong>, <strong>Accords 2</strong>, <strong>Basse</strong>, <strong>Mélodie</strong> et <strong>Batterie</strong>. Ils partagent la même organisation, si bien qu'un réglage appris sur l'un se retrouve sur les autres.</p>
+<p>Survolez un réglage dans l'application : une bulle rappelle ce qu'il fait. Cette page détaille les plages des curseurs et l'effet de chaque option.</p>
+
+<h2>Vue d'ensemble de l'interface</h2>
+<figure>
+  <img src="screenshots/fr/instruments.png" alt="Zone Instruments : panneaux Accords 1, Accords 2 (désactivé), Basse, Mélodie et Batterie">
+  <figcaption>La zone Instruments. Accords 2 est désactivé (grisé), les quatre autres parties jouent.</figcaption>
+</figure>
+
+<h2>Fonctions et contrôles</h2>
+
+<h3>Réglages communs à tous les panneaux</h3>
+<table>
+  <tr><th>Contrôle</th><th>Type</th><th>Effet</th></tr>
+  <tr><td>Interrupteur (à gauche du nom)</td><td>activé / coupé</td><td>Coupé, l'instrument n'est ni joué ni exporté en MIDI, et son panneau est grisé. Ses réglages sont conservés. Raccourcis : <kbd>M</kbd> pour la mélodie, <kbd>B</kbd> pour la batterie.</td></tr>
+  <tr><td><span class="ui">↻ Régénérer</span></td><td>bouton</td><td>Nouveau tirage pour cet instrument seulement, et active la partie si elle était coupée. Sur Accords 1, c'est une nouvelle grille d'accords (raccourci <kbd>G</kbd>) ; ailleurs, une nouvelle ligne avec la même grille (<kbd>N</kbd> pour la mélodie).</td></tr>
+  <tr><td>Jeu</td><td>liste</td><td>La manière de jouer (détaillée par instrument ci-dessous).</td></tr>
+  <tr><td>Couleur</td><td>curseur 0–100</td><td>Richesse des notes : de notes sûres (0) à des notes plus colorées (100). Sens précis par instrument ci-dessous.</td></tr>
+  <tr><td>Variation</td><td>curseur 0–100</td><td>À 0, chaque mesure se répète à l'identique ; en montant, des coups sont ajoutés ou retirés et les reprises changent. À partir de 95, deux mesures consécutives sont franchement différentes.</td></tr>
+  <tr><td>Volume</td><td>curseur 0–100</td><td>Niveau de la partie, en direct. 80 est le niveau nominal ; 0 la rend muette sans la couper. À l'écoute la courbe est quadratique (40 ≈ un quart du niveau nominal).</td></tr>
+  <tr><td>Dynamique</td><td>curseur 0–100</td><td>Contraste des accents selon la place dans la mesure. 0 : toutes les notes au même niveau, jeu plat ; 50 : accents naturels ; 100 : temps forts très marqués, attaques appuyées.</td></tr>
+</table>
+<p>Les valeurs des curseurs s'affichent à droite de chacun. Elles s'appliquent dès la lecture suivante, sauf la <strong>Couleur d'Accords 1</strong> et ses <strong>Mesures</strong>, qui concernent la génération de la grille.</p>
+
+<h3>Accords 1</h3>
+<p>La partie harmonique principale : elle fixe aussi la grille elle-même.</p>
+<table>
+  <tr><th>Réglage</th><th>Valeurs</th><th>Effet</th></tr>
+  <tr><td>Jeu</td><td>Motif du style · Plaqués · Arpège montant · Arpège descendant · Arpège aller-retour · Arpège aléatoire</td><td><em>Motif du style</em> : l'accompagnement typique du style (pompe, skank reggae, comping jazz…). <em>Plaqués</em> : l'accord complet à chaque changement. <em>Arpèges</em> : les notes de l'accord l'une après l'autre, dans le sens choisi, sans jamais déborder sur l'accord suivant.</td></tr>
+  <tr><td>Motif <em>(visible seulement en arpège)</em></td><td>Régulier · Lent · Gallop · Charleston · Tresillo · Alberti</td><td>Rythme de l'arpège : régulier en croches, plus lent, galop (longue-brève-brève), charleston, tresillo (3+3+2), basse d'Alberti (grave-aigu-médium-aigu).</td></tr>
+  <tr><td>Mesures</td><td>4 · 8 · 12 · 16 mesures</td><td>Longueur de la grille. <strong>Génère une nouvelle grille.</strong></td></tr>
+  <tr><td>Registre</td><td>Grave · Médium · Aigu</td><td>Hauteur des accords (décalage d'une quinte par cran).</td></tr>
+  <tr><td>Timbre</td><td>Auto · Piano · Guitare · Nappe · Pincé · Orgue · Saturé · Cuivres · Synthé</td><td><em>Auto</em> suit le style (guitare pour le rock, saturé pour le metal, piano électrique pour le jazz, nappe pour l'électro…). Les autres valeurs imposent un son.</td></tr>
+  <tr><td>Densité</td><td>0–100</td><td>Avec le jeu <em>Motif du style</em> : sous 33, un accord tenu par changement ; de 33 à 66, le motif du style ; au-dessus de 66, toutes les croches. En arpège, une densité sous 50 troue l'arpège (silences).</td></tr>
+  <tr><td>Durée</td><td>0–100</td><td>Longueur des notes : 0 = staccato (piqué), 50 = normal, 100 = tenu.</td></tr>
+  <tr><td>Aération</td><td>0–100</td><td>Allège l'accord en retirant des notes, en gardant la note du dessus. 0 = accord complet ; 100 = accord réduit à l'essentiel.</td></tr>
+  <tr><td>Couleur</td><td>0–100</td><td>Richesse harmonique de la <strong>prochaine</strong> grille : plus elle monte, plus il y a d'extensions (neuvièmes, treizièmes), d'emprunts, de dominantes secondaires et d'accords de passage, et de degrés différents. N'agit qu'après <span class="ui">↻ Régénérer</span>.</td></tr>
+</table>
+<figure>
+  <img src="screenshots/fr/instruments-arpeggio.png" alt="Panneau Accords 1 en Arpège montant, avec le sélecteur Motif apparu" style="max-width:280px">
+  <figcaption>En arpège, le sélecteur <span class="ui">Motif</span> apparaît sous <span class="ui">Jeu</span>.</figcaption>
+</figure>
+<div class="example" data-label="Exemple vérifié — Couleur">Avec le style Jazz, une couleur de 0 donne des grilles du type <code>C6 · Dm7 · G7 · Am7 · Cmaj7</code> (accords de quatre sons simples) ; vers 100 apparaissent des <code>Dm9</code>, <code>G9</code>, <code>Am9</code>. Le tirage reste aléatoire : régénérez plusieurs fois pour comparer.</div>
+
+<h3>Accords 2</h3>
+<p>Un second instrument d'accords, coupé par défaut, pour doubler ou répondre à Accords 1 (par exemple une guitare au-dessus d'un piano). Il reprend les mêmes accords avec son propre jeu, son propre son et son propre volume.</p>
+<figure>
+  <img src="screenshots/fr/instruments-chords2.png" alt="Panneau Accords 2 activé" style="max-width:280px">
+  <figcaption>Accords 2 activé.</figcaption>
+</figure>
+<table>
+  <tr><th>Réglage</th><th>Différence avec Accords 1</th></tr>
+  <tr><td>Où</td><td>Remplace <em>Mesures</em> : <em>Partout</em>, <em>Mesures impaires</em>, <em>Mesures paires</em>, <em>Première moitié</em>, <em>Deuxième moitié</em> (de la grille A, pont non compté). Le reste du cycle, Accords 2 se tait.</td></tr>
+  <tr><td>Timbre</td><td>Son propre de ce second instrument (Guitare par défaut ; <em>Auto</em> suit le style).</td></tr>
+  <tr><td>Pas de Couleur</td><td>Il joue les accords de la grille, sans influer sur leur génération.</td></tr>
+</table>
+<p>Jeu, Motif, Registre, Densité, Durée, Aération, Variation, Volume (60 par défaut) et Dynamique fonctionnent comme sur Accords 1.</p>
+
+<h3>Basse</h3>
+<p>Deux réglages distincts : <strong>Jeu</strong> dit <em>quelles notes</em>, <strong>Rythme</strong> dit <em>quand</em>.</p>
+<table>
+  <tr><th>Jeu</th><th>Notes jouées</th></tr>
+  <tr><td>Motif du style</td><td>La basse intégrée au motif du style (le Rythme est alors grisé).</td></tr>
+  <tr><td>Fondamentale</td><td>La fondamentale seule.</td></tr>
+  <tr><td>Fondamentale et quinte</td><td>Alternance fondamentale / quinte (country, polka).</td></tr>
+  <tr><td>Fondamentale et octave</td><td>Alternance fondamentale / octave (disco).</td></tr>
+  <tr><td>Arpège</td><td>Les notes de l'accord en montant ; en aller-retour quand la couleur dépasse 60.</td></tr>
+  <tr><td>Walking bass</td><td>Une note par temps, par mouvements conjoints, avec une approche de la fondamentale suivante (jazz).</td></tr>
+  <tr><td>Pédale</td><td>La tonique du morceau, tenue sous tous les accords.</td></tr>
+  <tr><td>Riff</td><td>Un court motif tiré une fois, transposé sur chaque accord.</td></tr>
+  <tr><td>Ligne chantante</td><td>Une ligne mélodique conjointe, au rythme libre.</td></tr>
+  <tr><td>Aléatoire</td><td>Des notes de l'accord tirées au hasard.</td></tr>
+</table>
+<table>
+  <tr><th>Rythme</th><th>Placement</th></tr>
+  <tr><td>Selon le jeu</td><td>La valeur naturelle du jeu (blanches pour la fondamentale, noires pour la quinte et la walking bass, croches pour l'octave, rondes pour la pédale).</td></tr>
+  <tr><td>Rondes · Blanches · Noires · Croches · Triolets · Doubles croches</td><td>Valeur fixe.</td></tr>
+  <tr><td>Syncopé (3+3+2)</td><td>Trois notes par blanche, à la manière du tresillo.</td></tr>
+  <tr><td>Pompe (temps 1 et 3)</td><td>Une note sur le premier et le troisième temps.</td></tr>
+  <tr><td>Anticipé</td><td>Syncopé, la dernière note arrivant une croche avant le changement d'accord, déjà sur la fondamentale suivante.</td></tr>
+  <tr><td>Avec notes fantômes</td><td>Noires, entrecoupées de notes étouffées.</td></tr>
+  <tr><td>Calé sur la grosse caisse</td><td>Une note à chaque coup de grosse caisse de la batterie.</td></tr>
+</table>
+<p><strong>Mesures</strong> (<em>Toute la grille</em>, ou motif de 1, 2, 4, 8 mesures) : longueur de la ligne, rejouée ensuite sur les accords suivants. Un motif court donne une basse répétitive, facile à mémoriser. <strong>Durées variables</strong> (0–100) raccourcit certaines notes au hasard pour un phrasé plus vivant. <strong>Couleur</strong> : des notes sûres (0) aux approches chromatiques (100).</p>
+
+<h3>Mélodie</h3>
+<table>
+  <tr><th>Réglage</th><th>Valeurs</th><th>Effet</th></tr>
+  <tr><td>Jeu</td><td>Notes longues · Durées mêlées · Notes vives</td><td>Durée des notes : surtout blanches et noires ; de la croche à la blanche ; doubles croches à noires.</td></tr>
+  <tr><td>Mesures</td><td>Toute la grille · motif de 1, 2, 4, 8 mesures</td><td>Longueur de la phrase, rejouée sur les accords suivants.</td></tr>
+  <tr><td>Octave</td><td>Très grave (−2) · Grave (−1) · Médium · Aigu (+1) · Très aigu (+2)</td><td>Registre de la mélodie, par octaves.</td></tr>
+  <tr><td>Contour</td><td>Libre · Montant · Descendant</td><td>Pente générale des phrases : montante (élan), descendante (apaisement, tristesse).</td></tr>
+  <tr><td>Où jouer</td><td>Tous les accords · Accords impairs · Accords pairs · Sur la tonique seulement</td><td>Accords sur lesquels la mélodie se pose ; ailleurs, elle se tait (jeu en question-réponse).</td></tr>
+  <tr><td>Refrain</td><td>Aucun · Toutes les 2, 4 ou 8 mesures</td><td>Alterne couplet et refrain par blocs de N mesures ; le refrain rejoue le même motif à chaque passage.</td></tr>
+  <tr><td>Respiration</td><td>0–100 (25 par défaut)</td><td>0 : phrase continue ; 100 : mélodie très aérée, avec des silences fréquents et des fins de phrase respirées.</td></tr>
+  <tr><td>Glissando</td><td>0–100</td><td>Lie les notes : 0 détaché, valeurs moyennes legato, haut de la plage portamento (glissé).</td></tr>
+  <tr><td>Couleur</td><td>0–100</td><td>Des notes de l'accord (0, très consonant) aux notes du mode et à des intervalles plus larges (100).</td></tr>
+</table>
+<p>La mélodie est coupée par défaut. Le raccourci <kbd>N</kbd> en tire une nouvelle et l'active.</p>
+
+<h3>Batterie</h3>
+<table>
+  <tr><th>Réglage</th><th>Valeurs</th><th>Effet</th></tr>
+  <tr><td>Jeu</td><td>Feutrée · Posée · Énergique</td><td>Niveau d'intensité ; chaque style a ses motifs pour chacun des trois niveaux.</td></tr>
+  <tr><td>Fills</td><td>Sans fill · Toutes les 2, 4, 8 ou 16 mesures</td><td>Un roulement en fin de cycle ; le même fill revient à chaque tour. Les variations se répètent aussi sur ce cycle.</td></tr>
+  <tr><td>Style de variation</td><td>Droit · Notes fantômes · Syncopes · Laidback · Dense</td><td>Un grain qui s'ajoute aux motifs, combinable avec les fills : jeu droit, petites notes de caisse claire, contretemps, jeu en arrière du temps, motif chargé.</td></tr>
+  <tr><td>Breaks</td><td>Aucun · Toutes les 4, 8 ou 16 mesures</td><td>Batterie et basse se taisent sur le dernier temps de la mesure concernée (le « stop » d'un groupe), les accords continuent.</td></tr>
+  <tr><td>Couleur</td><td>0–100</td><td>Sous 20 : kit dépouillé, charleys sur les temps ; sous 33 : ni charley ouvert ni notes fantômes ; au-dessus de 66 : notes fantômes et charleys ouverts.</td></tr>
+  <tr><td>Dynamique</td><td>0–100</td><td>Au-delà de 85 environ, frappe appuyée ; tout en haut, en jeu énergique, le charley s'ouvre sur les temps.</td></tr>
+</table>
+
+<h2>Fenêtres modales</h2>
+<p>Les panneaux d'instruments n'ouvrent aucune fenêtre ; leurs listes sont des menus déroulants du navigateur.</p>
+
+<h2>Exemples d'utilisation</h2>
+<div class="example" data-label="Ballade piano-voix">
+<p>Accords 1 : Jeu <em>Arpège aller-retour</em>, Motif <em>Lent</em>, Timbre <em>Piano</em>, Durée 80. Basse : <em>Fondamentale</em>, Rythme <em>Rondes</em>. Batterie coupée (<kbd>B</kbd>). Mélodie : <em>Notes longues</em>, Respiration 50, Contour <em>Descendant</em>.</p>
+</div>
+<div class="example" data-label="Groove funk">
+<p>Accords 1 : <em>Motif du style</em>, Densité 80, Durée 20 (staccato). Basse : <em>Fondamentale et octave</em>, Rythme <em>Avec notes fantômes</em>, Couleur 70. Batterie : <em>Énergique</em>, Style de variation <em>Notes fantômes</em>, Breaks toutes les 8 mesures.</p>
+</div>
+<div class="example" data-label="Guitare en réponse au piano">
+<p>Activez Accords 2, Timbre <em>Guitare</em>, Registre <em>Aigu</em>, Où <em>Mesures paires</em>, Volume 50 : la guitare intervient une mesure sur deux, au-dessus du piano.</p>
+</div>
+
+<footer>Documentation générée le 16 décembre 2026 · Harmonie</footer>
+</main>
+</body>
+</html>

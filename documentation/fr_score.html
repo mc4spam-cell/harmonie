@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vue Partition — Documentation Harmonie</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="fr_index.html">← Retour à l'index</a>
+
+<h1>Vue Partition</h1>
+<p class="lede">La <strong>Partition</strong> écrit ce que joue une partie du morceau, au piano (portées) ou en tablature (basse, guitare, ukulélé), et la fait défiler pendant la lecture. Elle sert à jouer avec Harmonie : on suit la partition pendant que le reste de l'accompagnement tourne.</p>
+
+<h2>Vue d'ensemble de l'interface</h2>
+<figure>
+  <img src="screenshots/fr/score.png" alt="Vue Partition : sélecteurs Jouer et Reflète, case Décompte, portées de piano, clavier de l'accord courant">
+  <figcaption>La Partition au piano, reflétant la partie Accords 1.</figcaption>
+</figure>
+
+<h2>Fonctions et contrôles</h2>
+
+<h3>Jouer : l'instrument de lecture</h3>
+<p><span class="ui">Piano</span> · <span class="ui">Basse 4</span> · <span class="ui">Basse 5</span> · <span class="ui">Guitare 6</span> · <span class="ui">Guitare 7</span> · <span class="ui">Ukulele</span>. Le piano s'écrit sur deux portées (clé de sol et clé de fa) ; les autres en tablature, une ligne par corde, avec le numéro de case. Ce choix est partagé avec le panneau de détail des accords.</p>
+
+<h3>Reflète : la partie écrite</h3>
+<p><span class="ui">Accords 1</span> · <span class="ui">Accords 2</span> · <span class="ui">Basse</span> · <span class="ui">Mélodie</span>. La partition reproduit exactement les notes de cette partie, telles qu'elles sont jouées. Si la partie est coupée, la mention « (partie désactivée — affichage théorique) » le signale : les notes restent affichées mais ne sonnent pas.</p>
+<p>Quand la partie sort de la tessiture de l'instrument choisi (par exemple une mélodie aiguë lue à la basse), elle est ramenée dans l'octave jouable et une ligne l'indique au-dessus de la partition : « Transposée de 1 octave vers le bas pour tenir dans la tessiture. » Les notes sont écrites avec l'orthographe de la tonalité (F♯ en Ré majeur, G♭ en Ré♭ majeur).</p>
+<figure>
+  <img src="screenshots/fr/score-guitar.png" alt="Partition en tablature de Guitare 6 reflétant la Mélodie, avec le diagramme de l'accord courant">
+  <figcaption>Jouer <span class="ui">Guitare 6</span>, Reflète <span class="ui">Mélodie</span> : la mélodie en tablature, et le diagramme de l'accord courant.</figcaption>
+</figure>
+
+<h3>Décompte</h3>
+<p>Case à cocher (bulle : « Joue un clic sur une mesure avant le début »). Cochée, la lecture commence par une mesure de clic, pour avoir le temps de se placer avant de jouer.</p>
+
+<h3>La bande de partition</h3>
+<ul>
+  <li>Le nom de chaque accord est écrit au-dessus de la mesure, dans la couleur de sa fonction ; les notes jouées sont colorées de la même façon, la fondamentale en corail.</li>
+  <li>Les traits horizontaux qui prolongent les notes indiquent leur durée.</li>
+  <li>Pendant la lecture, l'accord en cours est marqué et la bande défile doucement pour le garder au centre. À l'arrêt, elle se cale sur l'accord sélectionné.</li>
+  <li>Clic sur une mesure : sélectionne l'accord correspondant et le joue.</li>
+</ul>
+
+<h3>Position de l'accord courant</h3>
+<p>Sous la bande, le grand schéma (clavier ou manche) montre l'accord en cours, avec la fondamentale, les notes de l'accord et, au piano, les notes du mode. Il suit la lecture. Dans cette vue, le panneau de détail habituel est masqué, puisque ce schéma le remplace.</p>
+
+<h2>Fenêtres modales</h2>
+<p>La vue Partition n'ouvre aucune fenêtre.</p>
+
+<h2>Exemples d'utilisation</h2>
+<div class="example" data-label="Apprendre la ligne de basse">
+<p>Choisissez <span class="ui">Basse 4</span> dans <strong>Jouer</strong> et <span class="ui">Basse</span> dans <strong>Reflète</strong>, baissez le tempo, cochez <strong>Décompte</strong>, puis lancez la lecture : la tablature défile avec la basse générée.</p>
+</div>
+<div class="example" data-label="Jouer la mélodie à la place de l'ordinateur">
+<p>Reflétez la <span class="ui">Mélodie</span> à la <span class="ui">Guitare 6</span>, puis coupez la mélodie dans son panneau (<kbd>M</kbd>) : la partition reste affichée (« affichage théorique ») et c'est vous qui jouez la mélodie sur l'accompagnement.</p>
+</div>
+
+<footer>Documentation générée le 16 décembre 2026 · Harmonie</footer>
+</main>
+</body>
+</html>

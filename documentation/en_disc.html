@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disc View — Harmonie Documentation</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="en_index.html">← Back to Documentation Index</a>
+
+<h1>Disc View</h1>
+<p class="lede">The <strong>Disc</strong> places the chords of the song on the circle of fifths. At a glance, you can see whether the grid stays close to the key or moves away from it, which chords dominate, and how they follow one another. It is an analysis view, useful for understanding a grid or comparing two generations.</p>
+
+<h2>Interface overview</h2>
+<figure>
+  <img src="screenshots/en/disc.png" alt="Disc view: circle of fifths with the chords of the song and an information panel on the right">
+  <figcaption>The Disc view of a Jazz grid in C major with a bridge in A minor.</figcaption>
+</figure>
+
+<h2>Functions and controls</h2>
+
+<h3>The circle</h3>
+<ul>
+  <li>The <strong>tonic is at the top</strong>; the positions are spaced a fifth apart (30°), so two neighbouring chords on the disc sound close to the ear.</li>
+  <li><strong>Outer ring</strong>: major chords and dominants. <strong>Inner ring</strong>: minor, half-diminished and diminished chords, placed next to their relative major (Am below C, Em below G).</li>
+  <li>The <strong>shaded sector</strong> groups I, IV, V and their relatives: this is the core of the key. A chord outside this sector is a borrowed chord or a modulation.</li>
+  <li>The <strong>size of each dot</strong> grows with the time spent on that chord: the bigger it is, the longer the music stays there.</li>
+  <li>The colour of the outline follows the function (<span class="T">tonic</span>, <span class="SD">subdominant</span>, <span class="D">dominant</span>); a dotted outline marks a chord of the bridge.</li>
+  <li><strong>Arrows</strong>: the movements in playing order, including the return to the beginning. Their thickness grows with the number of passages; they are dotted when they pass through the bridge.</li>
+</ul>
+<p><strong>Click on a dot</strong>: selects the first chord at this position, plays it and opens its detail panel (see <a href="en_grid.html">Grid and Chord Detail</a>).</p>
+
+<h3>The information panel</h3>
+<table>
+  <tr><th>Information</th><th>Reading</th></tr>
+  <tr><td>Key (C major)</td><td>The main key of the song.</td></tr>
+  <tr><td>Style · tempo · bridge</td><td>Reminder of the style, the tempo and the key of the bridge if there is one.</td></tr>
+  <tr><td>Three-colour bar</td><td>Share of time between tonic, subdominant and dominant, as a percentage. A grid that is very "tonic" is stable; a lot of dominant creates tension.</td></tr>
+  <tr><td>Counters</td><td>Number of distinct chords, of positions occupied on the disc, and of secondary dominants or passing chords.</td></tr>
+</table>
+
+<h2>Modal windows</h2>
+<p>The Disc view opens no window.</p>
+
+<h2>Usage examples</h2>
+<div class="example" data-label="Measuring how bold a grid is">
+<p>Compare a generated grid with Chords 1 Color set to 1 and another set to 90: the second occupies more positions, moves further out of the shaded sector and contains more secondary dominants.</p>
+</div>
+<div class="example" data-label="Seeing the effect of a bridge">
+<p>Add a bridge with <span class="ui">Dominant key</span>: new dotted dots appear a fifth further away, and dotted arrows link the grid to the bridge.</p>
+</div>
+
+<footer>Documentation generated on December 16, 2026 · Harmonie</footer>
+</main>
+</body>
+</html>

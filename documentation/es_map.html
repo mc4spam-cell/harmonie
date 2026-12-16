@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vista Mapa — Documentación Harmonie</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="es_index.html">← Volver al índice</a>
+
+<h1>Vista Mapa</h1>
+<p class="lede">El <strong>Mapa</strong> muestra todos los acordes disponibles en la tonalidad, ordenados por función, con el camino seguido por la canción y las continuaciones más probables de cada acorde. Sirve tanto para entender una rejilla como para componer una con el ratón, insertando o reemplazando acordes directamente desde el mapa.</p>
+
+<h2>Vista general de la interfaz</h2>
+<figure>
+  <img src="screenshots/es/map.png" alt="Vista Mapa: tres columnas Tónica, Subdominante, Dominante, acordes de la canción unidos por el camino, préstamos abajo">
+  <figcaption>El Mapa de Do mayor en estilo Jazz, con el acorde I (Cmaj9) seleccionado.</figcaption>
+</figure>
+
+<h2>Funciones y controles</h2>
+
+<h3>Barra del mapa</h3>
+<table>
+  <tr><th>Control</th><th>Efecto</th></tr>
+  <tr><td><span class="ui">Grille A</span> / <span class="ui">Pont B</span></td><td>Muestra el mapa de la tonalidad de la rejilla o la del puente (presente solo si hay un puente).</td></tr>
+  <tr><td>« C mayor · Jazz »</td><td>Recordatorio de la tonalidad y del estilo de los que dependen las probabilidades.</td></tr>
+  <tr><td><span class="ui">Toutes les transitions</span></td><td>Muestra todas las transiciones posibles en este estilo, incluidas las dominantes secundarias ausentes de la canción. Un segundo clic vuelve a la visualización normal.</td></tr>
+</table>
+
+<h3>Columnas y acordes</h3>
+<ul>
+  <li>Tres columnas: <span class="T">Tónica</span> (reposo), <span class="SD">Subdominante</span> (partida), <span class="D">Dominante</span> (tensión). Cada círculo lleva la cifra romana y el nombre del acorde.</li>
+  <li>Debajo de la línea <strong>Préstamos</strong>, en línea de puntos: los acordes tomados de otros modos (♭III, iv, ♭VI, ♭VII, ♭II, v, ♯ivø…).</li>
+  <li>Los acordes presentes en la canción aparecen rellenos; el pequeño número debajo indica sus posiciones en el orden de interpretación («1 · 5»: primer y quinto acorde).</li>
+  <li>Las <strong>dominantes secundarias</strong> (V/iii, subV/V…) son pequeños rectángulos unidos al acorde que preparan. Aparecen si están en la canción, si se pasa el cursor sobre su destino o está seleccionado, o con <span class="ui">Todas las transiciones</span>.</li>
+  <li>El <strong>camino de la canción</strong>: flechas grises curvas unen los acordes sucesivos.</li>
+</ul>
+
+<h3>Pasar el cursor sobre un acorde</h3>
+<figure>
+  <img src="screenshots/es/map-hover.png" alt="Mapa con el acorde V (G13sus4) señalado: flechas hacia I 49 %, vi 23 %, IV 14 %, iii 8 %">
+  <figcaption>Pasar el cursor sobre el acorde V: sus continuaciones posibles y su probabilidad.</figcaption>
+</figure>
+<p>Pasar el cursor sobre un acorde muestra sus flechas salientes con la probabilidad de cada continuación (a partir de 3 %), calculada según el estilo, el ambiente y el color. Debajo del mapa, una línea resume el acorde: nombre, función, explicación, posiciones en la canción y duración, y las cuatro « Continuaciones más naturales ». La leyenda recuerda los tres signos: camino de la canción, préstamo, dominante secundaria → su destino.</p>
+
+<h3>Clic en un acorde: Escuchar, Insertar después, Reemplazar</h3>
+<p>El selector a la derecha del encabezado Canción decide el efecto de un clic en el mapa:</p>
+<table>
+  <tr><th>Modo</th><th>Efecto del clic</th></tr>
+  <tr><td><span class="ui">Escuchar</span></td><td>Reproduce el acorde. Si está en la canción, se selecciona su primera aparición; si no, queda fijado y destacado con sus continuaciones, para explorarlo.</td></tr>
+  <tr><td><span class="ui">Insertar después</span></td><td>Inserta el acorde después del acorde seleccionado, durante un compás. Se puede deshacer.</td></tr>
+  <tr><td><span class="ui">Reemplazar</span></td><td>Reemplaza el acorde seleccionado, conservando su duración. Se puede deshacer.</td></tr>
+</table>
+<p>En todos los casos, el acorde suena si la reproducción está detenida. Durante la reproducción, el acorde en curso se ilumina en el mapa y el último encadenamiento se anima.</p>
+
+<h2>Ventanas modales</h2>
+<p>La vista Mapa no abre ninguna ventana; debajo del mapa se muestra el panel de detalle del acorde seleccionado (véase <a href="es_grid.html">Rejilla y detalle de un acorde</a>).</p>
+
+<h2>Ejemplos de uso</h2>
+<div class="example" data-label="Componer con el ratón">
+<p>Seleccione el primer acorde en la rejilla, cambie el mapa a <span class="ui">Insertar después</span> y haga clic sucesivamente en ii, V y I: la secuencia ii–V–I se añade detrás del primer acorde. Vuelva a <span class="ui">Escuchar</span> para explorar sin modificar nada.</p>
+</div>
+<div class="example" data-label="Probar un préstamo">
+<p>Seleccione un IV, pase a <span class="ui">Reemplazar</span> y haga clic en <em>iv</em> (Fm) entre los préstamos: la subdominante menor da un color nostálgico propio de las baladas.</p>
+</div>
+
+<footer>Documentación generada el 16 de diciembre de 2026 · Harmonie</footer>
+</main>
+</body>
+</html>

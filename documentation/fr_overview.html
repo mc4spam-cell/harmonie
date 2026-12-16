@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prise en main — Documentation Harmonie</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="fr_index.html">← Retour à l'index</a>
+
+<h1>Prise en main</h1>
+<p class="lede">Harmonie génère une suite d'accords complète, avec ses modes, une basse, une mélodie et une batterie, à partir de quelques choix : un style, une tonalité, une mesure, une ambiance. On écoute le résultat, on le retouche accord par accord, puis on l'enregistre ou on l'exporte en MIDI vers un logiciel de musique.</p>
+<p>Cette page s'adresse à toute personne qui découvre l'application : compositeur en panne d'idée, musicien qui veut un accompagnement pour s'exercer, élève qui veut comprendre pourquoi un accord « sonne ». Elle présente l'organisation de l'écran et un premier parcours complet. Aucune inscription n'est nécessaire : l'application fonctionne entièrement dans le navigateur.</p>
+
+<h2>Vue d'ensemble de l'interface</h2>
+<figure>
+  <img src="screenshots/fr/overview.png" alt="Écran principal d'Harmonie : en-tête, zone Général, panneaux d'instruments et barre d'actions en bas">
+  <figcaption>L'écran principal, tel qu'il apparaît à l'ouverture (largeur 1440 px).</figcaption>
+</figure>
+<p>L'écran se lit de haut en bas, dans l'ordre où l'on travaille :</p>
+<table>
+  <tr><th>Zone</th><th>Rôle</th><th>Page détaillée</th></tr>
+  <tr><td>En-tête</td><td>Nom de l'application, bouton <span class="ui">i</span> (raccourcis et informations) et drapeau de la langue.</td><td><a href="fr_help-language.html">Aide et langues</a></td></tr>
+  <tr><td><strong>Général</strong></td><td>Les réglages qui concernent tout le morceau : famille et style, tonalité, mesure, tempo, ambiance, brillance, pont.</td><td><a href="fr_general.html">Zone Général</a></td></tr>
+  <tr><td><strong>Instruments</strong></td><td>Cinq panneaux (Accords 1, Accords 2, Basse, Mélodie, Batterie) avec les mêmes familles de réglages.</td><td><a href="fr_instruments.html">Instruments</a></td></tr>
+  <tr><td><strong>Morceau</strong></td><td>Le résultat, sous quatre vues au choix : Grille, Disque, Carte, Partition. Sous la vue, le panneau de détail de l'accord sélectionné.</td><td><a href="fr_grid.html">Grille</a>, <a href="fr_disc.html">Disque</a>, <a href="fr_map.html">Carte</a>, <a href="fr_score.html">Partition</a></td></tr>
+  <tr><td>Barre d'actions (en bas, toujours visible)</td><td><span class="ui">▶ Lecture</span>, <span class="ui">Enregistrer</span>, <span class="ui">Importer</span>, <span class="ui">Exporter</span>.</td><td><a href="fr_transport.html">Écouter, enregistrer, exporter</a></td></tr>
+</table>
+
+<h2>Fonctions et contrôles</h2>
+<h3>Ce que l'application fait pour vous</h3>
+<p>Harmonie applique des règles de théorie musicale (et non des statistiques sur des morceaux existants) : elle choisit des degrés (I, ii, IV, V, vi, emprunts…), les enrichit (dominantes secondaires, accords de passage) et attribue à chaque accord un mode conseillé pour improviser ou écrire une mélodie. Chaque accord affiché porte sa fonction, repérée par une couleur constante dans toute l'application :</p>
+<table>
+  <tr><th>Couleur</th><th>Fonction</th><th>Ce que l'oreille perçoit</th></tr>
+  <tr><td class="T">Vert-bleu</td><td>Tonique (T)</td><td>Le repos, le point d'arrivée.</td></tr>
+  <tr><td class="SD">Ambre</td><td>Sous-dominante (SD)</td><td>Le départ, l'éloignement.</td></tr>
+  <tr><td class="D">Corail</td><td>Dominante (D)</td><td>La tension, qui appelle la résolution.</td></tr>
+</table>
+
+<h3>Générer, puis retoucher</h3>
+<p>Le principe de travail est toujours le même : on <strong>génère</strong> une grille complète, puis on la <strong>retouche</strong>. Les boutons <span class="ui">↻ Régénérer</span> et <span class="ui">↻ Tout régénérer</span> font un nouveau tirage ; le bouton <span class="ui">Annuler</span> (ou <kbd>⌘Z</kbd> / <kbd>Ctrl+Z</kbd>) revient en arrière si le nouveau tirage plaît moins.</p>
+<p>Certains réglages produisent une nouvelle grille (style, mode, mesure, ambiance, longueur de la grille), d'autres modifient seulement le rendu de la grille existante (tonalité, tempo, volume, brillance…). Chaque page de cette documentation précise de quel côté se trouve chaque réglage.</p>
+
+<h3>Où sont gardées vos données</h3>
+<p>Tout l'état du travail (réglages, grille, vue affichée, langue) est enregistré automatiquement dans le navigateur, à chaque modification. En rouvrant la page sur le même navigateur, on retrouve son morceau tel qu'on l'a laissé. Rien n'est envoyé sur un serveur, et rien n'est partagé entre appareils : pour transporter un morceau, utilisez <span class="ui">Enregistrer</span> puis <span class="ui">Importer</span> (voir <a href="fr_transport.html">Écouter, enregistrer, exporter</a>).</p>
+<div class="warning" data-label="Attention">Vider les données du site dans le navigateur efface le morceau en cours. Enregistrez un fichier avant si vous tenez à votre travail.</div>
+
+<h3>Sur un écran étroit</h3>
+<p>Sur téléphone (largeur de 760 px ou moins), l'interface passe en onglets : <em>Général</em>, <em>Instruments</em>, <em>Grille</em>, <em>Carte</em>, <em>Disque</em>, <em>Partition</em>, avec une barre d'actions en bas proposant la lecture et le nouveau tirage. Les fonctions sont les mêmes que sur ordinateur.</p>
+
+<h2>Fenêtres modales</h2>
+<p>L'écran principal n'ouvre que deux fenêtres : celle des raccourcis clavier (bouton <span class="ui">i</span>) et le choix de la langue (drapeau). Elles sont décrites dans <a href="fr_help-language.html">Aide et langues</a>. Les boutons <span class="ui">Enregistrer</span> et <span class="ui">Importer</span> ouvrent les boîtes de dialogue de fichiers du navigateur, décrites dans <a href="fr_transport.html">Écouter, enregistrer, exporter</a>.</p>
+
+<h2>Exemples d'utilisation</h2>
+<div class="example" data-label="Exemple 1 — Une grille de bossa mélancolique en 2 minutes">
+<ol>
+  <li>Dans <strong>Famille</strong>, choisissez <span class="ui">Musiques du monde</span>, puis un style (par exemple <span class="ui">Bossa nova</span>).</li>
+  <li>Dans <strong>Ambiance</strong>, choisissez <span class="ui">Mélancolique</span> : le mode passe en mineur, le tempo ralentit, la brillance baisse et une nouvelle grille est générée.</li>
+  <li>Appuyez sur <span class="ui">▶ Lecture</span> (ou <kbd>Espace</kbd>). La grille tourne en boucle.</li>
+  <li>Un accord ne plaît pas ? Cliquez dessus dans la grille, puis choisissez un remplaçant dans <strong>Remplacer par</strong>.</li>
+</ol>
+</div>
+<div class="example" data-label="Exemple 2 — Un accompagnement pour travailler un morceau">
+<p>Choisissez le style et la tonalité du morceau à travailler, coupez la <strong>Mélodie</strong> (interrupteur du panneau, ou touche <kbd>M</kbd>) pour laisser la place à votre instrument, réglez le <strong>Tempo</strong> plus lent que l'original, puis lancez la lecture. Le panneau de détail indique pour chaque accord le mode à utiliser pour improviser.</p>
+</div>
+<div class="example" data-label="Exemple 3 — Du navigateur au logiciel de musique">
+<p>Une fois la grille satisfaisante, cliquez sur <span class="ui">Exporter</span> : un fichier MIDI est téléchargé, avec une piste par instrument et le nom de chaque accord en marqueur. Ouvrez-le dans votre logiciel (Ableton Live, Logic, GarageBand, MuseScore…) pour changer les sons et arranger.</p>
+</div>
+
+<footer>Documentation générée le 16 décembre 2026 · Harmonie</footer>
+</main>
+</body>
+</html>

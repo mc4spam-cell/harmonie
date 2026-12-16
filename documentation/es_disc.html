@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vista Disco — Documentación Harmonie</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="es_index.html">← Volver al índice</a>
+
+<h1>Vista Disco</h1>
+<p class="lede">El <strong>Disco</strong> coloca los acordes de la canción sobre el círculo de quintas. De un vistazo se ve si la progresión se mantiene cerca de la tonalidad o se aleja de ella, qué acordes dominan y cómo se encadenan. Es una vista de análisis, útil para entender una progresión o comparar dos tiradas.</p>
+
+<h2>Vista general de la interfaz</h2>
+<figure>
+  <img src="screenshots/es/disc.png" alt="Vista Disco: círculo de quintas con los acordes de la canción y panel de información a la derecha">
+  <figcaption>La vista Disco de una progresión Jazz en Do mayor con un puente en La menor.</figcaption>
+</figure>
+
+<h2>Funciones y controles</h2>
+
+<h3>El círculo</h3>
+<ul>
+  <li>La <strong>tónica está arriba</strong>; las posiciones están separadas por una quinta (30°), así que dos acordes vecinos en el disco suenan cercanos al oído.</li>
+  <li><strong>Anillo exterior</strong>: acordes mayores y dominantes. <strong>Anillo interior</strong>: acordes menores, semidisminuidos y disminuidos, colocados junto a su relativo mayor (Am bajo C, Em bajo G).</li>
+  <li>El <strong>sector coloreado</strong> reúne I, IV, V y sus relativos: es el núcleo de la tonalidad. Un acorde fuera de este sector es un préstamo o una modulación.</li>
+  <li>El <strong>tamaño de cada punto</strong> crece con el tiempo que se pasa en ese acorde: cuanto más grande, más se permanece en él.</li>
+  <li>El color del contorno sigue la función (<span class="T">tónica</span>, <span class="SD">subdominante</span>, <span class="D">dominante</span>); un contorno punteado indica un acorde del puente.</li>
+  <li><strong>Flechas</strong>: los encadenamientos en el orden de interpretación, incluido el regreso al principio. Su grosor crece con el número de pasos; son punteadas cuando pasan por el puente.</li>
+</ul>
+<p><strong>Clic en un punto</strong>: selecciona el primer acorde en esa posición, lo reproduce y abre su panel de detalle (véase <a href="es_grid.html">Parrilla y detalle de un acorde</a>).</p>
+
+<h3>El panel de información</h3>
+<table>
+  <tr><th>Información</th><th>Lectura</th></tr>
+  <tr><td>Tono (Do mayor)</td><td>La tonalidad principal de la canción.</td></tr>
+  <tr><td>Estilo · tempo · puente</td><td>Recordatorio del estilo, del tempo y de la tonalidad del puente si existe.</td></tr>
+  <tr><td>Barra tricolor</td><td>Reparto del tiempo entre tónica, subdominante y dominante, en porcentaje. Una progresión muy «tónica» es estable; mucha dominante crea tensión.</td></tr>
+  <tr><td>Contadores</td><td>Número de acordes distintos, de posiciones ocupadas en el disco, y de dominantes secundarias o acordes de paso.</td></tr>
+</table>
+
+<h2>Ventanas modales</h2>
+<p>La vista Disco no abre ninguna ventana.</p>
+
+<h2>Ejemplos de uso</h2>
+<div class="example" data-label="Medir la audacia de una progresión">
+<p>Compare una progresión generada con un Color de Acordes 1 de 1 a 10 y otra de 90: la segunda ocupa más posiciones, sale más del sector coloreado y cuenta más dominantes secundarias.</p>
+</div>
+<div class="example" data-label="Ver el efecto de un puente">
+<p>Añada un puente <span class="ui">Tono de la dominante</span>: aparecen nuevos puntos punteados una quinta más allá, y flechas punteadas conectan la progresión con el puente.</p>
+</div>
+
+<footer>Documentación generada el 16 de diciembre de 2026 · Harmonie</footer>
+</main>
+</body>
+</html>

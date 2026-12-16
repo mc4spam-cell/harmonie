@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zone Général — Documentation Harmonie</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="fr_index.html">← Retour à l'index</a>
+
+<h1>Zone Général</h1>
+<p class="lede">La zone Général regroupe les réglages qui concernent le morceau entier : son style, sa tonalité, sa mesure, son tempo, son ambiance, sa brillance et son éventuel pont. C'est par là qu'on commence un morceau.</p>
+<p>Pour chaque réglage, cette page indique s'il <strong>génère une nouvelle grille</strong> (les accords changent) ou s'il <strong>modifie seulement le rendu</strong> de la grille existante. Une grille regénérée par erreur se récupère avec <span class="ui">Annuler</span>.</p>
+
+<h2>Vue d'ensemble de l'interface</h2>
+<figure>
+  <img src="screenshots/fr/general.png" alt="Zone Général : bandes Famille et Style, tonalité, mesure, tempo, ambiance, brillance, pont, boutons Tout régénérer et Annuler">
+  <figcaption>La zone Général, avec le style Jazz en Do majeur et un pont vers le relatif mineur.</figcaption>
+</figure>
+
+<h2>Fonctions et contrôles</h2>
+
+<h3>Famille</h3>
+<p>Neuf boutons : <span class="ui">Rock</span>, <span class="ui">Metal</span>, <span class="ui">Pop</span>, <span class="ui">Électronique</span>, <span class="ui">Hip-hop / R&amp;B</span>, <span class="ui">Jazz / Blues</span>, <span class="ui">Musiques du monde</span>, <span class="ui">Folk / Country</span>, <span class="ui">Classique / Orchestral</span>. La famille active est en couleur d'accent.</p>
+<p><strong>Effet :</strong> cliquer une famille affiche ses styles dans la bande du dessous, sélectionne le premier d'entre eux et <strong>génère une nouvelle grille</strong>.</p>
+
+<h3>Style</h3>
+<p>La bande des styles de la famille choisie (111 styles en tout, de 7 à 20 par famille). Les noms de styles ne sont pas traduits : ce sont des noms propres du vocabulaire musical (<em>Bossa nova</em>, <em>Djent</em>, <em>Boom bap</em>…).</p>
+<p><strong>Effet :</strong> choisir un style <strong>génère une nouvelle grille</strong> avec le vocabulaire harmonique du style (degrés favoris, enrichissements, qualités d'accords), son motif d'accompagnement, son kit de batterie et son timbre. Il pose aussi :</p>
+<ul>
+  <li>le <strong>tempo</strong> du style (de 60 à 200 bpm), multiplié par le facteur de l'ambiance en cours ;</li>
+  <li>sa <strong>mesure naturelle</strong> quand il en a une (7/8 pour le rock et le metal progressifs et la musique balkanique, 12/12 pour le blues et le gospel, 6/8 pour la musique celtique et le gnawa, 3/4 pour la musette), sinon 4/4 ;</li>
+  <li>pour les styles à grille de blues (Blues, Rockabilly, Boogie-woogie), une grille de 12 mesures.</li>
+</ul>
+<p>Le style ne change ni le mode (majeur/mineur) ni l'ambiance.</p>
+<div class="tip" data-label="Astuce">Le libellé « Prog » existe deux fois : rock progressif (famille Rock) et metal progressif (famille Metal). Regardez la famille active pour savoir lequel est choisi.</div>
+
+<h3>Tonalité : tonique et mode</h3>
+<p>Une liste de 12 toniques (<span class="ui">C</span>, <span class="ui">D♭</span>, <span class="ui">D</span>… <span class="ui">B</span>, en notation anglaise) et deux boutons <span class="ui">Majeur</span> / <span class="ui">Mineur</span>.</p>
+<ul>
+  <li><strong>Tonique</strong> : <strong>ne régénère pas</strong>. Les accords sont mémorisés par rapport à la tonique, donc la grille est simplement transposée. Exemple vérifié : <code>Cmaj9 · Em7 · Am11 · Fmaj7 · G13</code> en C devient <code>Dmaj9 · F♯m7 · Bm11 · Gmaj7 · A13</code> en D.</li>
+  <li><strong>Mode</strong> : <strong>génère une nouvelle grille</strong>. La tonique garde sa hauteur (Do majeur devient Do mineur, pas La mineur).</li>
+</ul>
+
+<h3>Mesure et « motifs propres »</h3>
+<p>Liste des signatures : <span class="ui">3/4</span>, <span class="ui">4/4</span>, <span class="ui">5/8</span>, <span class="ui">6/8</span>, <span class="ui">7/8</span>, <span class="ui">8/8</span>, <span class="ui">9/12</span>, <span class="ui">10/12</span>, <span class="ui">11/12</span>, <span class="ui">12/12</span>. Changer de mesure <strong>génère une nouvelle grille</strong> (un message « Mesure … : nouvelle grille » s'affiche).</p>
+<table>
+  <tr><th>Mesure</th><th>Découpage (en croches)</th><th>Caractère</th></tr>
+  <tr><td>3/4</td><td>2 + 2 + 2</td><td>valse ; seule mesure avec des motifs écrits spécialement</td></tr>
+  <tr><td>4/4</td><td>2 + 2 + 2 + 2</td><td>la référence de la plupart des styles</td></tr>
+  <tr><td>5/8</td><td>2 + 3</td><td>boiteux</td></tr>
+  <tr><td>6/8</td><td>3 + 3</td><td>ternaire, balancé</td></tr>
+  <tr><td>7/8</td><td>2 + 2 + 3</td><td>asymétrique (prog, Balkans)</td></tr>
+  <tr><td>8/8</td><td>3 + 3 + 2</td><td>mixte, à la balkanique</td></tr>
+  <tr><td>9/12 à 12/12</td><td>groupes de 3, avec un ou deux groupes de 2 pour 10/12 et 11/12</td><td>ternaires ou mixtes ; 12/12 = shuffle de blues</td></tr>
+</table>
+<p>La case <span class="ui">motifs propres</span> n'est active qu'en 3/4 : cochée, l'accompagnement et la batterie utilisent des motifs de valse écrits pour cette mesure. Décochée (ou pour les autres mesures, où elle est grisée avec la bulle « Pas de motif propre à cette mesure »), les motifs 4/4 du style sont redistribués sur la mesure.</p>
+
+<h3>Tempo</h3>
+<p>Champ numérique en battements par minute (noire). <strong>Plage : 50 à 220.</strong> Une valeur hors plage est ramenée à la limite (vérifié : 300 devient 220) ; un champ vide ou non numérique donne 120. Ne régénère pas : seule la vitesse de lecture change.</p>
+<ul>
+  <li><strong>50–80</strong> : ballade, ambiance contemplative ;</li>
+  <li><strong>90–130</strong> : la plupart des styles pop, rock, jazz ;</li>
+  <li><strong>140–220</strong> : punk, drum and bass, bebop rapide.</li>
+</ul>
+
+<h3>Ambiance</h3>
+<p>Liste de 27 ambiances, regroupées : <em>Neutre</em> ; <em>Lumineuses</em> (Joyeuse, Espiègle, Triomphante, Festive) ; <em>Paisibles</em> (Calme, Sereine, Rêveuse, Contemplative) ; <em>Tendres</em> (Romantique, Poétique, Tendre, Sensuelle) ; <em>Tristes</em> (Mélancolique, Nostalgique, Triste, Désolée, Funèbre) ; <em>Sombres</em> (Sombre, Mystérieuse, Inquiète, Menaçante) ; <em>Intenses</em> (Animée, Énergique, En colère, Épique, Euphorique).</p>
+<p><strong>Effet :</strong> une ambiance est un <strong>préréglage visible</strong>. La choisir :</p>
+<ol>
+  <li>pose des réglages que vous voyez changer à l'écran : mode (pour certaines ambiances), tempo (facteur sur le tempo du style, de ×0,58 pour Funèbre à ×1,2 pour En colère ou Euphorique), brillance, et des réglages d'instruments (couleur, densité, dynamique, jeu de la mélodie et de la batterie, octave, contour…) ;</li>
+  <li>oriente l'harmonie : par exemple Mélancolique favorise les accords mineurs et la sous-dominante mineure, Menaçante appelle le ♭II napolitain, Joyeuse limite les emprunts ;</li>
+  <li><strong>génère une nouvelle grille</strong> et affiche « Ambiance « … » : réglages posés, modifiables ».</li>
+</ol>
+<p>Tout reste modifiable ensuite : aucun effet caché ne s'applique en dehors des réglages visibles. Une ambiance ne touche ni aux longueurs (mesures, fills), ni au jeu des accords et de la basse, ni aux instruments activés.</p>
+<div class="example" data-label="Exemple">En style Jazz à 132 bpm, choisir <span class="ui">Triste</span> passe en mineur, fixe le tempo à environ 95 bpm (132 × 0,72), baisse la brillance à 25, met la mélodie en notes longues au contour descendant et la batterie en jeu feutré.</div>
+
+<h3>Brillance</h3>
+<p>Curseur de 0 à 100 (50 par défaut), bulle « Du son voilé au son brillant ». Il agit sur le filtre de tous les timbres sauf la basse, en direct, sans régénérer.</p>
+<ul>
+  <li><strong>0</strong> : son très feutré, aigus coupés (comme à travers une porte) ;</li>
+  <li><strong>50</strong> : timbre nominal ;</li>
+  <li><strong>100</strong> : son ouvert, mordant, aigus présents.</li>
+</ul>
+<p>La brillance n'a pas d'effet sur le fichier MIDI exporté (le logiciel de destination choisit ses propres sons).</p>
+
+<h3>Pont</h3>
+<p>Le pont (section B) est une section contrastante dans une tonalité voisine, générée avec le même style, la même ambiance et la même mesure. Sa dernière mesure est la dominante du ton principal, qui ramène à la grille.</p>
+<table>
+  <tr><th>Contrôle</th><th>Valeurs</th><th>Effet</th></tr>
+  <tr><td>Type de pont</td><td>Aucun · Demi-ton au-dessus · Un ton au-dessus · Tierce mineure au-dessus · Relatif mineur (ou Relatif majeur en mode mineur) · Homonyme mineur (ou majeur) · Ton de la sous-dominante · Ton de la dominante</td><td>Refait le pont sans toucher à la grille A.</td></tr>
+  <tr><td>Longueur</td><td>4 mesures · 8 mesures</td><td>Refait le pont. Inactif sans pont.</td></tr>
+  <tr><td>Forme</td><td>Forme A B · Forme A A B A</td><td>Ordre de lecture : grille puis pont, ou grille, grille, pont, grille. Ne régénère rien.</td></tr>
+  <tr><td><span class="ui">↻</span></td><td>bouton</td><td>Tire un autre pont, sans toucher à la grille.</td></tr>
+</table>
+<div class="example" data-label="Exemple">En Do majeur, <span class="ui">Relatif mineur</span> donne un pont en La mineur ; <span class="ui">Ton de la dominante</span>, un pont en Sol majeur. Dans la grille, le pont apparaît sous l'en-tête « Pont (B) · A mineur · forme A B ».</div>
+
+<h3>↻ Tout régénérer</h3>
+<p>Nouvelle grille (et nouveau pont) <strong>et</strong> nouvelles versions de tous les instruments (basse, mélodie, batterie). Les réglages ne changent pas. À utiliser quand on veut repartir d'une feuille blanche dans le même cadre.</p>
+
+<h3>Annuler</h3>
+<p>Revient à l'état précédent (jusqu'à 60 étapes). Raccourci <kbd>⌘Z</kbd> / <kbd>Ctrl+Z</kbd>. Le bouton est grisé tant qu'il n'y a rien à annuler.</p>
+<p>Sont annulables : les générations de grille, les changements de style, famille, mode, ambiance, mesure et tonalité, les régénérations (pont, instrument, tout), la forme du pont, et toutes les retouches d'accords (durée, remplacement, insertion, suppression). Ne sont <strong>pas</strong> annulables : tempo, couleur, volume et activation d'un instrument.</p>
+
+<h2>Fenêtres modales</h2>
+<p>La zone Général n'ouvre aucune fenêtre. Les listes (tonique, mesure, ambiance, pont) s'ouvrent en menus déroulants natifs du navigateur.</p>
+
+<h2>Exemples d'utilisation</h2>
+<div class="example" data-label="Comparer deux variantes sans rien perdre">
+<p>Cliquez sur <span class="ui">↻ Tout régénérer</span> plusieurs fois en écoutant. Quand une version vous plaît moins que la précédente, <span class="ui">Annuler</span> la restitue exactement (accords, basse, mélodie, batterie).</p>
+</div>
+<div class="example" data-label="Transposer pour un chanteur">
+<p>La grille est trop haute pour la voix ? Changez la <strong>Tonalité</strong> de C à A : tous les accords descendent d'une tierce mineure, sans rien régénérer. Le mode conseillé de chaque accord suit.</p>
+</div>
+<div class="example" data-label="Ajouter un pont qui module">
+<p>Choisissez <span class="ui">Un ton au-dessus</span>, <span class="ui">8 mesures</span>, <span class="ui">Forme A A B A</span>. La lecture joue deux fois la grille, puis huit mesures un ton plus haut, puis la grille. Si le pont ne vous convainc pas, cliquez sur <span class="ui">↻</span> à côté de la forme pour en tirer un autre.</p>
+</div>
+
+<footer>Documentation générée le 16 décembre 2026 · Harmonie</footer>
+</main>
+</body>
+</html>

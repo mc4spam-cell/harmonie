@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rejilla y detalle de un acorde — Documentación Harmonie</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="es_index.html">← Volver al índice</a>
+
+<h1>Rejilla y detalle de un acorde</h1>
+<p class="lede">La vista <strong>Rejilla</strong> de la zona Canción presenta los acordes en el orden en que suenan. Un clic en un acorde abre su <strong>panel de detalle</strong>: sus notas, su digitación en piano, bajo o guitarra, el modo recomendado y, sobre todo, los acordes que pueden reemplazarlo o seguirlo. Es la herramienta principal de retoque.</p>
+
+<h2>Vista general de la interfaz</h2>
+<figure>
+  <img src="screenshots/es/grid.png" alt="Zona Canción en vista Rejilla: secciones A y Puente, acorde Em7 seleccionado, panel de detalle debajo">
+  <figcaption>La vista Rejilla, con la tercera tarjeta (Em7) seleccionada y su panel de detalle.</figcaption>
+</figure>
+
+<h2>Funciones y controles</h2>
+
+<h3>Selector de vista y modo de clic</h3>
+<p>En la parte superior de la zona Canción, el selector <span class="ui">Rejilla</span> · <span class="ui">Disco</span> · <span class="ui">Mapa</span> · <span class="ui">Partitura</span> cambia la representación de la misma canción; la vista elegida se memoriza. A la derecha, <span class="ui">Escuchar</span> · <span class="ui">Insertar después</span> · <span class="ui">Reemplazar</span> determina lo que hace un clic en un acorde del <a href="es_map.html">Mapa</a>.</p>
+
+<h3>Las tarjetas de acorde</h3>
+<p>Una tarjeta por acorde, en columnas proporcionales a su duración (medio compás ocupa la mitad del ancho). Cada tarjeta muestra:</p>
+<ul>
+  <li>arriba a la izquierda, el <strong>cifrado romano</strong> (I, iii, V/iii, ♭VII…), es decir, el lugar del acorde dentro de la tonalidad;</li>
+  <li>en el centro, el <strong>nombre del acorde</strong> (Cmaj9, B7♭13…);</li>
+  <li>debajo, el <strong>modo recomendado</strong> (C jónico, E frigio…);</li>
+  <li>arriba a la derecha, la <strong>nota del bajo y su octava</strong> (C3, B2…);</li>
+  <li>una franja de color a la izquierda: <span class="T">tónica</span>, <span class="SD">subdominante</span> o <span class="D">dominante</span>.</li>
+</ul>
+<p>Los encabezados «A · Do mayor» y «Puente (B) · La menor · forma A B» separan la rejilla y el puente. Al pasar el ratón sobre una tarjeta aparece en una burbuja la razón armónica del acorde (por ejemplo «Dominante secundaria — crée une tension qui se résout sur iii»). Durante la reproducción, la tarjeta que suena queda resaltada.</p>
+<p><strong>Clic en una tarjeta</strong>: selecciona el acorde (contorno ámbar), lo reproduce y abre su panel de detalle. Las flechas <kbd>←</kbd> <kbd>→</kbd> pasan al acorde anterior o siguiente; <kbd>Supr</kbd> o <kbd>⌫</kbd> lo elimina.</p>
+
+<h3>Panel de detalle: cabecera y ajustes del acorde</h3>
+<figure>
+  <img src="screenshots/es/grid-detail.png" alt="Panel de detalle de Em7: vista piano, duración, octava, Escuchar, Eliminar, notas del acorde, modo recomendado, Reemplazar por, Continuar con">
+  <figcaption>El panel de detalle del acorde Em7.</figcaption>
+</figure>
+<table>
+  <tr><th>Elemento</th><th>Función y efecto</th></tr>
+  <tr><td>Nombre, cifrado, función</td><td>Recordatorio del acorde seleccionado (Em7 · iii · Tónica), seguido de su explicación armónica.</td></tr>
+  <tr><td><span class="ui">Piano</span> · <span class="ui">Bajo 4</span> · <span class="ui">Bajo 5</span> · <span class="ui">Guitarra 6</span> · <span class="ui">Guitarra 7</span> · <span class="ui">Ukelele</span></td><td>Instrumento del diagrama de la derecha. La elección se memoriza y se comparte con la vista Partitura.</td></tr>
+  <tr><td>Duración</td><td><em>Medio compás</em> (o <em>Inicio de compás</em> cuando el compás no se divide en dos mitades iguales), <em>1 compás</em>, <em>2 compases</em>. Cambia la duración de este solo acorde, sin regenerar.</td></tr>
+  <tr><td>Octava</td><td>−2 a +2: desplaza este acorde (y su bajo) una o dos octavas, para evitar un salto de registro o crear un contraste.</td></tr>
+  <tr><td><span class="ui">Escuchar</span></td><td>Reproduce el acorde solo, con su bajo, según los ajustes de Acordes 1.</td></tr>
+  <tr><td><span class="ui">Eliminar</span></td><td>Quita el acorde de la rejilla. Aparece en gris cuando la rejilla solo cuenta con un acorde. Se puede deshacer.</td></tr>
+</table>
+
+<h3>Notas del acorde y modo recomendado</h3>
+<p><strong>Notas del acorde</strong>: las notas, escritas según la ortografía de la tonalidad (E G B D). El diagrama las sitúa en el instrumento elegido, con tres marcas: <span class="D">fundamental</span>, <span class="SD">notas del acorde</span> y <span class="T">○ notas del modo</span> (en piano).</p>
+<p><strong>Modo recomendado</strong>: la escala que conviene usar sobre este acorde para improvisar o escribir una melodía, con sus notas (E frigio: E F G A B C D).</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px">
+<figure>
+  <img src="screenshots/es/grid-detail-guitar.png" alt="Detalle del acorde en vista Guitarra 6: diagrama del mástil y tablatura">
+  <figcaption>Vista <span class="ui">Guitarra 6</span>: diagrama horizontal (cejilla a la izquierda, cuerda aguda arriba), dedos numerados, tablatura debajo.</figcaption>
+</figure>
+<figure>
+  <img src="screenshots/es/grid-detail-bass.png" alt="Detalle del acorde en vista Bajo 4">
+  <figcaption>Vista <span class="ui">Bajo 4</span>: posición del acorde en el mástil del bajo y arpegio recomendado.</figcaption>
+</figure>
+</div>
+<p>Convenciones de digitación: cifras 1 a 4 = índice, medio, anular, meñique; 0 o ○ = cuerda al aire; × = cuerda apagada. Cada nota se indica con su grado (1, ♭3, 5, ♭7…). La guitarra busca una posición tocable: fundamental en el bajo, tercera y séptima presentes, separación de tres trastes como máximo, con cejilla si es necesario.</p>
+
+<h3>Reemplazar por</h3>
+<p>Alternativas con la misma duración que el acorde seleccionado, agrupadas por familias. Un clic reemplaza el acorde (se puede deshacer) y lo reproduce.</p>
+<table>
+  <tr><th>Grupo</th><th>Contenido</th><th>Cuándo usarlo</th></tr>
+  <tr><td>Otro color</td><td>El mismo grado con otra calidad (C6, Cmaj7, C6/9, Cmaj13…).</td><td>Conservar la función y el bajo, cambiar el sabor.</td></tr>
+  <tr><td>Misma función</td><td>Otros grados de la misma función (para Em7: Cmaj9, Am11, E♭maj13).</td><td>Cambiar de acorde sin romper el encadenado.</td></tr>
+  <tr><td>Hacia el siguiente acorde</td><td>Acordes que preparan el acorde siguiente: dominante secundaria (V/vi), sustitución tritonal (subV/vi), disminuido de paso (vii°/vi), ii relativo (ii/vi).</td><td>Crear una tensión que conduce al acorde siguiente.</td></tr>
+</table>
+<p>Sin alternativa pertinente, el panel muestra «Sin alternativa evidente aquí.»</p>
+
+<h3>Continuar con</h3>
+<p>Como máximo 12 acordes que pueden seguir al acorde seleccionado, clasificados en tres niveles según su probabilidad en el estilo, la ambientación y el color elegidos:</p>
+<table>
+  <tr><th>Nivel</th><th>Probabilidad</th><th>Efecto al oído</th></tr>
+  <tr><td>esperado</td><td>16 % o más</td><td>Encadenado natural, idiomático.</td></tr>
+  <tr><td>colorido</td><td>de 6 % a 16 %</td><td>Más original, sigue siendo fluido.</td></tr>
+  <tr><td>sorprendente</td><td>menos de 6 %</td><td>Efecto marcado, que conviene colocar con intención.</td></tr>
+</table>
+<p>Un clic <strong>inserta</strong> el acorde justo después del acorde seleccionado, con una duración de un compás (se puede deshacer). La rejilla se alarga en la misma medida.</p>
+
+<h2>Ventanas modales</h2>
+<p>La vista Rejilla no abre ninguna ventana: todos los retoques se hacen en el panel de detalle, debajo de la rejilla.</p>
+
+<h2>Ejemplos de uso</h2>
+<div class="example" data-label="Hacer una cadencia más jazzística">
+<p>Seleccione el acorde que precede a la tónica final (por ejemplo G13). En <strong>Reemplazar por › Hacia el siguiente acorde</strong>, elija la sustitución tritonal (D♭7, anotada subV): el bajo desciende entonces por semitono hacia la tónica.</p>
+</div>
+<div class="example" data-label="Alargar una rejilla de cuatro compases">
+<p>Seleccione el último acorde y haga clic en un acorde <em>esperado</em> de <strong>Continuar con</strong>: se añade a continuación. Repita para construir una frase, escuchando cada adición.</p>
+</div>
+<div class="example" data-label="Encontrar una digitación de guitarra">
+<p>Elija <span class="ui">Guitarra 6</span> y recorra la rejilla con <kbd>→</kbd>: el diagrama y la tablatura de cada acorde se muestran mientras suena.</p>
+</div>
+
+<footer>Documentación generada el 16 de diciembre de 2026 · Harmonie</footer>
+</main>
+</body>
+</html>

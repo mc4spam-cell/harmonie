@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instruments — Harmonie Documentation</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="en_index.html">← Back to Documentation Index</a>
+
+<h1>Instruments</h1>
+<p class="lede">Five panels control how the piece is played: <strong>Chords 1</strong>, <strong>Chords 2</strong>, <strong>Bass</strong>, <strong>Melody</strong> and <strong>Drums</strong>. They share the same layout, so a setting learned on one carries over to the others.</p>
+<p>Hover over a control in the app: a bubble explains what it does. This page details the slider ranges and the effect of each option.</p>
+
+<h2>Interface overview</h2>
+<figure>
+  <img src="screenshots/en/instruments.png" alt="Instruments area: Chords 1, Chords 2 (off), Bass, Melody and Drums panels">
+  <figcaption>The Instruments area. Chords 2 is off (greyed out), the other four parts play.</figcaption>
+</figure>
+
+<h2>Functions and controls</h2>
+
+<h3>Settings common to all panels</h3>
+<table>
+  <tr><th>Control</th><th>Type</th><th>Effect</th></tr>
+  <tr><td>Switch (left of the name)</td><td>on / off</td><td>Off, the instrument is neither played nor exported to MIDI, and its panel is greyed out. Its settings are kept. Shortcuts: <kbd>M</kbd> for melody, <kbd>B</kbd> for drums.</td></tr>
+  <tr><td><span class="ui">↻ Regenerate</span></td><td>button</td><td>New draw for this instrument only, and turns the part on if it was off. On Chords 1, it is a new chord grid (shortcut <kbd>G</kbd>); elsewhere, a new line over the same grid (<kbd>N</kbd> for melody).</td></tr>
+  <tr><td>Play</td><td>list</td><td>The way of playing (detailed per instrument below).</td></tr>
+  <tr><td>Color</td><td>slider 0–100</td><td>Richness of the notes: from safe notes (0) to more colorful notes (100). Exact meaning per instrument below.</td></tr>
+  <tr><td>Variation</td><td>slider 0–100</td><td>At 0, each bar repeats exactly; as it rises, hits are added or removed and repeats change. From 95, two consecutive bars are clearly different.</td></tr>
+  <tr><td>Volume</td><td>slider 0–100</td><td>Level of the part, live. 80 is the nominal level; 0 makes it silent without turning it off. On playback the curve is quadratic (40 ≈ a quarter of the nominal level).</td></tr>
+  <tr><td>Dynamics</td><td>slider 0–100</td><td>Accent contrast according to position in the bar. 0: all notes at the same level, flat playing; 50: natural accents; 100: very marked downbeats, firm attacks.</td></tr>
+</table>
+<p>Slider values are shown to the right of each one. They apply from the next playback, except <strong>Color of Chords 1</strong> and its <strong>Bars</strong>, which affect the generation of the grid.</p>
+
+<h3>Chords 1</h3>
+<p>The main harmonic part: it also sets the grid itself.</p>
+<table>
+  <tr><th>Setting</th><th>Values</th><th>Effect</th></tr>
+  <tr><td>Play</td><td>Style pattern · Block chords · Ascending arpeggio · Descending arpeggio · Up-down arpeggio · Random arpeggio</td><td><em>Style pattern</em>: the typical accompaniment of the style (pump, reggae skank, jazz comping…). <em>Block chords</em>: the full chord at each change. <em>Arpeggios</em>: the chord notes one after the other, in the chosen direction, never spilling over into the next chord.</td></tr>
+  <tr><td>Pattern <em>(visible only in arpeggio)</em></td><td>Straight · Slow · Gallop · Charleston · Tresillo · Alberti</td><td>Arpeggio rhythm: straight eighth notes, slower, gallop (long-short-short), charleston, tresillo (3+3+2), Alberti bass (low-high-mid-high).</td></tr>
+  <tr><td>Bars</td><td>4 · 8 · 12 · 16 bars</td><td>Length of the grid. <strong>Generates a new grid.</strong></td></tr>
+  <tr><td>Register</td><td>Low · Mid · High</td><td>Pitch of the chords (shifted by a fifth per step).</td></tr>
+  <tr><td>Timbre</td><td>Auto · Piano · Guitar · Pad · Pluck · Organ · Distorted · Brass · Synth</td><td><em>Auto</em> follows the style (guitar for rock, distorted for metal, electric piano for jazz, pad for electronic…). The other values force a sound.</td></tr>
+  <tr><td>Density</td><td>0–100</td><td>With the <em>Style pattern</em> play: below 33, one held chord per change; from 33 to 66, the style pattern; above 66, all eighth notes. In arpeggio, a density below 50 thins out the arpeggio (rests).</td></tr>
+  <tr><td>Duration</td><td>0–100</td><td>Note length: 0 = staccato, 50 = normal, 100 = sustained.</td></tr>
+  <tr><td>Airiness</td><td>0–100</td><td>Thins the chord by removing notes, keeping the top note. 0 = full chord; 100 = chord reduced to the essentials.</td></tr>
+  <tr><td>Color</td><td>0–100</td><td>Harmonic richness of the <strong>next</strong> grid: the higher it goes, the more extensions (ninths, thirteenths), borrowed chords, secondary dominants and passing chords, and different degrees. Only takes effect after <span class="ui">↻ Regenerate</span>.</td></tr>
+</table>
+<figure>
+  <img src="screenshots/en/instruments-arpeggio.png" alt="Chords 1 panel set to Ascending arpeggio, with the Pattern selector showing" style="max-width:280px">
+  <figcaption>In arpeggio, the <span class="ui">Pattern</span> selector appears under <span class="ui">Play</span>.</figcaption>
+</figure>
+<div class="example" data-label="Verified example — Color">With the Jazz style, a color of 0 gives grids like <code>C6 · Dm7 · G7 · Am7 · Cmaj7</code> (simple four-note chords); near 100, <code>Dm9</code>, <code>G9</code>, <code>Am9</code> appear. The draw stays random: regenerate several times to compare.</div>
+
+<h3>Chords 2</h3>
+<p>A second chord instrument, off by default, to double or answer Chords 1 (for example a guitar above a piano). It takes the same chords with its own play, its own sound and its own volume.</p>
+<figure>
+  <img src="screenshots/en/instruments-chords2.png" alt="Chords 2 panel switched on" style="max-width:280px">
+  <figcaption>Chords 2 switched on.</figcaption>
+</figure>
+<table>
+  <tr><th>Setting</th><th>Difference from Chords 1</th></tr>
+  <tr><td>Where</td><td>Replaces <em>Bars</em>: <em>Everywhere</em>, <em>Odd bars</em>, <em>Even bars</em>, <em>First half</em>, <em>Second half</em> (of grid A, bridge not counted). In the rest of the cycle, Chords 2 stays silent.</td></tr>
+  <tr><td>Timbre</td><td>Its own sound for this second instrument (Guitar by default; <em>Auto</em> follows the style).</td></tr>
+  <tr><td>No Color</td><td>It plays the chords of the grid, without affecting how they are generated.</td></tr>
+</table>
+<p>Play, Pattern, Register, Density, Duration, Airiness, Variation, Volume (60 by default) and Dynamics work as on Chords 1.</p>
+
+<h3>Bass</h3>
+<p>Two distinct settings: <strong>Play</strong> says <em>which notes</em>, <strong>Rhythm</strong> says <em>when</em>.</p>
+<table>
+  <tr><th>Play</th><th>Notes played</th></tr>
+  <tr><td>Style pattern</td><td>The bass built into the style pattern (Rhythm is then greyed out).</td></tr>
+  <tr><td>Root</td><td>The root only.</td></tr>
+  <tr><td>Root and fifth</td><td>Alternation root / fifth (country, polka).</td></tr>
+  <tr><td>Root and octave</td><td>Alternation root / octave (disco).</td></tr>
+  <tr><td>Arpeggio</td><td>The chord notes going up; going up and down when the color exceeds 60.</td></tr>
+  <tr><td>Walking bass</td><td>One note per beat, in stepwise motion, with an approach to the next root (jazz).</td></tr>
+  <tr><td>Pedal</td><td>The tonic of the piece, held under all chords.</td></tr>
+  <tr><td>Riff</td><td>A short motif drawn once, transposed onto each chord.</td></tr>
+  <tr><td>Singing line</td><td>A stepwise melodic line, with free rhythm.</td></tr>
+  <tr><td>Random</td><td>Chord notes drawn at random.</td></tr>
+</table>
+<table>
+  <tr><th>Rhythm</th><th>Placement</th></tr>
+  <tr><td>Depends on Play</td><td>The natural value of the play (half notes for the root, quarter notes for the fifth and walking bass, eighth notes for the octave, whole notes for the pedal).</td></tr>
+  <tr><td>Whole · Half · Quarter · Eighth · Triplets · Sixteenth</td><td>Fixed value.</td></tr>
+  <tr><td>Syncopated (3+3+2)</td><td>Three notes per half note, in the manner of the tresillo.</td></tr>
+  <tr><td>Pump (beats 1 and 3)</td><td>One note on the first and third beats.</td></tr>
+  <tr><td>Anticipated</td><td>Syncopated, the last note arriving an eighth note before the chord change, already on the next root.</td></tr>
+  <tr><td>With ghost notes</td><td>Quarter notes, interspersed with muted notes.</td></tr>
+  <tr><td>On the kick drum</td><td>One note on each kick drum hit of the drums.</td></tr>
+</table>
+<p><strong>Bars</strong> (<em>Whole grid</em>, or a 1-, 2-, 4- or 8-bar motif): length of the line, replayed on the following chords. A short motif gives a repetitive bass that is easy to memorize. <strong>Variable durations</strong> (0–100) randomly shortens some notes for more lively phrasing. <strong>Color</strong>: from safe notes (0) to chromatic approaches (100).</p>
+
+<h3>Melody</h3>
+<table>
+  <tr><th>Setting</th><th>Values</th><th>Effect</th></tr>
+  <tr><td>Play</td><td>Long notes · Mixed durations · Fast notes</td><td>Note durations: mainly half and quarter notes; from eighth to half notes; sixteenth to quarter notes.</td></tr>
+  <tr><td>Bars</td><td>Whole grid · 1-, 2-, 4- or 8-bar motif</td><td>Length of the phrase, replayed on the following chords.</td></tr>
+  <tr><td>Octave</td><td>Very low (−2) · Low (−1) · Mid · High (+1) · Very high (+2)</td><td>Register of the melody, in octaves.</td></tr>
+  <tr><td>Contour</td><td>Free · Ascending · Descending</td><td>Overall slope of the phrases: rising (momentum), falling (calm, sadness).</td></tr>
+  <tr><td>Where</td><td>All chords · Odd chords · Even chords · Tonic only</td><td>Chords the melody lands on; elsewhere it stays silent (call-and-response playing).</td></tr>
+  <tr><td>Refrain</td><td>None · Every 2, 4 or 8 bars</td><td>Alternates verse and refrain in blocks of N bars; the refrain replays the same motif each time.</td></tr>
+  <tr><td>Breath</td><td>0–100 (25 by default)</td><td>0: continuous phrase; 100: very airy melody, with frequent rests and breathed phrase endings.</td></tr>
+  <tr><td>Glide</td><td>0–100</td><td>Ties the notes together: 0 detached, mid values legato, top of the range portamento (slide).</td></tr>
+  <tr><td>Color</td><td>0–100</td><td>From chord notes (0, very consonant) to mode notes and wider intervals (100).</td></tr>
+</table>
+<p>The melody is off by default. The <kbd>N</kbd> shortcut draws a new one and turns it on.</p>
+
+<h3>Drums</h3>
+<table>
+  <tr><th>Setting</th><th>Values</th><th>Effect</th></tr>
+  <tr><td>Play</td><td>Soft · Steady · Energetic</td><td>Intensity level; each style has its own patterns for each of the three levels.</td></tr>
+  <tr><td>Fills</td><td>No fill · Every 2, 4, 8 or 16 bars</td><td>A roll at the end of the cycle; the same fill returns each cycle. The variations also repeat over this cycle.</td></tr>
+  <tr><td>Variation style</td><td>Straight · Ghost notes · Syncopation · Laid-back · Busy</td><td>A texture added to the patterns, combinable with the fills: straight play, small snare notes, offbeats, playing behind the beat, a busy pattern.</td></tr>
+  <tr><td>Breaks</td><td>None · Every 4, 8 or 16 bars</td><td>Drums and bass fall silent on the last beat of the bar concerned (the band's "stop"); the chords continue.</td></tr>
+  <tr><td>Color</td><td>0–100</td><td>Below 20: bare kit, hi-hat on the beats; below 33: neither open hi-hat nor ghost notes; above 66: ghost notes and open hi-hats.</td></tr>
+  <tr><td>Dynamics</td><td>0–100</td><td>Above about 85, firm hits; at the very top, in energetic play, the hi-hat opens on the beats.</td></tr>
+</table>
+
+<h2>Modal windows</h2>
+<p>Instrument panels open no windows; their lists are browser drop-down menus.</p>
+
+<h2>Usage examples</h2>
+<div class="example" data-label="Piano-vocal ballad">
+<p>Chords 1: Play <em>Up-down arpeggio</em>, Pattern <em>Slow</em>, Timbre <em>Piano</em>, Duration 80. Bass: <em>Root</em>, Rhythm <em>Whole</em>. Drums off (<kbd>B</kbd>). Melody: <em>Long notes</em>, Breath 50, Contour <em>Descending</em>.</p>
+</div>
+<div class="example" data-label="Funk groove">
+<p>Chords 1: <em>Style pattern</em>, Density 80, Duration 20 (staccato). Bass: <em>Root and octave</em>, Rhythm <em>With ghost notes</em>, Color 70. Drums: <em>Energetic</em>, Variation style <em>Ghost notes</em>, Breaks every 8 bars.</p>
+</div>
+<div class="example" data-label="Guitar answering the piano">
+<p>Turn on Chords 2, Timbre <em>Guitar</em>, Register <em>High</em>, Where <em>Even bars</em>, Volume 50: the guitar plays every other bar, above the piano.</p>
+</div>
+
+<footer>Documentation generated on December 16, 2026 · Harmonie</footer>
+</main>
+</body>
+</html>

@@ -276,6 +276,7 @@ window.__i18nAdd('fr', {
   'sc.undo': 'Annuler',
   'about.author': 'Auteur',
   'about.updated': 'Dernière mise à jour',
+  'about.doc': 'Documentation',
 
   'fn.T': 'Tonique',
   'fn.SD': 'Sous-dominante',

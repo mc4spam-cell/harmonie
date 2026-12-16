@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kartenansicht — Harmonie-Dokumentation</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="de_index.html">← Zurück zum Index</a>
+
+<h1>Kartenansicht</h1>
+<p class="lede">Die <strong>Karte</strong> zeigt alle Akkorde, die in der Tonart verfügbar sind, nach Funktion geordnet, mit dem Weg, den das Stück nimmt, und den wahrscheinlichsten Fortsetzungen jedes Akkords. Sie dient sowohl dazu, ein Raster zu verstehen, als auch dazu, es mit der Maus zu komponieren, indem man Akkorde direkt von der Karte aus einfügt oder ersetzt.</p>
+
+<h2>Überblick über die Oberfläche</h2>
+<figure>
+  <img src="screenshots/de/map.png" alt="Kartenansicht: drei Spalten Tonika, Subdominante, Dominante, die Akkorde des Stücks durch den Weg verbunden, Entlehnungen unten">
+  <figcaption>Die Karte in C-Dur im Stil Jazz, Akkord I (Cmaj9) ausgewählt.</figcaption>
+</figure>
+
+<h2>Funktionen und Bedienelemente</h2>
+
+<h3>Kartenleiste</h3>
+<table>
+  <tr><th>Bedienelement</th><th>Wirkung</th></tr>
+  <tr><td><span class="ui">Raster A</span> / <span class="ui">Brücke B</span></td><td>Zeigt die Karte der Tonart des Rasters oder die der Brücke (nur vorhanden, wenn es eine Brücke gibt).</td></tr>
+  <tr><td>« C-Dur · Jazz »</td><td>Erinnerung an die Tonart und den Stil, von denen die Wahrscheinlichkeiten abhängen.</td></tr>
+  <tr><td><span class="ui">Alle Übergänge</span></td><td>Zeigt alle möglichen Übergänge in diesem Stil, einschließlich der sekundären Dominanten, die im Stück nicht vorkommen. Ein zweiter Klick kehrt zur normalen Anzeige zurück.</td></tr>
+</table>
+
+<h3>Spalten und Akkorde</h3>
+<ul>
+  <li>Drei Spalten: <span class="T">Tonika</span> (Ruhe), <span class="SD">Subdominante</span> (Ausgangspunkt), <span class="D">Dominante</span> (Spannung). Jeder Kreis trägt die römische Bezifferung und den Namen des Akkords.</li>
+  <li>Unter der Zeile <strong>Entlehnungen</strong>, gestrichelt: die Akkorde, die aus anderen Modi entlehnt sind (♭III, iv, ♭VI, ♭VII, ♭II, v, ♯ivø…).</li>
+  <li>Die Akkorde, die im Stück vorkommen, sind ausgefüllt; die kleine Zahl darunter gibt ihre Positionen in der Spielreihenfolge an („1 · 5“: erster und fünfter Akkord).</li>
+  <li>Die <strong>sekundären Dominanten</strong> (V/iii, subV/V…) sind kleine Rechtecke, die an dem Akkord hängen, den sie vorbereiten. Sie erscheinen, wenn sie im Stück vorkommen, wenn ihr Ziel überfahren oder ausgewählt ist, oder mit <span class="ui">Alle Übergänge</span>.</li>
+  <li>Der <strong>Weg des Stücks</strong>: graue gebogene Pfeile verbinden die aufeinanderfolgenden Akkorde.</li>
+</ul>
+
+<h3>Mauszeiger über einem Akkord</h3>
+<figure>
+  <img src="screenshots/de/map-hover.png" alt="Karte mit dem Akkord V (G13sus4) unter dem Mauszeiger: Pfeile zu I 49 %, vi 23 %, IV 14 %, iii 8 %">
+  <figcaption>Mauszeiger auf Akkord V: seine möglichen Fortsetzungen und deren Wahrscheinlichkeit.</figcaption>
+</figure>
+<p>Wenn man über einen Akkord fährt, erscheinen seine ausgehenden Pfeile mit der Wahrscheinlichkeit jeder Fortsetzung (ab 3 %), berechnet nach Stil, Stimmung und Farbe. Unter der Karte fasst eine Zeile den Akkord zusammen: Name, Funktion, Erklärung, Positionen im Stück und Dauer sowie die vier „Natürlichsten Fortsetzungen“. Die Legende erinnert an die drei Zeichen: Weg des Stücks, Entlehnung, sekundäre Dominante → ihr Ziel.</p>
+
+<h3>Klick auf einen Akkord: Hören, Danach einfügen, Ersetzen</h3>
+<p>Der Auswahlschalter rechts neben der Kopfzeile Stück bestimmt, was ein Klick auf die Karte bewirkt:</p>
+<table>
+  <tr><th>Modus</th><th>Wirkung des Klicks</th></tr>
+  <tr><td><span class="ui">Hören</span></td><td>Spielt den Akkord. Ist er im Stück enthalten, wird sein erstes Vorkommen ausgewählt; andernfalls bleibt er angeheftet und hervorgehoben mit seinen Fortsetzungen, damit man ihn erkunden kann.</td></tr>
+  <tr><td><span class="ui">Danach einfügen</span></td><td>Fügt den Akkord nach dem ausgewählten Akkord ein, für einen Takt. Rückgängig machbar.</td></tr>
+  <tr><td><span class="ui">Ersetzen</span></td><td>Ersetzt den ausgewählten Akkord und behält dessen Dauer bei. Rückgängig machbar.</td></tr>
+</table>
+<p>In allen Fällen wird der Akkord gespielt, wenn die Wiedergabe angehalten ist. Während der Wiedergabe leuchtet der laufende Akkord auf der Karte auf, und die letzte Verbindung wird animiert.</p>
+
+<h2>Modale Fenster</h2>
+<p>Die Kartenansicht öffnet kein Fenster; unter der Karte erscheint das Detailfeld des ausgewählten Akkords (siehe <a href="de_grid.html">Raster und Detail eines Akkords</a>).</p>
+
+<h2>Anwendungsbeispiele</h2>
+<div class="example" data-label="Mit der Maus komponieren">
+<p>Wählen Sie den ersten Akkord im Raster aus, stellen Sie die Karte auf <span class="ui">Danach einfügen</span> und klicken Sie nacheinander auf ii, V und I: die Folge ii–V–I wird hinter dem ersten Akkord angefügt. Wechseln Sie zurück zu <span class="ui">Hören</span>, um zu erkunden, ohne etwas zu verändern.</p>
+</div>
+<div class="example" data-label="Eine Entlehnung ausprobieren">
+<p>Wählen Sie ein IV aus, stellen Sie auf <span class="ui">Ersetzen</span> und klicken Sie auf <em>iv</em> (Fm) unter den Entlehnungen: die Moll-Subdominante ergibt eine nostalgische Färbung, wie sie für Balladen typisch ist.</p>
+</div>
+
+<footer>Dokumentation erstellt am 16. Dezember 2026 · Harmonie</footer>
+</main>
+</body>
+</html>

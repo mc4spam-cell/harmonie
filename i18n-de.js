@@ -275,6 +275,7 @@ window.__i18nAdd('de', {
   'sc.undo': 'Rückgängig',
   'about.author': 'Autor',
   'about.updated': 'Letzte Aktualisierung',
+  'about.doc': 'Dokumentation',
 
   'fn.T': 'Tonika',
   'fn.SD': 'Subdominante',

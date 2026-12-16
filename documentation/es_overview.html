@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primeros pasos — Documentación Harmonie</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="es_index.html">← Volver al índice</a>
+
+<h1>Primeros pasos</h1>
+<p class="lede">Harmonie genera una progresión de acordes completa, con sus modos, un bajo, una melodía y una batería, a partir de unas pocas elecciones: un estilo, un tono, un compás, un ambiente. Se escucha el resultado, se retoca acorde por acorde y después se guarda o se exporta en MIDI a un programa de música.</p>
+<p>Esta página va dirigida a cualquier persona que descubre la aplicación: compositor sin ideas, músico que quiere un acompañamiento para practicar, alumno que quiere entender por qué un acorde «suena» como suena. Presenta la organización de la pantalla y un primer recorrido completo. No hace falta registrarse: la aplicación funciona íntegramente en el navegador.</p>
+
+<h2>Vista general de la interfaz</h2>
+<figure>
+  <img src="screenshots/es/overview.png" alt="Pantalla principal de Harmonie: encabezado, zona General, paneles de instrumentos y barra de acciones abajo">
+  <figcaption>La pantalla principal, tal como aparece al abrirla (anchura 1440 px).</figcaption>
+</figure>
+<p>La pantalla se lee de arriba abajo, en el orden en que se trabaja:</p>
+<table>
+  <tr><th>Zona</th><th>Función</th><th>Página detallada</th></tr>
+  <tr><td>Encabezado</td><td>Nombre de la aplicación, botón <span class="ui">i</span> (atajos e información) y bandera del idioma.</td><td><a href="es_help-language.html">Ayuda e idiomas</a></td></tr>
+  <tr><td><strong>General</strong></td><td>Los ajustes que afectan a toda la pieza: familia y estilo, tono, compás, tempo, ambiente, brillo, puente.</td><td><a href="es_general.html">Zona General</a></td></tr>
+  <tr><td><strong>Instrumentos</strong></td><td>Cinco paneles (Acordes 1, Acordes 2, Bajo, Melodía, Batería) con las mismas familias de ajustes.</td><td><a href="es_instruments.html">Instrumentos</a></td></tr>
+  <tr><td><strong>Canción</strong></td><td>El resultado, con cuatro vistas a elegir: Rejilla, Disco, Mapa, Partitura. Debajo de la vista, el panel de detalle del acorde seleccionado.</td><td><a href="es_grid.html">Rejilla</a>, <a href="es_disc.html">Disco</a>, <a href="es_map.html">Mapa</a>, <a href="es_score.html">Partitura</a></td></tr>
+  <tr><td>Barra de acciones (abajo, siempre visible)</td><td><span class="ui">▶ Reproducir</span>, <span class="ui">Guardar</span>, <span class="ui">Importar</span>, <span class="ui">Exportar</span>.</td><td><a href="es_transport.html">Escuchar, guardar, exportar</a></td></tr>
+</table>
+
+<h2>Funciones y controles</h2>
+<h3>Lo que la aplicación hace por usted</h3>
+<p>Harmonie aplica reglas de teoría musical (y no estadísticas sobre canciones existentes): elige grados (I, ii, IV, V, vi, préstamos…), los enriquece (dominantes secundarias, acordes de paso) y asigna a cada acorde un modo recomendado para improvisar o escribir una melodía. Cada acorde mostrado lleva su función, señalada por un color constante en toda la aplicación:</p>
+<table>
+  <tr><th>Color</th><th>Función</th><th>Lo que percibe el oído</th></tr>
+  <tr><td class="T">Verde azulado</td><td>Tónica (T)</td><td>El reposo, el punto de llegada.</td></tr>
+  <tr><td class="SD">Ámbar</td><td>Subdominante (SD)</td><td>La salida, el alejamiento.</td></tr>
+  <tr><td class="D">Coral</td><td>Dominante (D)</td><td>La tensión, que pide la resolución.</td></tr>
+</table>
+
+<h3>Generar, y después retocar</h3>
+<p>El principio de trabajo es siempre el mismo: se <strong>genera</strong> una rejilla completa y después se <strong>retoca</strong>. Los botones <span class="ui">↻ Regenerar</span> y <span class="ui">↻ Regenerar todo</span> hacen una nueva tirada; el botón <span class="ui">Deshacer</span> (o <kbd>⌘Z</kbd> / <kbd>Ctrl+Z</kbd>) vuelve atrás si la nueva tirada convence menos.</p>
+<p>Algunos ajustes producen una nueva rejilla (estilo, modo, compás, ambiente, longitud de la rejilla), otros solo modifican la presentación de la rejilla existente (tono, tempo, volumen, brillo…). Cada página de esta documentación precisa de qué lado está cada ajuste.</p>
+
+<h3>Dónde se guardan sus datos</h3>
+<p>Todo el estado del trabajo (ajustes, rejilla, vista mostrada, idioma) se guarda automáticamente en el navegador, con cada modificación. Al volver a abrir la página en el mismo navegador, se recupera la canción tal como se dejó. Nada se envía a un servidor, y nada se comparte entre dispositivos: para llevar una canción a otro sitio, use <span class="ui">Guardar</span> y luego <span class="ui">Importar</span> (véase <a href="es_transport.html">Escuchar, guardar, exportar</a>).</p>
+<div class="warning" data-label="Atención">Vaciar los datos del sitio en el navegador borra la canción en curso. Guarde un archivo antes si le importa su trabajo.</div>
+
+<h3>En una pantalla estrecha</h3>
+<p>En teléfono (anchura de 760 px o menos), la interfaz pasa a pestañas: <em>General</em>, <em>Instrumentos</em>, <em>Rejilla</em>, <em>Mapa</em>, <em>Disco</em>, <em>Partitura</em>, con una barra de acciones abajo que ofrece la reproducción y la nueva tirada. Las funciones son las mismas que en el ordenador.</p>
+
+<h2>Ventanas modales</h2>
+<p>La pantalla principal solo abre dos ventanas: la de los atajos de teclado (botón <span class="ui">i</span>) y la elección del idioma (bandera). Se describen en <a href="es_help-language.html">Ayuda e idiomas</a>. Los botones <span class="ui">Guardar</span> e <span class="ui">Importar</span> abren los cuadros de diálogo de archivos del navegador, descritos en <a href="es_transport.html">Escuchar, guardar, exportar</a>.</p>
+
+<h2>Ejemplos de uso</h2>
+<div class="example" data-label="Ejemplo 1 — Una rejilla de bossa melancólica en 2 minutos">
+<ol>
+  <li>En <strong>Familia</strong>, elija <span class="ui">Música del mundo</span>, y después un estilo (por ejemplo <span class="ui">Bossa nova</span>).</li>
+  <li>En <strong>Ambiente</strong>, elija <span class="ui">Melancólica</span>: el modo pasa a menor, el tempo se ralentiza, el brillo baja y se genera una nueva rejilla.</li>
+  <li>Pulse <span class="ui">▶ Reproducir</span> (o <kbd>Espacio</kbd>). La rejilla se repite en bucle.</li>
+  <li>¿Un acorde no convence? Haga clic en él en la rejilla y elija un sustituto en <strong>Reemplazar por</strong>.</li>
+</ol>
+</div>
+<div class="example" data-label="Ejemplo 2 — Un acompañamiento para trabajar una pieza">
+<p>Elija el estilo y el tono de la pieza que va a trabajar, silencie la <strong>Melodía</strong> (interruptor del panel, o la tecla <kbd>M</kbd>) para dejar sitio a su instrumento, ajuste el <strong>Tempo</strong> más lento que el original y después inicie la reproducción. El panel de detalle indica para cada acorde el modo que hay que usar para improvisar.</p>
+</div>
+<div class="example" data-label="Ejemplo 3 — Del navegador al programa de música">
+<p>Cuando la rejilla le satisfaga, haga clic en <span class="ui">Exportar</span>: se descarga un archivo MIDI, con una pista por instrumento y el nombre de cada acorde como marcador. Ábralo en su programa (Ableton Live, Logic, GarageBand, MuseScore…) para cambiar los sonidos y arreglar la pieza.</p>
+</div>
+
+<footer>Documentación generada el 16 de diciembre de 2026 · Harmonie</footer>
+</main>
+</body>
+</html>

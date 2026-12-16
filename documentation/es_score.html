@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vista Partitura — Documentación Harmonie</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="es_index.html">← Volver al índice</a>
+
+<h1>Vista Partitura</h1>
+<p class="lede">La <strong>Partitura</strong> escribe lo que toca una parte de la pieza, en piano (pentagramas) o en tablatura (bajo, guitarra, ukelele), y la hace desfilar durante la reproducción. Sirve para tocar con Harmonie: se sigue la partitura mientras suena el resto del acompañamiento.</p>
+
+<h2>Vista general de la interfaz</h2>
+<figure>
+  <img src="screenshots/es/score.png" alt="Vista Partitura: selectores Tocar y Refleja, casilla Cuenta previa, pentagramas de piano, teclado del acorde actual">
+  <figcaption>La Partitura en piano, reflejando la parte Acordes 1.</figcaption>
+</figure>
+
+<h2>Funciones y controles</h2>
+
+<h3>Tocar: el instrumento de reproducción</h3>
+<p><span class="ui">Piano</span> · <span class="ui">Bajo 4</span> · <span class="ui">Bajo 5</span> · <span class="ui">Guitarra 6</span> · <span class="ui">Guitarra 7</span> · <span class="ui">Ukelele</span>. El piano se escribe en dos pentagramas (clave de sol y clave de fa); los demás en tablatura, una línea por cuerda, con el número de traste. Esta elección se comparte con el panel de detalle de los acordes.</p>
+
+<h3>Refleja: la parte escrita</h3>
+<p><span class="ui">Acordes 1</span> · <span class="ui">Acordes 2</span> · <span class="ui">Bajo</span> · <span class="ui">Melodía</span>. La partitura reproduce exactamente las notas de esta parte, tal como se tocan. Si la parte está cortada, la mención « (parte apagada — vista teórica) » lo indica: las notas siguen mostradas, pero no suenan.</p>
+<p>Cuando la parte sale de la tesitura del instrumento elegido (por ejemplo, una melodía aguda leída en el bajo), se lleva a la octava tocable y una línea lo indica encima de la partitura: « Transportada 1 octava hacia abajo para caber en la tesitura. » Las notas se escriben con la ortografía de la tonalidad (F♯ en Re mayor, G♭ en Re♭ mayor).</p>
+<figure>
+  <img src="screenshots/es/score-guitar.png" alt="Partitura en tablatura de Guitarra 6 que refleja la Melodía, con el diagrama del acorde actual">
+  <figcaption>Tocar <span class="ui">Guitarra 6</span>, Refleja <span class="ui">Melodía</span>: la melodía en tablatura, y el diagrama del acorde actual.</figcaption>
+</figure>
+
+<h3>Cuenta previa</h3>
+<p>Casilla de verificación (aviso emergente: « Un compás de clics antes de empezar »). Marcada, la reproducción empieza con un compás de clics, para tener tiempo de colocarse antes de tocar.</p>
+
+<h3>La banda de partitura</h3>
+<ul>
+  <li>El nombre de cada acorde se escribe encima del compás, en el color de su función; las notas tocadas se colorean del mismo modo, con la fundamental en coral.</li>
+  <li>Las líneas horizontales que prolongan las notas indican su duración.</li>
+  <li>Durante la reproducción, el acorde en curso queda marcado y la banda se desplaza suavemente para mantenerlo en el centro. Detenida, se alinea con el acorde seleccionado.</li>
+  <li>Clic en un compás: selecciona el acorde correspondiente y lo toca.</li>
+</ul>
+
+<h3>Posición del acorde actual</h3>
+<p>Debajo de la banda, el gran diagrama (teclado o mástil) muestra el acorde en curso, con la fundamental, las notas del acorde y, en piano, las notas del modo. Sigue la reproducción. En esta vista, el panel de detalle habitual queda oculto, ya que este diagrama lo sustituye.</p>
+
+<h2>Ventanas modales</h2>
+<p>La vista Partitura no abre ninguna ventana.</p>
+
+<h2>Ejemplos de uso</h2>
+<div class="example" data-label="Aprender la línea de bajo">
+<p>Elija <span class="ui">Bajo 4</span> en <strong>Tocar</strong> y <span class="ui">Bajo</span> en <strong>Refleja</strong>, baje el tempo, marque <strong>Cuenta previa</strong> y luego inicie la reproducción: la tablatura desfila con el bajo generado.</p>
+</div>
+<div class="example" data-label="Tocar la melodía en lugar del ordenador">
+<p>Refleje la <span class="ui">Melodía</span> en la <span class="ui">Guitarra 6</span>, y luego silencie la melodía en su panel (<kbd>M</kbd>): la partitura sigue mostrada (« vista teórica ») y es usted quien toca la melodía sobre el acompañamiento.</p>
+</div>
+
+<footer>Documentación generada el 16 de diciembre de 2026 · Harmonie</footer>
+</main>
+</body>
+</html>

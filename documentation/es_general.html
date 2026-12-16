@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zona General — Documentación Harmonie</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="es_index.html">← Volver al índice</a>
+
+<h1>Zona General</h1>
+<p class="lede">La zona General reúne los ajustes que afectan a la pieza entera: su estilo, su tono, su compás, su tempo, su ambiente, su brillo y su puente, si lo hay. Por ahí es por donde se empieza una pieza.</p>
+<p>En cada ajuste, esta página indica si <strong>genera una nueva rejilla</strong> (los acordes cambian) o si <strong>solo modifica la presentación</strong> de la rejilla existente. Una rejilla regenerada por error se recupera con <span class="ui">Deshacer</span>.</p>
+
+<h2>Vista general de la interfaz</h2>
+<figure>
+  <img src="screenshots/es/general.png" alt="Zona General: franjas Familia y Estilo, tono, compás, tempo, ambiente, brillo, puente, botones Regenerar todo y Deshacer">
+  <figcaption>La zona General, con el estilo Jazz en Do mayor y un puente hacia el relativo menor.</figcaption>
+</figure>
+
+<h2>Funciones y controles</h2>
+
+<h3>Familia</h3>
+<p>Nueve botones: <span class="ui">Rock</span>, <span class="ui">Metal</span>, <span class="ui">Pop</span>, <span class="ui">Electrónica</span>, <span class="ui">Hip-hop / R&amp;B</span>, <span class="ui">Jazz / Blues</span>, <span class="ui">Música del mundo</span>, <span class="ui">Folk / Country</span>, <span class="ui">Clásica / Orquestal</span>. La familia activa aparece en el color de acento.</p>
+<p><strong>Efecto:</strong> al pulsar una familia se muestran sus estilos en la franja inferior, se selecciona el primero de ellos y se <strong>genera una nueva rejilla</strong>.</p>
+
+<h3>Estilo</h3>
+<p>La franja de estilos de la familia elegida (111 estilos en total, de 7 a 20 por familia). Los nombres de los estilos no se traducen: son nombres propios del vocabulario musical (<em>Bossa nova</em>, <em>Djent</em>, <em>Boom bap</em>…).</p>
+<p><strong>Efecto:</strong> elegir un estilo <strong>genera una nueva rejilla</strong> con el vocabulario armónico del estilo (grados preferidos, enriquecimientos, cualidades de acordes), su patrón de acompañamiento, su kit de batería y su timbre. Además establece:</p>
+<ul>
+  <li>el <strong>tempo</strong> del estilo (de 60 a 200 bpm), multiplicado por el factor del ambiente en curso;</li>
+  <li>su <strong>compás natural</strong> cuando tiene uno (7/8 para el rock y el metal progresivos y la música balcánica, 12/12 para el blues y el gospel, 6/8 para la música celta y el gnawa, 3/4 para la musette), y 4/4 en los demás casos;</li>
+  <li>para los estilos con rejilla de blues (Blues, Rockabilly, Boogie-woogie), una rejilla de 12 compases.</li>
+</ul>
+<p>El estilo no cambia ni el modo (mayor/menor) ni el ambiente.</p>
+<div class="tip" data-label="Consejo">La etiqueta «Prog» aparece dos veces: rock progresivo (familia Rock) y metal progresivo (familia Metal). Mire la familia activa para saber cuál está seleccionado.</div>
+
+<h3>Tono: tónica y modo</h3>
+<p>Una lista de 12 tónicas (<span class="ui">C</span>, <span class="ui">D♭</span>, <span class="ui">D</span>… <span class="ui">B</span>, en notación inglesa) y dos botones <span class="ui">Mayor</span> / <span class="ui">Menor</span>.</p>
+<ul>
+  <li><strong>Tónica</strong>: <strong>no regenera</strong>. Los acordes se memorizan en relación con la tónica, así que la rejilla simplemente se transpone. Ejemplo verificado: <code>Cmaj9 · Em7 · Am11 · Fmaj7 · G13</code> en C pasa a <code>Dmaj9 · F♯m7 · Bm11 · Gmaj7 · A13</code> en D.</li>
+  <li><strong>Modo</strong>: <strong>genera una nueva rejilla</strong>. La tónica conserva su altura (Do mayor pasa a Do menor, no a La menor).</li>
+</ul>
+
+<h3>Compás y «patrones propios»</h3>
+<p>Lista de firmas: <span class="ui">3/4</span>, <span class="ui">4/4</span>, <span class="ui">5/8</span>, <span class="ui">6/8</span>, <span class="ui">7/8</span>, <span class="ui">8/8</span>, <span class="ui">9/12</span>, <span class="ui">10/12</span>, <span class="ui">11/12</span>, <span class="ui">12/12</span>. Cambiar de compás <strong>genera una nueva rejilla</strong> (aparece un mensaje «Compás …: nueva rejilla»).</p>
+<table>
+  <tr><th>Compás</th><th>Desglose (en corcheas)</th><th>Carácter</th></tr>
+  <tr><td>3/4</td><td>2 + 2 + 2</td><td>vals; único compás con patrones escritos especialmente</td></tr>
+  <tr><td>4/4</td><td>2 + 2 + 2 + 2</td><td>la referencia de la mayoría de los estilos</td></tr>
+  <tr><td>5/8</td><td>2 + 3</td><td>cojo</td></tr>
+  <tr><td>6/8</td><td>3 + 3</td><td>ternario, equilibrado</td></tr>
+  <tr><td>7/8</td><td>2 + 2 + 3</td><td>asimétrico (prog, Balcanes)</td></tr>
+  <tr><td>8/8</td><td>3 + 3 + 2</td><td>mixto, al estilo balcánico</td></tr>
+  <tr><td>9/12 a 12/12</td><td>grupos de 3, con uno o dos grupos de 2 para 10/12 y 11/12</td><td>ternarios o mixtos; 12/12 = shuffle de blues</td></tr>
+</table>
+<p>La casilla <span class="ui">patrones propios</span> solo está activa en 3/4: marcada, el acompañamiento y la batería usan patrones de vals escritos para este compás. Desmarcada (o en los demás compases, donde aparece atenuada con el aviso «Sin patrones propios para este compás: se adaptan los del estilo»), los patrones de 4/4 del estilo se redistribuyen sobre el compás.</p>
+
+<h3>Tempo</h3>
+<p>Campo numérico en pulsos por minuto (negra). <strong>Rango: 50 a 220.</strong> Un valor fuera de rango se ajusta al límite (verificado: 300 pasa a 220); un campo vacío o no numérico da 120. No regenera: solo cambia la velocidad de reproducción.</p>
+<ul>
+  <li><strong>50–80</strong>: balada, ambiente contemplativo;</li>
+  <li><strong>90–130</strong>: la mayoría de los estilos pop, rock, jazz;</li>
+  <li><strong>140–220</strong>: punk, drum and bass, bebop rápido.</li>
+</ul>
+
+<h3>Ambiente</h3>
+<p>Lista de 27 ambientes, agrupados: <em>Neutra</em>; <em>Luminosas</em> (Alegre, Juguetona, Triunfal, Festiva); <em>Apacibles</em> (Calma, Serena, Soñadora, Contemplativa); <em>Tiernas</em> (Romántica, Poética, Tierna, Sensual); <em>Tristes</em> (Melancólica, Nostálgica, Triste, Desolada, Fúnebre); <em>Oscuras</em> (Sombría, Misteriosa, Inquieta, Amenazante); <em>Intensas</em> (Animada, Enérgica, Furiosa, Épica, Eufórica).</p>
+<p><strong>Efecto:</strong> un ambiente es un <strong>preajuste visible</strong>. Al elegirlo:</p>
+<ol>
+  <li>fija ajustes que usted verá cambiar en pantalla: modo (en algunos ambientes), tempo (factor sobre el tempo del estilo, de ×0,58 para Fúnebre a ×1,2 para Furiosa o Eufórica), brillo, y ajustes de instrumentos (color, densidad, dinámica, toque de la melodía y de la batería, octava, contorno…);</li>
+  <li>orienta la armonía: por ejemplo, Melancólica favorece los acordes menores y la subdominante menor, Amenazante llama al ♭II napolitano, Alegre limita los préstamos;</li>
+  <li><strong>genera una nueva rejilla</strong> y muestra «Ambiente «…»: ajustes aplicados, editables».</li>
+</ol>
+<p>Todo sigue siendo modificable después: ningún efecto oculto se aplica fuera de los ajustes visibles. Un ambiente no toca las longitudes (compases, rellenos), ni el toque de los acordes y el bajo, ni los instrumentos activados.</p>
+<div class="example" data-label="Ejemplo">Con el estilo Jazz a 132 bpm, elegir <span class="ui">Triste</span> pasa a menor, fija el tempo en unos 95 bpm (132 × 0,72), baja el brillo a 25, pone la melodía en notas largas con contorno descendente y la batería en un toque apagado.</div>
+
+<h3>Brillo</h3>
+<p>Control deslizante de 0 a 100 (50 por defecto), aviso «De un sonido velado a uno brillante». Actúa sobre el filtro de todos los timbres excepto el bajo, en directo, sin regenerar.</p>
+<ul>
+  <li><strong>0</strong>: sonido muy apagado, agudos cortados (como a través de una puerta);</li>
+  <li><strong>50</strong>: timbre nominal;</li>
+  <li><strong>100</strong>: sonido abierto, mordiente, agudos presentes.</li>
+</ul>
+<p>El brillo no tiene efecto en el archivo MIDI exportado (el programa de destino elige sus propios sonidos).</p>
+
+<h3>Puente</h3>
+<p>El puente (sección B) es una sección contrastante en un tono vecino, generada con el mismo estilo, el mismo ambiente y el mismo compás. Su último compás es la dominante del tono principal, que devuelve a la rejilla.</p>
+<table>
+  <tr><th>Control</th><th>Valores</th><th>Efecto</th></tr>
+  <tr><td>Tipo de puente</td><td>Ninguno · Semitono arriba · Tono arriba · Tercera menor arriba · Relativo menor (o Relativo mayor en modo menor) · Homónimo menor (o mayor) · Tono de la subdominante · Tono de la dominante</td><td>Rehace el puente sin tocar la rejilla A.</td></tr>
+  <tr><td>Longitud</td><td>4 compases · 8 compases</td><td>Rehace el puente. Inactivo sin puente.</td></tr>
+  <tr><td>Forma</td><td>Forma A B · Forma A A B A</td><td>Orden de lectura: rejilla y luego puente, o rejilla, rejilla, puente, rejilla. No regenera nada.</td></tr>
+  <tr><td><span class="ui">↻</span></td><td>botón</td><td>Elige otro puente, sin tocar la rejilla.</td></tr>
+</table>
+<div class="example" data-label="Ejemplo">En Do mayor, <span class="ui">Relativo menor</span> da un puente en La menor; <span class="ui">Tono de la dominante</span>, un puente en Sol mayor. En la rejilla, el puente aparece bajo el encabezado «Puente (B) · A menor · forma A B».</div>
+
+<h3>↻ Regenerar todo</h3>
+<p>Nueva rejilla (y nuevo puente) <strong>y</strong> nuevas versiones de todos los instrumentos (bajo, melodía, batería). Los ajustes no cambian. Se usa cuando se quiere empezar de cero dentro del mismo marco.</p>
+
+<h3>Deshacer</h3>
+<p>Vuelve al estado anterior (hasta 60 pasos). Atajo <kbd>⌘Z</kbd> / <kbd>Ctrl+Z</kbd>. El botón está atenuado mientras no haya nada que deshacer.</p>
+<p>Se pueden deshacer: las generaciones de rejilla, los cambios de estilo, familia, modo, ambiente, compás y tono, las regeneraciones (puente, instrumento, todo), la forma del puente y todos los retoques de acordes (duración, sustitución, inserción, supresión). <strong>No</strong> se pueden deshacer: tempo, color, volumen y activación de un instrumento.</p>
+
+<h2>Ventanas modales</h2>
+<p>La zona General no abre ninguna ventana. Las listas (tono, compás, ambiente, puente) se abren como menús desplegables nativos del navegador.</p>
+
+<h2>Ejemplos de uso</h2>
+<div class="example" data-label="Comparar dos variantes sin perder nada">
+<p>Pulse <span class="ui">↻ Regenerar todo</span> varias veces escuchando. Cuando una versión le guste menos que la anterior, <span class="ui">Deshacer</span> la restituye exactamente (acordes, bajo, melodía, batería).</p>
+</div>
+<div class="example" data-label="Transponer para un cantante">
+<p>¿La rejilla está demasiado aguda para la voz? Cambie el <strong>Tono</strong> de C a A: todos los acordes bajan una tercera menor, sin regenerar nada. El modo recomendado de cada acorde se adapta.</p>
+</div>
+<div class="example" data-label="Añadir un puente que module">
+<p>Elija <span class="ui">Tono arriba</span>, <span class="ui">8 compases</span>, <span class="ui">Forma A A B A</span>. La reproducción toca dos veces la rejilla, luego ocho compases un tono más arriba y después la rejilla. Si el puente no le convence, pulse <span class="ui">↻</span> junto a la forma para obtener otro.</p>
+</div>
+
+<footer>Documentación generada el 16 de diciembre de 2026 · Harmonie</footer>
+</main>
+</body>
+</html>

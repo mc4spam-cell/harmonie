@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bereich Allgemein — Harmonie-Dokumentation</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="de_index.html">← Zurück zum Index</a>
+
+<h1>Bereich Allgemein</h1>
+<p class="lede">Der Bereich Allgemein fasst die Einstellungen zusammen, die das ganze Stück betreffen: seinen Stil, seine Tonart, seine Taktart, sein Tempo, seine Stimmung, seine Helligkeit und seine eventuelle Brücke. Hier beginnt man mit einem Stück.</p>
+<p>Für jede Einstellung gibt diese Seite an, ob sie <strong>ein neues Raster erzeugt</strong> (die Akkorde ändern sich) oder ob sie <strong>nur die Wiedergabe</strong> des bestehenden Rasters ändert. Ein versehentlich neu erzeugtes Raster stellt man mit <span class="ui">Rückgängig</span> wieder her.</p>
+
+<h2>Überblick über die Oberfläche</h2>
+<figure>
+  <img src="screenshots/de/general.png" alt="Bereich Allgemein: Leisten Familie und Stil, Tonart, Taktart, Tempo, Stimmung, Helligkeit, Brücke, Schaltflächen Alles neu und Rückgängig">
+  <figcaption>Der Bereich Allgemein mit dem Stil Jazz in C-Dur und einer Brücke in die parallele Moll-Tonart.</figcaption>
+</figure>
+
+<h2>Funktionen und Bedienelemente</h2>
+
+<h3>Familie</h3>
+<p>Neun Schaltflächen: <span class="ui">Rock</span>, <span class="ui">Metal</span>, <span class="ui">Pop</span>, <span class="ui">Elektronisch</span>, <span class="ui">Hip-Hop / R&amp;B</span>, <span class="ui">Jazz / Blues</span>, <span class="ui">Weltmusik</span>, <span class="ui">Folk / Country</span>, <span class="ui">Klassik / Orchester</span>. Die aktive Familie ist in der Akzentfarbe dargestellt.</p>
+<p><strong>Wirkung:</strong> Ein Klick auf eine Familie zeigt ihre Stile in der Leiste darunter, wählt den ersten davon aus und <strong>erzeugt ein neues Raster</strong>.</p>
+
+<h3>Stil</h3>
+<p>Die Leiste der Stile der gewählten Familie (insgesamt 111 Stile, 7 bis 20 je Familie). Die Namen der Stile sind nicht übersetzt: Es sind Eigennamen aus dem musikalischen Wortschatz (<em>Bossa nova</em>, <em>Djent</em>, <em>Boom bap</em>…).</p>
+<p><strong>Wirkung:</strong> Die Wahl eines Stils <strong>erzeugt ein neues Raster</strong> mit dem harmonischen Vokabular des Stils (bevorzugte Stufen, Erweiterungen, Akkordqualitäten), seinem Begleitmuster, seinem Schlagzeug-Kit und seiner Klangfarbe. Außerdem werden gesetzt:</p>
+<ul>
+  <li>das <strong>Tempo</strong> des Stils (von 60 bis 200 bpm), multipliziert mit dem Faktor der aktuellen Stimmung;</li>
+  <li>seine <strong>natürliche Taktart</strong>, wenn er eine hat (7/8 für Prog-Rock und Prog-Metal sowie die Balkanmusik, 12/12 für Blues und Gospel, 6/8 für die keltische Musik und Gnawa, 3/4 für die Musette), andernfalls 4/4;</li>
+  <li>bei Stilen mit Blues-Schema (Blues, Rockabilly, Boogie-Woogie) ein Raster von 12 Takten.</li>
+</ul>
+<p>Der Stil ändert weder den Modus (Dur/Moll) noch die Stimmung.</p>
+<div class="tip" data-label="Tipp">Das Etikett „Prog“ kommt zweimal vor: als Progressive Rock (Familie Rock) und als Progressive Metal (Familie Metal). Sehen Sie auf die aktive Familie, um zu wissen, welcher gewählt ist.</div>
+
+<h3>Tonart: Grundton und Modus</h3>
+<p>Eine Liste mit 12 Grundtönen (<span class="ui">C</span>, <span class="ui">D♭</span>, <span class="ui">D</span>… <span class="ui">B</span>, in englischer Notation) und zwei Schaltflächen <span class="ui">Dur</span> / <span class="ui">Moll</span>.</p>
+<ul>
+  <li><strong>Grundton</strong>: <strong>erzeugt kein neues Raster</strong>. Die Akkorde sind relativ zum Grundton gespeichert, das Raster wird also einfach transponiert. Geprüftes Beispiel: <code>Cmaj9 · Em7 · Am11 · Fmaj7 · G13</code> in C wird in D zu <code>Dmaj9 · F♯m7 · Bm11 · Gmaj7 · A13</code>.</li>
+  <li><strong>Modus</strong>: <strong>erzeugt ein neues Raster</strong>. Der Grundton behält seine Höhe (C-Dur wird zu C-Moll, nicht zu A-Moll).</li>
+</ul>
+
+<h3>Taktart und „eigene Muster“</h3>
+<p>Liste der Taktarten: <span class="ui">3/4</span>, <span class="ui">4/4</span>, <span class="ui">5/8</span>, <span class="ui">6/8</span>, <span class="ui">7/8</span>, <span class="ui">8/8</span>, <span class="ui">9/12</span>, <span class="ui">10/12</span>, <span class="ui">11/12</span>, <span class="ui">12/12</span>. Einen Wechsel der Taktart <strong>erzeugt ein neues Raster</strong> (es erscheint die Meldung „Taktart … : neues Raster“).</p>
+<table>
+  <tr><th>Taktart</th><th>Unterteilung (in Achteln)</th><th>Charakter</th></tr>
+  <tr><td>3/4</td><td>2 + 2 + 2</td><td>Walzer; einzige Taktart mit eigens geschriebenen Mustern</td></tr>
+  <tr><td>4/4</td><td>2 + 2 + 2 + 2</td><td>Bezugsmaß der meisten Stile</td></tr>
+  <tr><td>5/8</td><td>2 + 3</td><td>hinkend</td></tr>
+  <tr><td>6/8</td><td>3 + 3</td><td>dreiteilig, ausgewogen</td></tr>
+  <tr><td>7/8</td><td>2 + 2 + 3</td><td>asymmetrisch (Prog, Balkan)</td></tr>
+  <tr><td>8/8</td><td>3 + 3 + 2</td><td>gemischt, im Balkanstil</td></tr>
+  <tr><td>9/12 bis 12/12</td><td>Gruppen zu 3, mit einer oder zwei Gruppen zu 2 bei 10/12 und 11/12</td><td>dreiteilig oder gemischt; 12/12 = Blues-Shuffle</td></tr>
+</table>
+<p>Das Kästchen <span class="ui">eigene Muster</span> ist nur bei 3/4 aktiv: Ist es angekreuzt, verwenden Begleitung und Schlagzeug für diese Taktart geschriebene Walzermuster. Ist es nicht angekreuzt (oder bei den anderen Taktarten, wo es ausgegraut ist, mit dem Hinweis „Kein eigenes Muster für diese Taktart“), werden die 4/4-Muster des Stils auf die Taktart verteilt.</p>
+
+<h3>Tempo</h3>
+<p>Zahlenfeld in Schlägen pro Minute (Viertelnote). <strong>Bereich: 50 bis 220.</strong> Ein Wert außerhalb des Bereichs wird auf die Grenze gesetzt (geprüft: 300 wird zu 220); ein leeres oder nicht numerisches Feld ergibt 120. Erzeugt kein neues Raster: Nur die Abspielgeschwindigkeit ändert sich.</p>
+<ul>
+  <li><strong>50–80</strong>: Ballade, besinnliche Stimmung;</li>
+  <li><strong>90–130</strong>: die meisten Pop-, Rock- und Jazzstile;</li>
+  <li><strong>140–220</strong>: Punk, Drum and Bass, schneller Bebop.</li>
+</ul>
+
+<h3>Stimmung</h3>
+<p>Liste mit 27 Stimmungen, gruppiert: <em>Neutral</em>; <em>Strahlend</em> (Fröhlich, Verschmitzt, Triumphierend, Festlich); <em>Friedlich</em> (Ruhig, Gelassen, Verträumt, Besinnlich); <em>Zärtlich</em> (Romantisch, Poetisch, Zärtlich, Sinnlich); <em>Traurig</em> (Melancholisch, Nostalgisch, Traurig, Trostlos, Trauervoll); <em>Düster</em> (Düster, Mysteriös, Unruhig, Bedrohlich); <em>Intensiv</em> (Belebt, Energisch, Zornig, Episch, Euphorisch).</p>
+<p><strong>Wirkung:</strong> Eine Stimmung ist eine <strong>sichtbare Voreinstellung</strong>. Bei der Wahl:</p>
+<ol>
+  <li>werden Einstellungen gesetzt, die Sie auf dem Bildschirm sich ändern sehen: Modus (bei bestimmten Stimmungen), Tempo (Faktor auf das Tempo des Stils, von ×0,58 bei Trauervoll bis ×1,2 bei Zornig oder Euphorisch), Helligkeit und Einstellungen der Instrumente (Farbe, Dichte, Dynamik, Spielweise von Melodie und Schlagzeug, Oktave, Verlauf …);</li>
+  <li>wird die Harmonik gelenkt: Melancholisch begünstigt zum Beispiel Mollakkorde und die Moll-Subdominante, Bedrohlich verlangt das neapolitanische ♭II, Fröhlich begrenzt die Entlehnungen;</li>
+  <li><strong>erzeugt ein neues Raster</strong> und zeigt „Stimmung „…“: Einstellungen gesetzt, änderbar“ an.</li>
+</ol>
+<p>Danach bleibt alles änderbar: Es wirkt kein verborgener Effekt außerhalb der sichtbaren Einstellungen. Eine Stimmung verändert weder die Längen (Takte, Fills) noch das Spiel der Akkorde und des Basses noch die aktivierten Instrumente.</p>
+<div class="example" data-label="Beispiel">Im Stil Jazz bei 132 bpm bewirkt die Wahl von <span class="ui">Traurig</span>: Wechsel nach Moll, Tempo auf etwa 95 bpm festgelegt (132 × 0,72), Helligkeit auf 25 gesenkt, Melodie mit langen Noten und absteigendem Verlauf und Schlagzeug mit gedämpftem Spiel.</div>
+
+<h3>Helligkeit</h3>
+<p>Regler von 0 bis 100 (Standard 50), Tooltip „Vom gedämpften zum strahlenden Klang“. Er wirkt auf den Filter aller Klangfarben außer dem Bass, live, ohne ein neues Raster zu erzeugen.</p>
+<ul>
+  <li><strong>0</strong>: sehr gedämpfter Klang, Höhen abgeschnitten (wie durch eine geschlossene Tür);</li>
+  <li><strong>50</strong>: nomineller Klang;</li>
+  <li><strong>100</strong>: offener, kräftiger Klang mit präsenten Höhen.</li>
+</ul>
+<p>Die Helligkeit hat keine Wirkung auf die exportierte MIDI-Datei (die Zielsoftware wählt ihre eigenen Klänge).</p>
+
+<h3>Brücke</h3>
+<p>Die Brücke (Teil B) ist ein kontrastierender Abschnitt in einer benachbarten Tonart, erzeugt mit demselben Stil, derselben Stimmung und derselben Taktart. Ihr letzter Takt ist die Dominante der Haupttonart, die zum Raster zurückführt.</p>
+<table>
+  <tr><th>Steuerelement</th><th>Werte</th><th>Wirkung</th></tr>
+  <tr><td>Brückentyp</td><td>Keine · Halbton höher · Ganzton höher · Kleine Terz höher · Parallele Moll (bzw. Parallele Dur im Moll-Modus) · Variante Moll (bzw. Variante Dur) · Subdominant-Tonart · Dominant-Tonart</td><td>Erzeugt die Brücke neu, ohne das Raster A zu ändern.</td></tr>
+  <tr><td>Länge</td><td>4 Takte · 8 Takte</td><td>Erzeugt die Brücke neu. Ohne Brücke inaktiv.</td></tr>
+  <tr><td>Form</td><td>Form A B · Form A A B A</td><td>Abspielreihenfolge: Raster und dann Brücke, oder Raster, Raster, Brücke, Raster. Erzeugt nichts neu.</td></tr>
+  <tr><td><span class="ui">↻</span></td><td>Schaltfläche</td><td>Zieht eine andere Brücke, ohne das Raster zu ändern.</td></tr>
+</table>
+<div class="example" data-label="Beispiel">In C-Dur ergibt <span class="ui">Parallele Moll</span> eine Brücke in A-Moll; <span class="ui">Dominant-Tonart</span> eine Brücke in G-Dur. Im Raster erscheint die Brücke unter der Überschrift „Brücke (B) · A-Moll · Form A B“.</div>
+
+<h3>↻ Alles neu</h3>
+<p>Neues Raster (und neue Brücke) <strong>und</strong> neue Versionen aller Instrumente (Bass, Melodie, Schlagzeug). Die Einstellungen ändern sich nicht. Zu verwenden, wenn man im selben Rahmen wieder bei null anfangen möchte.</p>
+
+<h3>Rückgängig</h3>
+<p>Kehrt zum vorherigen Zustand zurück (bis zu 60 Schritte). Tastenkürzel <kbd>⌘Z</kbd> / <kbd>Strg+Z</kbd>. Die Schaltfläche ist ausgegraut, solange es nichts rückgängig zu machen gibt.</p>
+<p>Rückgängig machbar sind: die Erzeugung von Rastern, Wechsel von Stil, Familie, Modus, Stimmung, Taktart und Tonart, die Neuerzeugungen (Brücke, Instrument, alles), die Form der Brücke sowie alle Änderungen an Akkorden (Dauer, Ersetzen, Einfügen, Löschen). <strong>Nicht</strong> rückgängig machbar sind: Tempo, Farbe, Lautstärke und Aktivierung eines Instruments.</p>
+
+<h2>Dialogfenster</h2>
+<p>Der Bereich Allgemein öffnet kein Fenster. Die Listen (Grundton, Taktart, Stimmung, Brücke) öffnen sich als native Auswahlmenüs des Browsers.</p>
+
+<h2>Anwendungsbeispiele</h2>
+<div class="example" data-label="Zwei Varianten vergleichen, ohne etwas zu verlieren">
+<p>Klicken Sie beim Zuhören mehrmals auf <span class="ui">↻ Alles neu</span>. Wenn Ihnen eine Version weniger gefällt als die vorherige, stellt <span class="ui">Rückgängig</span> genau diese vorherige wieder her (Akkorde, Bass, Melodie, Schlagzeug).</p>
+</div>
+<div class="example" data-label="Für eine Singstimme transponieren">
+<p>Das Raster ist für die Stimme zu hoch? Ändern Sie die <strong>Tonart</strong> von C nach A: Alle Akkorde fallen um eine kleine Terz, ohne dass etwas neu erzeugt wird. Der empfohlene Modus jedes Akkords folgt.</p>
+</div>
+<div class="example" data-label="Eine moduliernde Brücke hinzufügen">
+<p>Wählen Sie <span class="ui">Ganzton höher</span>, <span class="ui">8 Takte</span>, <span class="ui">Form A A B A</span>. Die Wiedergabe spielt das Raster zweimal, dann acht Takte einen Ganzton höher, dann das Raster. Wenn Ihnen die Brücke nicht zusagt, klicken Sie neben der Form auf <span class="ui">↻</span>, um eine andere zu ziehen.</p>
+</div>
+
+<footer>Dokumentation erstellt am 16. Dezember 2026 · Harmonie</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notenansicht — Dokumentation Harmonie</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="de_index.html">← Zurück zum Index</a>
+
+<h1>Notenansicht</h1>
+<p class="lede">Die <strong>Noten</strong> schreiben auf, was ein Part des Stücks spielt, auf dem Klavier (Notensysteme) oder als Tabulatur (Bass, Gitarre, Ukulele), und lassen sie während der Wiedergabe mitlaufen. Sie dient dazu, mit Harmonie zu spielen: Man folgt den Noten, während der Rest der Begleitung weiterläuft.</p>
+
+<h2>Überblick über die Oberfläche</h2>
+<figure>
+  <img src="screenshots/de/score.png" alt="Ansicht Noten: Auswahl Spielen und Zeigt, Kontrollkästchen Einzähler, Klaviersysteme, Klaviatur des aktuellen Akkords">
+  <figcaption>Die Noten für Klavier, die den Part Akkorde 1 zeigen.</figcaption>
+</figure>
+
+<h2>Funktionen und Bedienelemente</h2>
+
+<h3>Spielen: das Wiedergabeinstrument</h3>
+<p><span class="ui">Klavier</span> · <span class="ui">Bass 4</span> · <span class="ui">Bass 5</span> · <span class="ui">Gitarre 6</span> · <span class="ui">Gitarre 7</span> · <span class="ui">Ukulele</span>. Das Klavier wird auf zwei Notensystemen (Violinschlüssel und Bassschlüssel) geschrieben; die anderen in Tabulatur, mit einer Zeile pro Saite und der Bundnummer. Diese Auswahl wird mit dem Detailbereich der Akkorde geteilt.</p>
+
+<h3>Zeigt: der notierte Part</h3>
+<p><span class="ui">Akkorde 1</span> · <span class="ui">Akkorde 2</span> · <span class="ui">Bass</span> · <span class="ui">Melodie</span>. Die Partitur gibt genau die Noten dieses Parts wieder, so wie sie gespielt werden. Ist der Part deaktiviert, zeigt der Hinweis „(Stimme aus — theoretische Ansicht)“ dies an: Die Noten bleiben angezeigt, klingen aber nicht.</p>
+<p>Liegt der Part außerhalb des Tonumfangs des gewählten Instruments (zum Beispiel eine hohe Melodie, die auf dem Bass gelesen wird), wird er in die spielbare Oktave zurückgeführt, und eine Zeile über der Partitur zeigt es an: „Um 1 Oktave nach unten transponiert, damit es in den Tonumfang passt.“ Die Noten werden in der Schreibweise der Tonart notiert (F♯ in D-Dur, G♭ in Des-Dur).</p>
+<figure>
+  <img src="screenshots/de/score-guitar.png" alt="Tabulatur für Gitarre 6, die die Melodie zeigt, mit dem Gitarrendiagramm des aktuellen Akkords">
+  <figcaption>Spielen <span class="ui">Gitarre 6</span>, Zeigt <span class="ui">Melodie</span>: die Melodie als Tabulatur und das Gitarrendiagramm des aktuellen Akkords.</figcaption>
+</figure>
+
+<h3>Einzähler</h3>
+<p>Kontrollkästchen (Tooltip: „Einen Takt Klicks vor dem Start“). Ist es aktiviert, beginnt die Wiedergabe mit einem Takt Klicks, damit Sie Zeit haben, sich einzufinden, bevor Sie spielen.</p>
+
+<h3>Das Notenband</h3>
+<ul>
+  <li>Der Name jedes Akkords steht über dem Takt, in der Farbe seiner Funktion; die gespielten Noten sind genauso gefärbt, der Grundton in Koralle.</li>
+  <li>Die waagerechten Linien hinter den Noten zeigen ihre Dauer an.</li>
+  <li>Während der Wiedergabe ist der laufende Akkord markiert, und das Band läuft sanft weiter, um ihn in der Mitte zu halten. Im Stillstand richtet es sich auf den ausgewählten Akkord aus.</li>
+  <li>Klick auf einen Takt: wählt den entsprechenden Akkord aus und spielt ihn.</li>
+</ul>
+
+<h3>Position des aktuellen Akkords</h3>
+<p>Unter dem Band zeigt das große Schaubild (Klaviatur oder Griffbrett) den laufenden Akkord, mit dem Grundton, den Noten des Akkords und, am Klavier, den Noten des Modus. Es folgt der Wiedergabe. In dieser Ansicht ist der übliche Detailbereich ausgeblendet, da dieses Schaubild ihn ersetzt.</p>
+
+<h2>Dialogfenster</h2>
+<p>Die Ansicht Noten öffnet kein Dialogfenster.</p>
+
+<h2>Anwendungsbeispiele</h2>
+<div class="example" data-label="Die Basslinie lernen">
+<p>Wählen Sie unter <strong>Spielen</strong> „Bass 4“ und unter <strong>Zeigt</strong> „Bass“, senken Sie das Tempo, aktivieren Sie <strong>Einzähler</strong> und starten Sie die Wiedergabe: Die Tabulatur läuft mit dem erzeugten Bass mit.</p>
+</div>
+<div class="example" data-label="Die Melodie anstelle des Computers spielen">
+<p>Zeigen Sie die <span class="ui">Melodie</span> auf der <span class="ui">Gitarre 6</span> an, schalten Sie dann die Melodie in ihrem Bereich aus (<kbd>M</kbd>): Die Noten bleiben angezeigt („theoretische Ansicht“), und Sie spielen die Melodie selbst über die Begleitung.</p>
+</div>
+
+<footer>Dokumentation erstellt am 16. Dezember 2026 · Harmonie</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instrumente — Dokumentation Harmonie</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="de_index.html">← Zurück zum Index</a>
+
+<h1>Instrumente</h1>
+<p class="lede">Fünf Bedienfelder steuern, wie das Stück gespielt wird: <strong>Akkorde 1</strong>, <strong>Akkorde 2</strong>, <strong>Bass</strong>, <strong>Melodie</strong> und <strong>Schlagzeug</strong>. Sie sind alle gleich aufgebaut, sodass sich eine Einstellung, die Sie an einem gelernt haben, auf die anderen übertragen lässt.</p>
+<p>Fahren Sie in der Anwendung mit der Maus über eine Einstellung: Eine Sprechblase erklärt, was sie bewirkt. Diese Seite beschreibt die Wertebereiche der Regler und die Wirkung jeder Option.</p>
+
+<h2>Gesamtansicht der Oberfläche</h2>
+<figure>
+  <img src="screenshots/de/instruments.png" alt="Bereich Instrumente: Felder Akkorde 1, Akkorde 2 (deaktiviert), Bass, Melodie und Schlagzeug">
+  <figcaption>Der Bereich Instrumente. Akkorde 2 ist deaktiviert (ausgegraut), die übrigen vier Stimmen spielen.</figcaption>
+</figure>
+
+<h2>Funktionen und Bedienelemente</h2>
+
+<h3>Einstellungen, die allen Feldern gemeinsam sind</h3>
+<table>
+  <tr><th>Bedienelement</th><th>Typ</th><th>Wirkung</th></tr>
+  <tr><td>Schalter (links neben dem Namen)</td><td>an / aus</td><td>Ausgeschaltet wird das Instrument weder gespielt noch als MIDI exportiert, und sein Feld wird ausgegraut. Seine Einstellungen bleiben erhalten. Tastenkürzel: <kbd>M</kbd> für die Melodie, <kbd>B</kbd> für das Schlagzeug.</td></tr>
+  <tr><td><span class="ui">↻ Neu</span></td><td>Schaltfläche</td><td>Neue Auslosung nur für dieses Instrument; die Stimme wird eingeschaltet, falls sie aus war. Bei Akkorde 1 ist es ein neues Akkord-Raster (Tastenkürzel <kbd>G</kbd>); anderswo eine neue Linie mit demselben Raster (<kbd>N</kbd> für die Melodie).</td></tr>
+  <tr><td>Spielweise</td><td>Liste</td><td>Die Art zu spielen (unten für jedes Instrument beschrieben).</td></tr>
+  <tr><td>Farbe</td><td>Regler 0–100</td><td>Klangfülle der Noten: von sicheren Tönen (0) bis zu farbigeren Tönen (100). Die genaue Bedeutung je Instrument steht unten.</td></tr>
+  <tr><td>Variation</td><td>Regler 0–100</td><td>Bei 0 wiederholt sich jeder Takt identisch; wenn der Wert steigt, werden Schläge hinzugefügt oder entfernt, und die Wiederholungen ändern sich. Ab 95 unterscheiden sich zwei aufeinanderfolgende Takte deutlich.</td></tr>
+  <tr><td>Lautstärke</td><td>Regler 0–100</td><td>Pegel der Stimme, live. 80 ist der Nennpegel; 0 macht sie stumm, ohne sie auszuschalten. Beim Hören ist die Kurve quadratisch (40 ≈ ein Viertel des Nennpegels).</td></tr>
+  <tr><td>Dynamik</td><td>Regler 0–100</td><td>Kontrast der Akzente je nach Platz im Takt. 0: alle Noten auf gleicher Lautstärke, flaches Spiel; 50: natürliche Akzente; 100: sehr betonte Zählzeiten, kräftige Anschläge.</td></tr>
+</table>
+<p>Die Reglerwerte werden rechts neben jedem Regler angezeigt. Sie gelten ab der nächsten Wiedergabe, außer die <strong>Farbe</strong> von <strong>Akkorde 1</strong> und dessen <strong>Takte</strong>, die die Erzeugung des Rasters betreffen.</p>
+
+<h3>Akkorde 1</h3>
+<p>Die wichtigste harmonische Stimme: Sie legt auch das Raster selbst fest.</p>
+<table>
+  <tr><th>Einstellung</th><th>Werte</th><th>Wirkung</th></tr>
+  <tr><td>Spielweise</td><td>Stil-Muster · Geschlagen · Arpeggio aufwärts · Arpeggio abwärts · Arpeggio auf-ab · Zufalls-Arpeggio</td><td><em>Stil-Muster</em>: die für den Stil typische Begleitung (Pumpen, Reggae-Skank, Jazz-Comping …). <em>Geschlagen</em>: der volle Akkord bei jedem Wechsel. <em>Arpeggios</em>: die Akkordtöne nacheinander in der gewählten Richtung, ohne je in den nächsten Akkord überzugreifen.</td></tr>
+  <tr><td>Muster <em>(nur bei Arpeggio sichtbar)</em></td><td>Gerade · Langsam · Gallop · Charleston · Tresillo · Alberti</td><td>Rhythmus des Arpeggios: gerade als Achtel, langsamer, Gallop (lang-kurz-kurz), Charleston, Tresillo (3+3+2), Alberti-Bass (tief-hoch-mittel-hoch).</td></tr>
+  <tr><td>Takte</td><td>4 · 8 · 12 · 16 Takte</td><td>Länge des Rasters. <strong>Erzeugt ein neues Raster.</strong></td></tr>
+  <tr><td>Register</td><td>Tief · Mittel · Hoch</td><td>Tonhöhe der Akkorde (Versatz um eine Quinte pro Stufe).</td></tr>
+  <tr><td>Klang</td><td>Auto · Klavier · Gitarre · Pad · Gezupft · Orgel · Verzerrt · Blechbläser · Synth</td><td><em>Auto</em> folgt dem Stil (Gitarre für Rock, Verzerrt für Metal, E-Piano für Jazz, Pad für Elektro …). Die übrigen Werte erzwingen einen bestimmten Klang.</td></tr>
+  <tr><td>Dichte</td><td>0–100</td><td>Mit der Spielweise <em>Stil-Muster</em>: unter 33 ein gehaltener Akkord pro Wechsel; von 33 bis 66 das Stil-Muster; über 66 alle Achtel. Beim Arpeggio lichtet eine Dichte unter 50 das Arpeggio aus (Pausen).</td></tr>
+  <tr><td>Dauer</td><td>0–100</td><td>Länge der Noten: 0 = Staccato (kurz angesetzt), 50 = normal, 100 = gehalten.</td></tr>
+  <tr><td>Luftigkeit</td><td>0–100</td><td>Lichtet den Akkord, indem Noten entfernt werden; der oberste Ton bleibt erhalten. 0 = voller Akkord; 100 = auf das Wesentliche reduziert.</td></tr>
+  <tr><td>Farbe</td><td>0–100</td><td>Klangliche Fülle des <strong>nächsten</strong> Rasters: je höher, desto mehr Erweiterungen (Nonen, Tredezimen), Lehnakkorde, Zwischendominanten und Durchgangsakkorde sowie verschiedene Stufen. Wirkt erst nach <span class="ui">↻ Neu</span>.</td></tr>
+</table>
+<figure>
+  <img src="screenshots/de/instruments-arpeggio.png" alt="Feld Akkorde 1 mit Arpeggio aufwärts, mit eingeblendeter Auswahl Muster" style="max-width:280px">
+  <figcaption>Bei Arpeggio erscheint die Auswahl <span class="ui">Muster</span> unter <span class="ui">Spielweise</span>.</figcaption>
+</figure>
+<div class="example" data-label="Geprüftes Beispiel — Farbe">Mit dem Stil Jazz ergibt eine Farbe von 0 Raster wie <code>C6 · Dm7 · G7 · Am7 · Cmaj7</code> (vierstimmige, einfache Akkorde); gegen 100 erscheinen <code>Dm9</code>, <code>G9</code>, <code>Am9</code>. Die Auslosung bleibt zufällig: Erzeugen Sie mehrmals neu, um zu vergleichen.</div>
+
+<h3>Akkorde 2</h3>
+<p>Ein zweites Akkordinstrument, standardmäßig ausgeschaltet, um Akkorde 1 zu verdoppeln oder darauf zu antworten (zum Beispiel eine Gitarre über einem Klavier). Es übernimmt dieselben Akkorde, mit eigener Spielweise, eigenem Klang und eigener Lautstärke.</p>
+<figure>
+  <img src="screenshots/de/instruments-chords2.png" alt="Feld Akkorde 2 eingeschaltet" style="max-width:280px">
+  <figcaption>Akkorde 2 eingeschaltet.</figcaption>
+</figure>
+<table>
+  <tr><th>Einstellung</th><th>Unterschied zu Akkorde 1</th></tr>
+  <tr><td>Wo</td><td>Ersetzt <em>Takte</em>: <em>Überall</em>, <em>Ungerade Takte</em>, <em>Gerade Takte</em>, <em>Erste Hälfte</em>, <em>Zweite Hälfte</em> (des Rasters A, Bridge nicht mitgezählt). Im übrigen Zyklus schweigt Akkorde 2.</td></tr>
+  <tr><td>Klang</td><td>Eigener Klang dieses zweiten Instruments (Standard Gitarre; <em>Auto</em> folgt dem Stil).</td></tr>
+  <tr><td>Keine Farbe</td><td>Es spielt die Akkorde des Rasters, ohne deren Erzeugung zu beeinflussen.</td></tr>
+</table>
+<p>Spielweise, Muster, Register, Dichte, Dauer, Luftigkeit, Variation, Lautstärke (Standard 60) und Dynamik funktionieren wie bei Akkorde 1.</p>
+
+<h3>Bass</h3>
+<p>Zwei getrennte Einstellungen: <strong>Spielweise</strong> legt fest, <em>welche Noten</em> gespielt werden, <strong>Rhythmus</strong> legt fest, <em>wann</em>.</p>
+<table>
+  <tr><th>Spielweise</th><th>Gespielte Noten</th></tr>
+  <tr><td>Stil-Muster</td><td>Der Bass, der im Stil-Muster enthalten ist (der Rhythmus ist dann ausgegraut).</td></tr>
+  <tr><td>Grundton</td><td>Nur der Grundton.</td></tr>
+  <tr><td>Grundton und Quinte</td><td>Wechsel Grundton / Quinte (Country, Polka).</td></tr>
+  <tr><td>Grundton und Oktave</td><td>Wechsel Grundton / Oktave (Disco).</td></tr>
+  <tr><td>Arpeggio</td><td>Die Akkordtöne aufwärts; auf-ab, wenn die Farbe 60 übersteigt.</td></tr>
+  <tr><td>Walking Bass</td><td>Eine Note pro Zählzeit, in schrittweiser Bewegung, mit einer Annäherung an den nächsten Grundton (Jazz).</td></tr>
+  <tr><td>Orgelpunkt</td><td>Die Tonika des Stücks, unter allen Akkorden gehalten.</td></tr>
+  <tr><td>Riff</td><td>Ein kurzes Motiv, einmal erzeugt und auf jeden Akkord transponiert.</td></tr>
+  <tr><td>Singende Linie</td><td>Eine schrittweise Melodielinie im freien Rhythmus.</td></tr>
+  <tr><td>Zufall</td><td>Zufällig gezogene Akkordtöne.</td></tr>
+</table>
+<table>
+  <tr><th>Rhythmus</th><th>Platzierung</th></tr>
+  <tr><td>Nach Spielweise</td><td>Der natürliche Wert der Spielweise (Halbe für den Grundton, Viertel für die Quinte und den Walking Bass, Achtel für die Oktave, Ganze für den Orgelpunkt).</td></tr>
+  <tr><td>Ganze · Halbe · Viertel · Achtel · Triolen · Sechzehntel</td><td>Fester Wert.</td></tr>
+  <tr><td>Synkopiert (3+3+2)</td><td>Drei Noten pro Halbe, nach Art des Tresillo.</td></tr>
+  <tr><td>Pump (Zählzeit 1 und 3)</td><td>Eine Note auf der ersten und der dritten Zählzeit.</td></tr>
+  <tr><td>Vorgezogen</td><td>Synkopiert; die letzte Note kommt eine Achtel vor dem Akkordwechsel, bereits auf dem nächsten Grundton.</td></tr>
+  <tr><td>Mit Ghost-Notes</td><td>Viertel, unterbrochen von gedämpften Noten.</td></tr>
+  <tr><td>An der Bassdrum</td><td>Eine Note bei jedem Schlag der Bassdrum des Schlagzeugs.</td></tr>
+</table>
+<p><strong>Takte</strong> (<em>Ganzes Raster</em>, oder Motiv aus 1, 2, 4, 8 Takten): Länge der Linie, die danach auf den folgenden Akkorden wiederholt wird. Ein kurzes Motiv ergibt einen repetitiven, leicht einzuprägenden Bass. <strong>Variable Dauern</strong> (0–100) verkürzt zufällig einige Noten für eine lebendigere Phrasierung. <strong>Farbe</strong>: von sicheren Tönen (0) bis zu chromatischen Annäherungen (100).</p>
+
+<h3>Melodie</h3>
+<table>
+  <tr><th>Einstellung</th><th>Werte</th><th>Wirkung</th></tr>
+  <tr><td>Spielweise</td><td>Lange Noten · Gemischte Dauern · Lebhafte Noten</td><td>Dauer der Noten: vor allem Halbe und Viertel; von Achteln bis Halben; Sechzehntel bis Viertel.</td></tr>
+  <tr><td>Takte</td><td>Ganzes Raster · Motiv aus 1, 2, 4, 8 Takten</td><td>Länge der Phrase, die auf den folgenden Akkorden wiederholt wird.</td></tr>
+  <tr><td>Oktave</td><td>Sehr tief (−2) · Tief (−1) · Mittel · Hoch (+1) · Sehr hoch (+2)</td><td>Register der Melodie, in Oktaven.</td></tr>
+  <tr><td>Kontur</td><td>Frei · Aufsteigend · Absteigend</td><td>Allgemeiner Verlauf der Phrasen: aufsteigend (Schwung), absteigend (Beruhigung, Traurigkeit).</td></tr>
+  <tr><td>Wo</td><td>Alle Akkorde · Ungerade Akkorde · Gerade Akkorde · Nur auf der Tonika</td><td>Akkorde, auf denen die Melodie landet; ansonsten schweigt sie (Frage-Antwort-Spiel).</td></tr>
+  <tr><td>Refrain</td><td>Keiner · Alle 2, 4 oder 8 Takte</td><td>Wechselt Strophe und Refrain in Blöcken von N Takten; der Refrain wiederholt bei jedem Auftreten dasselbe Motiv.</td></tr>
+  <tr><td>Atem</td><td>0–100 (Standard 25)</td><td>0: durchgehende Phrase; 100: sehr luftige Melodie mit häufigen Pausen und atmenden Phrasenenden.</td></tr>
+  <tr><td>Glissando</td><td>0–100</td><td>Bindet die Noten: 0 abgesetzt, mittlere Werte legato, obere Bereichsgrenze Portamento (Gleitton).</td></tr>
+  <tr><td>Farbe</td><td>0–100</td><td>Von Akkordtönen (0, sehr konsonant) bis zu Modustönen und weiteren Intervallen (100).</td></tr>
+</table>
+<p>Die Melodie ist standardmäßig ausgeschaltet. Das Tastenkürzel <kbd>N</kbd> erzeugt eine neue und schaltet sie ein.</p>
+
+<h3>Schlagzeug</h3>
+<table>
+  <tr><th>Einstellung</th><th>Werte</th><th>Wirkung</th></tr>
+  <tr><td>Spielweise</td><td>Gedämpft · Ruhig · Energisch</td><td>Intensitätsstufe; jeder Stil hat Muster für jede der drei Stufen.</td></tr>
+  <tr><td>Fills</td><td>Kein Fill · Alle 2, 4, 8 oder 16 Takte</td><td>Ein Wirbel am Zyklusende; derselbe Fill kehrt bei jedem Umlauf wieder. Die Variationen wiederholen sich ebenfalls über diesen Zyklus.</td></tr>
+  <tr><td>Variationsstil</td><td>Gerade · Ghost-Notes · Synkopen · Laid-back · Dicht</td><td>Eine Textur, die den Mustern hinzugefügt wird und sich mit Fills kombinieren lässt: gerades Spiel, kleine Snare-Noten, Synkopen, Spiel hinter dem Beat, dichtes Muster.</td></tr>
+  <tr><td>Breaks</td><td>Keine · Alle 4, 8 oder 16 Takte</td><td>Schlagzeug und Bass schweigen auf der letzten Zählzeit des betreffenden Takts (der „Stop“ einer Gruppe); die Akkorde laufen weiter.</td></tr>
+  <tr><td>Farbe</td><td>0–100</td><td>Unter 20: nüchternes Kit, Hi-Hat auf den Zählzeiten; unter 33: weder offene Hi-Hat noch Ghost-Notes; über 66: Ghost-Notes und offene Hi-Hats.</td></tr>
+  <tr><td>Dynamik</td><td>0–100</td><td>Oberhalb von etwa 85 ein kräftiger Anschlag; ganz oben, im energischen Spiel, öffnet sich die Hi-Hat auf den Zählzeiten.</td></tr>
+</table>
+
+<h2>Modale Fenster</h2>
+<p>Die Instrumentenfelder öffnen kein Fenster; ihre Listen sind Ausklappmenüs des Browsers.</p>
+
+<h2>Anwendungsbeispiele</h2>
+<div class="example" data-label="Ballade Klavier und Gesang">
+<p>Akkorde 1: Spielweise <em>Arpeggio auf-ab</em>, Muster <em>Langsam</em>, Klang <em>Klavier</em>, Dauer 80. Bass: <em>Grundton</em>, Rhythmus <em>Ganze</em>. Schlagzeug ausgeschaltet (<kbd>B</kbd>). Melodie: <em>Lange Noten</em>, Atem 50, Kontur <em>Absteigend</em>.</p>
+</div>
+<div class="example" data-label="Funk-Groove">
+<p>Akkorde 1: <em>Stil-Muster</em>, Dichte 80, Dauer 20 (Staccato). Bass: <em>Grundton und Oktave</em>, Rhythmus <em>Mit Ghost-Notes</em>, Farbe 70. Schlagzeug: <em>Energisch</em>, Variationsstil <em>Ghost-Notes</em>, Breaks alle 8 Takte.</p>
+</div>
+<div class="example" data-label="Gitarre als Antwort auf das Klavier">
+<p>Schalten Sie Akkorde 2 ein, Klang <em>Gitarre</em>, Register <em>Hoch</em>, Wo <em>Gerade Takte</em>, Lautstärke 50: Die Gitarre setzt jeden zweiten Takt ein, über dem Klavier.</p>
+</div>
+
+<footer>Dokumentation erstellt am 16. Dezember 2026 · Harmonie</footer>
+</main>
+</body>
+</html>

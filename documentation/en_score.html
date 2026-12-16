@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Score View — Harmonie Documentation</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main>
+<a class="back" href="en_index.html">← Back to Documentation Index</a>
+
+<h1>Score View</h1>
+<p class="lede">The <strong>Score</strong> writes out what one part of the piece plays, on piano (staves) or in tablature (bass, guitar, ukulele), and scrolls it during playback. It is meant for playing along with Harmonie: you follow the score while the rest of the accompaniment runs.</p>
+
+<h2>Interface overview</h2>
+<figure>
+  <img src="screenshots/en/score.png" alt="Score view: Play and Reflects selectors, Count-in checkbox, piano staves, keyboard for the current chord">
+  <figcaption>The Score on piano, reflecting the Chords 1 part.</figcaption>
+</figure>
+
+<h2>Features and controls</h2>
+
+<h3>Play: the playback instrument</h3>
+<p><span class="ui">Piano</span> · <span class="ui">Bass 4</span> · <span class="ui">Bass 5</span> · <span class="ui">Guitar 6</span> · <span class="ui">Guitar 7</span> · <span class="ui">Ukulele</span>. Piano is written on two staves (treble and bass clef); the others in tablature, one line per string, with the fret number. This choice is shared with the chord detail panel.</p>
+
+<h3>Reflects: the written part</h3>
+<p><span class="ui">Chords 1</span> · <span class="ui">Chords 2</span> · <span class="ui">Bass</span> · <span class="ui">Melody</span>. The score reproduces exactly the notes of this part, as they are played. If the part is switched off, the note “(part off — theoretical view)” says so: the notes stay displayed but do not sound.</p>
+<p>When the part goes outside the range of the chosen instrument (for example a high melody read on the bass), it is brought back into the playable octave, and a line above the score says so: “Transposed 1 octave down to fit the range.” Notes are spelled according to the key (F♯ in D major, G♭ in D♭ major).</p>
+<figure>
+  <img src="screenshots/en/score-guitar.png" alt="Guitar 6 tablature reflecting the Melody, with the diagram of the current chord">
+  <figcaption>Play <span class="ui">Guitar 6</span>, Reflects <span class="ui">Melody</span>: the melody in tablature, and the diagram of the current chord.</figcaption>
+</figure>
+
+<h3>Count-in</h3>
+<p>Checkbox (tooltip: “Click one bar before playback starts”). When checked, playback starts with a bar of click, to give you time to get into position before playing.</p>
+
+<h3>The score strip</h3>
+<ul>
+  <li>The name of each chord is written above its bar, in the colour of its function; the notes played are coloured the same way, the root in coral.</li>
+  <li>The horizontal lines extending the notes show their duration.</li>
+  <li>During playback, the current chord is marked and the strip scrolls gently to keep it in the centre. When stopped, it snaps to the selected chord.</li>
+  <li>Click a bar: selects the corresponding chord and plays it.</li>
+</ul>
+
+<h3>Position of the current chord</h3>
+<p>Below the strip, the large diagram (keyboard or fretboard) shows the current chord, with its root, the notes of the chord and, on piano, the notes of the mode. It follows playback. In this view, the usual detail panel is hidden, since this diagram replaces it.</p>
+
+<h2>Modal windows</h2>
+<p>The score view opens no windows.</p>
+
+<h2>Usage examples</h2>
+<div class="example" data-label="Learning the bass line">
+<p>Choose <span class="ui">Bass 4</span> under <strong>Play:</strong> and <span class="ui">Bass</span> under <strong>Reflects:</strong>, lower the tempo, tick <strong>Count-in</strong>, then start playback: the tablature scrolls with the generated bass.</p>
+</div>
+<div class="example" data-label="Play the melody yourself instead of the computer">
+<p>Reflect the <span class="ui">Melody</span> on <span class="ui">Guitar 6</span>, then mute the melody in its panel (<kbd>M</kbd>): the score stays displayed (“theoretical view”) and you play the melody over the accompaniment yourself.</p>
+</div>
+
+<footer>Documentation generated on December 16, 2026 · Harmonie</footer>
+</main>
+</body>
+</html>
