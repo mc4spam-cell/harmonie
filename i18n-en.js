@@ -81,6 +81,7 @@ window.__i18nAdd('en', {
   'view.map': 'Map',
   'view.score': 'Score',
   'score.src.label': 'Reflects:',
+  'score.play.label': 'Play:',
   'score.src.chords1': 'Chords 1',
   'score.src.chords2': 'Chords 2',
   'score.src.bass': 'Bass',

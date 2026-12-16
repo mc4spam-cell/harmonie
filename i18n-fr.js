@@ -75,6 +75,7 @@ window.__i18nAdd('fr', {
   'view.map': 'Carte',
   'view.score': 'Partition',
   'score.src.label': 'Reflète :',
+  'score.play.label': 'Jouer :',
   'score.src.chords1': 'Accords 1',
   'score.src.chords2': 'Accords 2',
   'score.src.bass': 'Basse',

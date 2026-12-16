@@ -74,6 +74,7 @@ window.__i18nAdd('es', {
   'view.map': 'Mapa',
   'view.score': 'Partitura',
   'score.src.label': 'Refleja:',
+  'score.play.label': 'Tocar:',
   'score.src.chords1': 'Acordes 1',
   'score.src.chords2': 'Acordes 2',
   'score.src.bass': 'Bajo',

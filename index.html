@@ -260,6 +260,8 @@
   .score { display: block; padding: 14px 16px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
   .score-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-bottom: 10px; }
   .score-head #instrView { margin: 0; }
+  .score-play { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+  .score-play #instrView { margin: 0; }
   .score-src { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
   .score-src-lbl { color: var(--muted); }
   .score-src-fixed { font-weight: 600; color: var(--text); padding: 2px 8px; border: 1px solid var(--line); border-radius: 99px; background: var(--panel2); }
@@ -350,6 +352,9 @@
     body[data-tab="grid"] #view, body[data-tab="map"] #view, body[data-tab="disc"] #view, body[data-tab="score"] #view { display: none; }
     /* La vue Partition montre ses propres positionnements ; le panneau de détail devient redondant. */
     body[data-tab="score"] #detail { display: none; }
+    /* Vue Partition sur téléphone : chaque sélecteur sur sa propre ligne, et la case Décompte alignée à gauche. */
+    .score-play, .score-src, .score-count { flex-basis: 100%; }
+    .score-count { margin-left: 0; }
     .parts { grid-template-columns: 1fr; gap: 8px; }
 
     /* Zones et contrôles plus serrés. */

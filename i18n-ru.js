@@ -74,6 +74,7 @@ window.__i18nAdd('ru', {
   'view.map': 'Карта',
   'view.score': 'Партитура',
   'score.src.label': 'Отражает:',
+  'score.play.label': 'Играть:',
   'score.src.chords1': 'Аккорды 1',
   'score.src.chords2': 'Аккорды 2',
   'score.src.bass': 'Бас',

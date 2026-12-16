@@ -74,6 +74,7 @@ window.__i18nAdd('zh', {
   'view.map': '地图',
   'view.score': '乐谱',
   'score.src.label': '显示：',
+  'score.play.label': '演奏：',
   'score.src.chords1': '和弦 1',
   'score.src.chords2': '和弦 2',
   'score.src.bass': '贝斯',

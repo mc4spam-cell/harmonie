@@ -1132,7 +1132,9 @@
     const hl = '';
     const diag = cur ? instrumentDiagram(info(cur), cur) : '';
     el.innerHTML = `
-      <div class="score-head">${instrumentSelector()}${sourceUI()}
+      <div class="score-head">
+        <div class="score-play"><span class="score-src-lbl">${t('score.play.label')}</span>${instrumentSelector()}</div>
+        ${sourceUI()}
         <label class="score-count" title="${t('score.countIn.title')}"><input type="checkbox" id="scoreCountIn" ${S.countIn ? 'checked' : ''}> ${t('score.countIn')}</label>
       </div>
       <div class="score-view${Player.playing() ? ' playing' : ''}">

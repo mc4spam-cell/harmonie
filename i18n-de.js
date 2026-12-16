@@ -74,6 +74,7 @@ window.__i18nAdd('de', {
   'view.map': 'Karte',
   'view.score': 'Noten',
   'score.src.label': 'Zeigt:',
+  'score.play.label': 'Spielen:',
   'score.src.chords1': 'Akkorde 1',
   'score.src.chords2': 'Akkorde 2',
   'score.src.bass': 'Bass',
