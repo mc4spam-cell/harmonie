@@ -73,6 +73,12 @@ window.__i18nAdd('zh', {
   'view.disc': '圆盘',
   'view.map': '地图',
   'view.score': '乐谱',
+  'score.src.label': '显示：',
+  'score.src.chords1': '和弦 1',
+  'score.src.chords2': '和弦 2',
+  'score.src.bass': '贝斯',
+  'score.src.mel': '旋律',
+  'score.src.off': '（声部已关闭 — 理论视图）',
 
   'part.regen': '↻ 重新生成',
   'part.play': '奏法',

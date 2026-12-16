@@ -73,6 +73,12 @@ window.__i18nAdd('de', {
   'view.disc': 'Scheibe',
   'view.map': 'Karte',
   'view.score': 'Noten',
+  'score.src.label': 'Zeigt:',
+  'score.src.chords1': 'Akkorde 1',
+  'score.src.chords2': 'Akkorde 2',
+  'score.src.bass': 'Bass',
+  'score.src.mel': 'Melodie',
+  'score.src.off': '(Stimme aus — theoretische Ansicht)',
 
   'part.regen': '↻ Neu',
   'part.play': 'Spielweise',

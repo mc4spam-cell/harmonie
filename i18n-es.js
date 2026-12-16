@@ -73,6 +73,12 @@ window.__i18nAdd('es', {
   'view.disc': 'Disco',
   'view.map': 'Mapa',
   'view.score': 'Partitura',
+  'score.src.label': 'Refleja:',
+  'score.src.chords1': 'Acordes 1',
+  'score.src.chords2': 'Acordes 2',
+  'score.src.bass': 'Bajo',
+  'score.src.mel': 'Melodía',
+  'score.src.off': '(parte apagada — vista teórica)',
 
   'part.regen': '↻ Regenerar',
   'part.play': 'Toque',

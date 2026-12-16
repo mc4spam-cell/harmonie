@@ -80,6 +80,12 @@ window.__i18nAdd('en', {
   'view.disc': 'Disc',
   'view.map': 'Map',
   'view.score': 'Score',
+  'score.src.label': 'Reflects:',
+  'score.src.chords1': 'Chords 1',
+  'score.src.chords2': 'Chords 2',
+  'score.src.bass': 'Bass',
+  'score.src.mel': 'Melody',
+  'score.src.off': '(part off — theoretical view)',
 
   // Panneaux d'instruments — communs
   'part.regen': '↻ Regenerate',

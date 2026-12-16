@@ -73,6 +73,12 @@ window.__i18nAdd('ru', {
   'view.disc': 'Диск',
   'view.map': 'Карта',
   'view.score': 'Партитура',
+  'score.src.label': 'Отражает:',
+  'score.src.chords1': 'Аккорды 1',
+  'score.src.chords2': 'Аккорды 2',
+  'score.src.bass': 'Бас',
+  'score.src.mel': 'Мелодия',
+  'score.src.off': '(партия отключена — теоретический вид)',
 
   'part.regen': '↻ Обновить',
   'part.play': 'Приём',

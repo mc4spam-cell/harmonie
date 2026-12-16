@@ -74,6 +74,12 @@ window.__i18nAdd('fr', {
   'view.disc': 'Disque',
   'view.map': 'Carte',
   'view.score': 'Partition',
+  'score.src.label': 'Reflète :',
+  'score.src.chords1': 'Accords 1',
+  'score.src.chords2': 'Accords 2',
+  'score.src.bass': 'Basse',
+  'score.src.mel': 'Mélodie',
+  'score.src.off': '(partie désactivée — affichage théorique)',
 
   'part.regen': '↻ Régénérer',
   'part.play': 'Jeu',

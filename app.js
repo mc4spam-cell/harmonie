@@ -31,6 +31,8 @@
   if (!S.instrView) S.instrView = 'piano';
   else if (S.instrView === 'bass') S.instrView = 'bass4';
   else if (S.instrView === 'guitar') S.instrView = 'guitar6';
+  // Source utilisée pour la vue Partition sur guitare/ukulele : accords 2 (double) ou mélodie.
+  if (S.scoreSrc !== 'mel') S.scoreSrc = 'double';
   migrate();
   if (!H.STYLES[S.style]) {
     S.style = { jazz: 'jazz', bossa: 'bossa-nova', rock: 'rock-classique', electro: 'electro', hiphop: 'boom-bap', downtempo: 'downtempo',
@@ -851,6 +853,60 @@
 
   const BEAT_W = 38, PAD_L = 48, PAD_R = 24;
 
+  // Source affichée pour la vue Partition : piano = accords 1, basse = basse, guitare/uke = accords 2 ou mélodie au choix.
+  function scoreTrack() {
+    const v = S.instrView;
+    if (v === 'piano') return 'chords';
+    if (v === 'bass4' || v === 'bass5') return 'bass';
+    return S.scoreSrc === 'mel' ? 'mel' : 'double';
+  }
+  const TRACK_PART = { chords: 'chords', double: 'double', bass: 'bass', mel: 'mel' };
+  const trackOn = tk => S.parts[TRACK_PART[tk]]?.on;
+
+  // Notes réellement jouées par la piste cible, par occurrence dans l'ordre de jeu.
+  // Même source que la lecture et l'export MIDI (stepEvents) : ce qu'on voit est ce qu'on entend.
+  function collectScoreNotes(track) {
+    const tl = timeline(), order = playOrder(), perOcc = order.map(() => []);
+    let j = -1;
+    for (let q = 0; q < tl.length; q++) {
+      if (tl[q].start) j++;
+      for (const ev of stepEvents(q, tl)) {
+        if (ev.track !== track || ev.m == null) continue;
+        perOcc[j].push({ m: ev.m, off: tl[q].k + (ev.off || 0), dur: ev.dur || 1 });
+      }
+    }
+    return perOcc;
+  }
+
+  // Place une pile de notes simultanées sur une tablature : pour chaque note on choisit la case la plus basse accessible,
+  // en départageant par la corde la plus aiguë (jeu plus naturel). Aucune corde n'est réutilisée dans une même pile.
+  function stackOnTab(midis, tun) {
+    const used = new Set(), out = [];
+    midis.slice().sort((a, b) => a - b).forEach(m => {
+      let best = null;
+      for (let s = tun.length - 1; s >= 0; s--) {
+        if (used.has(s)) continue;
+        const f = m - tun[s];
+        if (f < 0 || f > 17) continue;
+        if (!best || f < best.f) best = { s, f, m };
+      }
+      if (best) { out.push(best); used.add(best.s); }
+    });
+    return out;
+  }
+
+  // Groupe des notes par offset (en croches) dans l'accord.
+  function groupByOffset(notes) {
+    const m = new Map();
+    for (const n of notes) {
+      const k = Math.round(n.off * 10) / 10;
+      if (!m.has(k)) m.set(k, []);
+      m.get(k).push(n.m);
+    }
+    return m;
+  }
+
+
   function ledger(x, y, top, bot) {
     let s = '';
     if (y < top - 2) for (let ly = top - 10; ly >= y - 2; ly -= 10) s += `<line class="ledger" x1="${x - 8}" x2="${x + 8}" y1="${ly}" y2="${ly}"/>`;
@@ -858,7 +914,7 @@
     return s;
   }
 
-  function scorePiano(order) {
+  function scorePiano(order, perOcc) {
     // Grande portée : treble lignes 40..60, basse 100..120. Do central entre les deux.
     const TRE_TOP = 40, TRE_BOT = 60, BAS_TOP = 100, BAS_BOT = 120, HH = 150;
     const yTre = m => TRE_BOT - (diatIdx(m) - diatIdx(64)) * 2.5; // 2 crans par ligne (ligne à ligne = 5)
@@ -866,10 +922,10 @@
     // Note : chaque cran diatonique = 2.5 px pour que 2 crans = 5 px (ligne-ligne).
 
     let total = 0;
-    const pos = order.map(i => {
+    const pos = order.map((i, j) => {
       const ch = S.chords[i], w = ch.beats * BEAT_W, x = PAD_L + total * BEAT_W;
       total += ch.beats;
-      return { i, ch, x, w };
+      return { i, j, ch, x, w };
     });
     const W = PAD_L + total * BEAT_W + PAD_R;
     let g = '';
@@ -892,35 +948,51 @@
     g += `<line class="barline final" x1="${W - PAD_R}" x2="${W - PAD_R}" y1="${TRE_TOP}" y2="${BAS_BOT}"/>`;
     // Accords
     pos.forEach(p => {
-      const c = info(p.ch), v = displayVoicing(c), nx = p.x + Math.min(14, p.w / 2);
+      const c = info(p.ch);
       g += `<rect class="hit" data-i="${p.i}" x="${p.x}" y="${TRE_TOP - 20}" width="${p.w}" height="${BAS_BOT - TRE_TOP + 22}"/>`;
       g += `<text class="chname fn-${p.ch.func}" x="${p.x + p.w / 2}" y="${TRE_TOP - 10}">${pretty(c.name)}</text>`;
-      // Basse (clé de fa)
-      const by = yBas(v.bass), bAcc = ACCID_PC[v.bass % 12];
-      g += ledger(nx, by, BAS_TOP, BAS_BOT);
-      if (bAcc) g += `<text class="acc" x="${nx - 8}" y="${by + 2}">${bAcc}</text>`;
-      g += `<ellipse class="note fn-${p.ch.func} root" cx="${nx}" cy="${by}" rx="5" ry="3.8" transform="rotate(-18 ${nx} ${by})"/>`;
-      // Treble (clé de sol)
-      v.treble.forEach(m => {
-        const y = yTre(m), acc = ACCID_PC[m % 12];
-        g += ledger(nx, y, TRE_TOP, TRE_BOT);
-        if (acc) g += `<text class="acc" x="${nx - 8}" y="${y + 2}">${acc}</text>`;
-        g += `<ellipse class="note fn-${p.ch.func}${m % 12 === c.rootPc ? ' root' : ''}" cx="${nx}" cy="${y}" rx="5" ry="3.8" transform="rotate(-18 ${nx} ${y})"/>`;
-      });
+      const played = perOcc && perOcc[p.j] && perOcc[p.j].length ? perOcc[p.j] : null;
+      if (played) {
+        // Rendu des notes réellement jouées, groupées par offset (en croches dans l'accord).
+        const groups = groupByOffset(played);
+        for (const [off, midis] of groups) {
+          const nx = p.x + Math.min(p.w - 10, Math.max(10, off * (BEAT_W / 2) + 8));
+          midis.forEach(m => {
+            const useBass = m < 60, y = useBass ? yBas(m) : yTre(m), top = useBass ? BAS_TOP : TRE_TOP, bot = useBass ? BAS_BOT : TRE_BOT;
+            const acc = ACCID_PC[m % 12];
+            g += ledger(nx, y, top, bot);
+            if (acc) g += `<text class="acc" x="${nx - 8}" y="${y + 2}">${acc}</text>`;
+            g += `<ellipse class="note fn-${p.ch.func}${m % 12 === c.rootPc ? ' root' : ''}" cx="${nx}" cy="${y}" rx="5" ry="3.8" transform="rotate(-18 ${nx} ${y})"/>`;
+          });
+        }
+      } else {
+        // Repli : accord théorique (quand la partie est muette, filtre `where`, etc.)
+        const v = displayVoicing(c), nx = p.x + Math.min(14, p.w / 2);
+        const by = yBas(v.bass), bAcc = ACCID_PC[v.bass % 12];
+        g += ledger(nx, by, BAS_TOP, BAS_BOT);
+        if (bAcc) g += `<text class="acc" x="${nx - 8}" y="${by + 2}">${bAcc}</text>`;
+        g += `<ellipse class="note fn-${p.ch.func} root ghost" cx="${nx}" cy="${by}" rx="5" ry="3.8" transform="rotate(-18 ${nx} ${by})"/>`;
+        v.treble.forEach(m => {
+          const y = yTre(m), acc = ACCID_PC[m % 12];
+          g += ledger(nx, y, TRE_TOP, TRE_BOT);
+          if (acc) g += `<text class="acc" x="${nx - 8}" y="${y + 2}">${acc}</text>`;
+          g += `<ellipse class="note fn-${p.ch.func} ghost${m % 12 === c.rootPc ? ' root' : ''}" cx="${nx}" cy="${y}" rx="5" ry="3.8" transform="rotate(-18 ${nx} ${y})"/>`;
+        });
+      }
     });
     return { g, W, H: HH, pos };
   }
 
-  function scoreTab(order, tuningKey) {
+  function scoreTab(order, tuningKey, perOcc) {
     const T = TUNINGS[tuningKey], tun = T.midi, N = tun.length;
     const TOP = 30, ROW = 20, HH = TOP + (N - 1) * ROW + 24;
     const Y = s => TOP + (N - 1 - s) * ROW; // s=0 (grave) en bas
 
     let total = 0;
-    const pos = order.map(i => {
+    const pos = order.map((i, j) => {
       const ch = S.chords[i], w = ch.beats * BEAT_W, x = PAD_L + total * BEAT_W;
       total += ch.beats;
-      return { i, ch, x, w };
+      return { i, j, ch, x, w };
     });
     const W = PAD_L + total * BEAT_W + PAD_R;
     let g = '';
@@ -940,27 +1012,36 @@
     }
     g += `<line class="barline final" x1="${W - PAD_R}" x2="${W - PAD_R}" y1="${Y(N - 1)}" y2="${Y(0)}"/>`;
     // Numéros de case par accord
+    const fretAt = (p, nx, s, f, rootPc, ghost) => {
+      const y = Y(s), pc = (tun[s] + f) % 12, isRoot = pc === rootPc;
+      return `<rect class="tbbg${ghost ? ' ghost' : ''}" x="${nx - 9}" y="${y - 7}" width="18" height="14" rx="3"/>` +
+        `<text class="tbn fn-${p.ch.func}${isRoot ? ' root' : ''}${ghost ? ' ghost' : ''}" x="${nx}" y="${y + 3.5}">${f}</text>`;
+    };
     pos.forEach(p => {
       const c = info(p.ch), iv = H.Q[p.ch.q].iv;
-      let frets;
-      if (tuningKey === 'bass4' || tuningKey === 'bass5') {
-        // Basse : fondamentale sur la corde la plus grave possible, ≤ 7 cases.
-        let s0 = 0, rf = (c.rootPc - (tun[0] % 12) + 12) % 12;
-        while (rf > 7 && s0 < N - 1) { s0++; rf = (c.rootPc - (tun[s0] % 12) + 12) % 12; }
-        frets = new Array(N).fill(-1); frets[s0] = rf;
-      } else {
-        const sh = guitarShape(c, iv, tun);
-        frets = sh ? sh.frets : new Array(N).fill(-1);
-      }
-      const nx = p.x + Math.min(14, p.w / 2);
       g += `<rect class="hit" data-i="${p.i}" x="${p.x}" y="${TOP - 20}" width="${p.w}" height="${Y(0) - TOP + 22}"/>`;
       g += `<text class="chname fn-${p.ch.func}" x="${p.x + p.w / 2}" y="${TOP - 10}">${pretty(c.name)}</text>`;
-      frets.forEach((f, s) => {
-        if (f < 0) return;
-        const y = Y(s), pc = (tun[s] + f) % 12, isRoot = pc === c.rootPc;
-        g += `<rect class="tbbg" x="${nx - 9}" y="${y - 7}" width="18" height="14" rx="3"/>`;
-        g += `<text class="tbn fn-${p.ch.func}${isRoot ? ' root' : ''}" x="${nx}" y="${y + 3.5}">${f}</text>`;
-      });
+      const played = perOcc && perOcc[p.j] && perOcc[p.j].length ? perOcc[p.j] : null;
+      if (played) {
+        const groups = groupByOffset(played);
+        for (const [off, midis] of groups) {
+          const nx = p.x + Math.min(p.w - 12, Math.max(12, off * (BEAT_W / 2) + 10));
+          stackOnTab(midis, tun).forEach(h => { g += fretAt(p, nx, h.s, h.f, c.rootPc, false); });
+        }
+      } else {
+        // Repli : forme harmonique (quand la partie est muette ou saute cet accord).
+        let frets;
+        if (tuningKey === 'bass4' || tuningKey === 'bass5') {
+          let s0 = 0, rf = (c.rootPc - (tun[0] % 12) + 12) % 12;
+          while (rf > 7 && s0 < N - 1) { s0++; rf = (c.rootPc - (tun[s0] % 12) + 12) % 12; }
+          frets = new Array(N).fill(-1); frets[s0] = rf;
+        } else {
+          const sh = guitarShape(c, iv, tun);
+          frets = sh ? sh.frets : new Array(N).fill(-1);
+        }
+        const nx = p.x + Math.min(14, p.w / 2);
+        frets.forEach((f, s) => { if (f >= 0) g += fretAt(p, nx, s, f, c.rootPc, true); });
+      }
     });
     return { g, W, H: HH, pos };
   }
@@ -982,6 +1063,22 @@
     wrap.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
   }
 
+  function sourceUI() {
+    const v = S.instrView, tk = scoreTrack(), on = trackOn(tk);
+    const name = { chords: t('score.src.chords1'), bass: t('score.src.bass'), double: t('score.src.chords2'), mel: t('score.src.mel') };
+    const chooser = (v === 'guitar6' || v === 'guitar7' || v === 'uke')
+      ? `<div class="seg" id="scoreSrc">
+           <button data-v="double" class="${S.scoreSrc === 'double' ? 'on' : ''}">${t('score.src.chords2')}</button>
+           <button data-v="mel" class="${S.scoreSrc === 'mel' ? 'on' : ''}">${t('score.src.mel')}</button>
+         </div>`
+      : `<span class="score-src-fixed">${name[tk]}</span>`;
+    return `<div class="score-src">
+      <span class="score-src-lbl">${t('score.src.label')}</span>
+      ${chooser}
+      ${on ? '' : `<span class="score-src-off">${t('score.src.off')}</span>`}
+    </div>`;
+  }
+
   function renderScore() {
     const el = $('#score');
     el.hidden = S.view !== 'score';
@@ -989,17 +1086,18 @@
     if (el.hidden) return;
     const order = playOrder();
     if (!order.length) {
-      el.innerHTML = `<div class="score-head">${instrumentSelector()}</div><div class="score-empty">—</div>`;
+      el.innerHTML = `<div class="score-head">${instrumentSelector()}${sourceUI()}</div><div class="score-empty">—</div>`;
       return;
     }
-    const v = S.instrView;
-    const { g, W, H: HH, pos } = v === 'piano' ? scorePiano(order) : scoreTab(order, v);
+    const v = S.instrView, tk = scoreTrack();
+    const perOcc = trackOn(tk) ? collectScoreNotes(tk) : null;
+    const { g, W, H: HH, pos } = v === 'piano' ? scorePiano(order, perOcc) : scoreTab(order, v, perOcc);
     const curIdx = scoreCurrentIdx(), cur = curIdx >= 0 ? S.chords[curIdx] : null;
     const curP = pos.find(p => p.i === curIdx);
     const hl = curP ? `<rect class="hl" x="${curP.x}" y="0" width="${curP.w}" height="${HH}"/>` : '';
     const diag = cur ? instrumentDiagram(info(cur), cur) : '';
     el.innerHTML = `
-      <div class="score-head">${instrumentSelector()}</div>
+      <div class="score-head">${instrumentSelector()}${sourceUI()}</div>
       <div class="score-canvas-wrap">
         <svg class="score-canvas" viewBox="0 0 ${W} ${HH}" preserveAspectRatio="xMinYMid meet" style="min-width:${W}px; height:${HH}px">
           ${hl}${g}
@@ -2200,6 +2298,7 @@
     const b = e.target.closest('button');
     if (!b) return;
     if (b.parentElement.id === 'instrView') { S.instrView = b.dataset.v; save(); return renderScore(); }
+    if (b.parentElement.id === 'scoreSrc') { S.scoreSrc = b.dataset.v; save(); return renderScore(); }
   });
   $('#clickMode').addEventListener('click', e => {
     if (!e.target.dataset.v) return;

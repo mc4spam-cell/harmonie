@@ -258,8 +258,13 @@
 
   /* Vue Partition : sélecteur d'instrument en haut, portée (piano) ou tablature (cordes) horizontale défilante, puis positionnement de l'accord courant. */
   .score { display: block; padding: 14px 16px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
-  .score-head { display: flex; justify-content: flex-start; margin-bottom: 10px; }
+  .score-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-bottom: 10px; }
   .score-head #instrView { margin: 0; }
+  .score-src { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+  .score-src-lbl { color: var(--muted); }
+  .score-src-fixed { font-weight: 600; color: var(--text); padding: 2px 8px; border: 1px solid var(--line); border-radius: 99px; background: var(--panel2); }
+  .score-src-off { color: var(--D); font-weight: 600; }
+  #scoreSrc button { padding: 4px 10px; font-size: 12px; }
   .score-canvas-wrap { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; border-bottom: 1px solid var(--line); margin-bottom: 14px; padding-bottom: 6px; }
   .score-canvas-wrap::-webkit-scrollbar { height: 8px; }
   .score-canvas { display: block; }
@@ -275,6 +280,9 @@
   .score-canvas .chname { fill: var(--fn); font: 700 11px system-ui, sans-serif; text-anchor: middle; }
   .score-canvas .note { fill: var(--fn); stroke: var(--fn); stroke-width: .5; }
   .score-canvas .note.root { fill: var(--D); stroke: var(--D); }
+  .score-canvas .note.ghost { opacity: .32; }
+  .score-canvas .tbbg.ghost { opacity: .5; }
+  .score-canvas .tbn.ghost { opacity: .4; }
   .score-canvas .acc { fill: var(--text); font: 600 12px serif; text-anchor: end; dominant-baseline: central; }
   .score-canvas .tbbg { fill: var(--panel); stroke: none; }
   .score-canvas .tbn { fill: var(--fn); font: 700 11px ui-monospace, Menlo, monospace; text-anchor: middle; dominant-baseline: central; }
