@@ -268,8 +268,6 @@ window.__i18nAdd('es', {
   'sc.space': 'Reproducir / pausar',
   'sc.g': 'Nueva rejilla',
   'sc.n': 'Nueva melodía',
-  'sc.m': 'Activar / desactivar la melodía',
-  'sc.b': 'Activar / desactivar la batería',
   'sc.arrows': 'Navegar entre los acordes',
   'sc.del': 'Quitar el acorde seleccionado',
   'sc.undo': 'Deshacer',

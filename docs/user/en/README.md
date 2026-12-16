@@ -135,10 +135,8 @@ The **Grid**, **Disc** or **Map** button above the song switches views. All thre
 | Key | Action |
 |---|---|
 | Space | play / stop |
-| G | new grid |
-| N | new melody |
-| M | melody on / off |
-| B | drums on / off |
+| ⌘G / Ctrl+G | new grid |
+| ⌘E / Ctrl+E | new melody |
 | ← → | previous / next chord |
 | Del or ⌫ | remove the selected chord |
 | ⌘Z / Ctrl+Z | undo |

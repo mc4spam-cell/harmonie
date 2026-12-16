@@ -287,8 +287,6 @@ window.__i18nAdd('en', {
   'sc.space': 'Play / pause',
   'sc.g': 'New grid',
   'sc.n': 'New melody',
-  'sc.m': 'Toggle melody',
-  'sc.b': 'Toggle drums',
   'sc.arrows': 'Navigate chords',
   'sc.del': 'Remove selected chord',
   'sc.undo': 'Undo',

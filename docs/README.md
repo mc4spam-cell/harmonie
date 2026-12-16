@@ -40,10 +40,8 @@ Les réglages et la grille en cours sont enregistrés dans le navigateur de chaq
 | Touche | Action |
 |---|---|
 | Espace | lecture / arrêt |
-| G | nouvelle grille |
-| N | nouvelle mélodie |
-| M | mélodie activée / coupée |
-| B | batterie activée / coupée |
+| ⌘G / Ctrl+G | nouvelle grille |
+| ⌘E / Ctrl+E | nouvelle mélodie |
 | ← → | accord précédent / suivant |
 | Suppr | retirer l'accord sélectionné |
 | ⌘Z / Ctrl+Z | annuler |

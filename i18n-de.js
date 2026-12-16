@@ -268,8 +268,6 @@ window.__i18nAdd('de', {
   'sc.space': 'Wiedergabe / Pause',
   'sc.g': 'Neues Raster',
   'sc.n': 'Neue Melodie',
-  'sc.m': 'Melodie an/aus',
-  'sc.b': 'Schlagzeug an/aus',
   'sc.arrows': 'Zwischen Akkorden navigieren',
   'sc.del': 'Ausgewählten Akkord entfernen',
   'sc.undo': 'Rückgängig',

@@ -135,10 +135,8 @@ Los botones **Rejilla**, **Disco** o **Mapa** encima de la canción cambian de v
 | Tecla | Acción |
 |---|---|
 | Espacio | reproducir / detener |
-| G | nueva rejilla |
-| N | nueva melodía |
-| M | melodía activada / silenciada |
-| B | batería activada / silenciada |
+| ⌘G / Ctrl+G | nueva rejilla |
+| ⌘E / Ctrl+E | nueva melodía |
 | ← → | acorde anterior / siguiente |
 | Supr o ⌫ | quitar el acorde seleccionado |
 | ⌘Z / Ctrl+Z | deshacer |

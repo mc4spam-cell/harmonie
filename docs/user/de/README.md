@@ -135,10 +135,8 @@ Die Schaltflächen **Raster**, **Scheibe** oder **Karte** über dem Stück wechs
 | Taste | Aktion |
 |---|---|
 | Leertaste | Wiedergabe / Stopp |
-| G | neues Raster |
-| N | neue Melodie |
-| M | Melodie an / aus |
-| B | Schlagzeug an / aus |
+| ⌘G / Ctrl+G | neues Raster |
+| ⌘E / Ctrl+E | neue Melodie |
 | ← → | vorheriger / nächster Akkord |
 | Entf oder ⌫ | ausgewählten Akkord entfernen |
 | ⌘Z / Strg+Z | rückgängig |

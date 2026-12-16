@@ -518,10 +518,8 @@ Les raccourcis sont inactifs quand le focus est sur un champ de saisie (liste, c
 | Touche | Action |
 |---|---|
 | Espace | lecture / arrêt |
-| G | nouvelle grille (comme le bouton Régénérer des accords) |
-| N | nouvelle mélodie (active la mélodie) |
-| M | active ou coupe la mélodie |
-| B | active ou coupe la batterie |
+| ⌘G / Ctrl+G | nouvelle grille (comme le bouton Régénérer des accords) |
+| ⌘E / Ctrl+E | nouvelle mélodie (active la mélodie) |
 | ← / → | accord précédent / suivant (sélection et écoute) |
 | Suppr ou ⌫ | retire l'accord sélectionné |
 | ⌘Z / Ctrl+Z | annuler |

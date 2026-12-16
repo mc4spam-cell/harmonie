@@ -2479,13 +2479,12 @@
   document.addEventListener('keydown', e => {
     if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
     if (document.querySelector('dialog[open]')) return; // une fenêtre (raccourcis, documentation, langues) est ouverte
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); return undo(); }
+    if (e.metaKey || e.ctrlKey) { // ⌘ / Ctrl : annuler, nouvelle grille, nouvelle mélodie
+      const k = e.key.toLowerCase(), act = { z: undo, g: generate, e: () => regenPart('mel') }[k];
+      if (act) { e.preventDefault(); return act(); }
+    }
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === ' ') { e.preventDefault(); Player.toggle(); }
-    else if (e.key.toLowerCase() === 'g') generate();
-    else if (e.key.toLowerCase() === 'b') togglePart('drums');
-    else if (e.key.toLowerCase() === 'm') togglePart('mel');
-    else if (e.key.toLowerCase() === 'n') regenPart('mel');
     else if (e.key === 'ArrowRight') select(sel + 1, true);
     else if (e.key === 'ArrowLeft') select(sel - 1, true);
     else if (e.key === 'Delete' || e.key === 'Backspace') removeSelected();

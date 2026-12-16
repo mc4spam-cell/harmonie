@@ -135,10 +135,8 @@ Le bouton **Grille**, **Disque** ou **Carte** au-dessus du morceau change de vue
 | Touche | Action |
 |---|---|
 | Espace | lecture / arrêt |
-| G | nouvelle grille |
-| N | nouvelle mélodie |
-| M | mélodie activée / coupée |
-| B | batterie activée / coupée |
+| ⌘G / Ctrl+G | nouvelle grille |
+| ⌘E / Ctrl+E | nouvelle mélodie |
 | ← → | accord précédent / suivant |
 | Suppr ou ⌫ | retirer l'accord sélectionné |
 | ⌘Z / Ctrl+Z | annuler |

@@ -269,8 +269,6 @@ window.__i18nAdd('fr', {
   'sc.space': 'Lecture / pause',
   'sc.g': 'Nouvelle grille',
   'sc.n': 'Nouvelle mélodie',
-  'sc.m': 'Activer / couper la mélodie',
-  'sc.b': 'Activer / couper la batterie',
   'sc.arrows': 'Naviguer entre les accords',
   'sc.del': "Retirer l'accord sélectionné",
   'sc.undo': 'Annuler',
