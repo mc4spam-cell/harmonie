@@ -450,7 +450,11 @@
   dl.sc { margin: 0; padding: 16px 18px 18px; display: grid; grid-template-columns: auto 1fr; gap: 11px 16px; align-items: baseline; }
   dl.sc dt { margin: 0; white-space: nowrap; }
   dl.sc dd { margin: 0; color: var(--muted); }
-  .sc-credits a { color: var(--accent); }
+  .sc-doc { margin: 0; padding: 0 18px 18px; text-align: center; }
+  .sc-doc button { padding: 12px 28px; font-size: 14px; font-weight: 600; } /* même format que Lecture */
+  dialog#docSheet { width: min(900px, calc(100vw - 32px)); height: 70vh; }
+  dialog#docSheet[open] { display: flex; flex-direction: column; }
+  #docFrame { flex: 1; width: 100%; border: 0; background: var(--bg); }
   .sc-credits { margin: 0; padding: 12px 18px 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); line-height: 1.6; }
 
   /* sélecteur de langue : bouton rond affichant le drapeau courant, à droite du bouton d'aide.
@@ -593,11 +597,18 @@
     <dt><kbd>Del</kbd> <kbd>⌫</kbd></dt><dd data-i18n="sc.del">Remove selected chord</dd>
     <dt><kbd>⌘Z</kbd> <kbd>Ctrl+Z</kbd></dt><dd data-i18n="sc.undo">Undo</dd>
   </dl>
+  <p class="sc-doc"><button type="button" id="docOpen" class="primary" data-i18n="about.doc">Documentation</button></p>
   <p class="sc-credits">
     <span data-i18n="about.author">Author</span> : MC4Spam<br>
-    <span data-i18n="about.updated">Last update</span> : <span id="aboutDate"></span><br>
-    <a id="docLink" href="documentation/en_index.html" target="_blank" rel="noopener" data-i18n="about.doc">Documentation</a>
+    <span data-i18n="about.updated">Last update</span> : <span id="aboutDate"></span>
   </p>
+</dialog>
+<dialog id="docSheet" class="sheet" aria-labelledby="docTitle">
+  <form method="dialog" class="sheet-head">
+    <h2 id="docTitle" data-i18n="about.doc">Documentation</h2>
+    <button class="x" value="close" data-i18n-attr="aria-label:sc.close">✕</button>
+  </form>
+  <iframe id="docFrame" data-i18n-attr="title:about.doc"></iframe>
 </dialog>
 <dialog id="langSheet" aria-labelledby="langTitle">
   <div class="lang-grid" id="langGrid"></div>
@@ -618,11 +629,15 @@
     };
     fmtDate();
     window.addEventListener('langchange', fmtDate);
-    // Lien vers la documentation dans la langue courante (les 4 langues de l'interface sont documentées).
-    const docLink = document.getElementById('docLink');
+    // Bouton Documentation : ouvre l'index dans la langue courante, dans une fenêtre de 900 px × 70 vh.
+    const docDlg = document.getElementById('docSheet'), docFrame = document.getElementById('docFrame');
+    const docUrl = () => 'documentation/' + ((window.i18n && window.i18n.lang) || 'en') + '_index.html';
+    document.getElementById('docOpen').addEventListener('click', () => {
+      docFrame.src = docUrl();
+      dlg.close(); docDlg.showModal();
+    });
+    docDlg.addEventListener('click', e => { if (e.target === docDlg) docDlg.close(); }); // clic sur le fond
     btn.addEventListener('click', () => {
-      const l = (window.i18n && window.i18n.lang) || 'en';
-      docLink.href = 'documentation/' + l + '_index.html';
       btn.setAttribute('aria-expanded', 'true'); dlg.showModal();
     });
     dlg.addEventListener('close', () => btn.setAttribute('aria-expanded', 'false'));

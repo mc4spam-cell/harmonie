@@ -2478,7 +2478,7 @@
 
   document.addEventListener('keydown', e => {
     if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
-    if (document.getElementById('shortcuts')?.open) return; // fenêtre des raccourcis ouverte
+    if (document.querySelector('dialog[open]')) return; // une fenêtre (raccourcis, documentation, langues) est ouverte
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); return undo(); }
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === ' ') { e.preventDefault(); Player.toggle(); }

@@ -513,7 +513,7 @@ Le message « Grille copiée » s'affiche après la copie.
 
 ## 13. Raccourcis clavier
 
-Les raccourcis sont inactifs quand le focus est sur un champ de saisie (liste, champ de nombre, zone de texte) et quand la fenêtre des raccourcis est ouverte. La fenêtre s'ouvre avec le bouton « i » de l'en-tête.
+Les raccourcis sont inactifs quand le focus est sur un champ de saisie (liste, champ de nombre, zone de texte) et quand une fenêtre (raccourcis, documentation, langues) est ouverte. La fenêtre s'ouvre avec le bouton « i » de l'en-tête.
 
 | Touche | Action |
 |---|---|
@@ -528,7 +528,9 @@ Les raccourcis sont inactifs quand le focus est sur un champ de saisie (liste, c
 
 Le clic sur le fond de la fenêtre des raccourcis la ferme.
 
-Sous l'auteur et la date, le lien **Documentation** (clé `about.doc`) ouvre, dans un nouvel onglet, `documentation/<langue>_index.html` dans la langue courante de l'interface (fr, en, de ou es). La documentation utilisateur vit dans `documentation/` (pages `<langue>_<page>.html`, captures `screenshots/<langue>/`, thème `assets/theme.css` repris de l'application) ; `documentation/index.html` redirige vers la langue mémorisée par l'application ou celle du navigateur.
+Sous la liste des raccourcis, un bouton centré **Documentation** (même format que **Lecture** : fond d'accent) ferme la fenêtre et ouvre l'index de la documentation, dans la langue courante, dans une fenêtre `#docSheet` de 900 px × 70 vh (réduite à la largeur de l'écran moins 32 px sur mobile), via une `iframe`. Elle se ferme par ✕, Échap ou un clic sur le fond. Les raccourcis clavier sont inactifs tant qu'une fenêtre (raccourcis, documentation, langues) est ouverte.
+
+Le libellé du bouton et le titre de la fenêtre utilisent la clé `about.doc`. La documentation utilisateur vit dans `documentation/` (pages `<langue>_<page>.html`, captures `screenshots/<langue>/`, thème `assets/theme.css` repris de l'application) ; `documentation/index.html` redirige vers la langue mémorisée par l'application ou celle du navigateur.
 
 ## 14. Habillages
 
