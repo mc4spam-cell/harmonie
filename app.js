@@ -31,8 +31,8 @@
   if (!S.instrView) S.instrView = 'piano';
   else if (S.instrView === 'bass') S.instrView = 'bass4';
   else if (S.instrView === 'guitar') S.instrView = 'guitar6';
-  // Source utilisée pour la vue Partition sur guitare/ukulele : accords 2 (double) ou mélodie.
-  if (S.scoreSrc !== 'mel') S.scoreSrc = 'double';
+  // Source utilisée pour la vue Partition : au choix parmi les 4 parties.
+  if (!['chords', 'double', 'bass', 'mel'].includes(S.scoreSrc)) S.scoreSrc = 'chords';
   migrate();
   if (!H.STYLES[S.style]) {
     S.style = { jazz: 'jazz', bossa: 'bossa-nova', rock: 'rock-classique', electro: 'electro', hiphop: 'boom-bap', downtempo: 'downtempo',
@@ -853,13 +853,8 @@
 
   const BEAT_W = 54, PAD_L = 48, PAD_R = 24;
 
-  // Source affichée pour la vue Partition : piano = accords 1, basse = basse, guitare/uke = accords 2 ou mélodie au choix.
-  function scoreTrack() {
-    const v = S.instrView;
-    if (v === 'piano') return 'chords';
-    if (v === 'bass4' || v === 'bass5') return 'bass';
-    return S.scoreSrc === 'mel' ? 'mel' : 'double';
-  }
+  // Source affichée pour la vue Partition : l'utilisateur choisit librement parmi les 4 parties.
+  function scoreTrack() { return S.scoreSrc; }
   const TRACK_PART = { chords: 'chords', double: 'double', bass: 'bass', mel: 'mel' };
   const trackOn = tk => S.parts[TRACK_PART[tk]]?.on;
 
@@ -1108,14 +1103,10 @@
   }
 
   function sourceUI() {
-    const v = S.instrView, tk = scoreTrack(), on = trackOn(tk);
-    const name = { chords: t('score.src.chords1'), bass: t('score.src.bass'), double: t('score.src.chords2'), mel: t('score.src.mel') };
-    const chooser = (v === 'guitar6' || v === 'guitar7' || v === 'uke')
-      ? `<div class="seg" id="scoreSrc">
-           <button data-v="double" class="${S.scoreSrc === 'double' ? 'on' : ''}">${t('score.src.chords2')}</button>
-           <button data-v="mel" class="${S.scoreSrc === 'mel' ? 'on' : ''}">${t('score.src.mel')}</button>
-         </div>`
-      : `<span class="score-src-fixed">${name[tk]}</span>`;
+    const tk = scoreTrack(), on = trackOn(tk);
+    const opts = [['chords', 'chords1'], ['double', 'chords2'], ['bass', 'bass'], ['mel', 'mel']];
+    const chooser = `<div class="seg" id="scoreSrc">${opts.map(([v, k]) =>
+      `<button data-v="${v}" class="${S.scoreSrc === v ? 'on' : ''}">${t('score.src.' + k)}</button>`).join('')}</div>`;
     return `<div class="score-src">
       <span class="score-src-lbl">${t('score.src.label')}</span>
       ${chooser}
