@@ -1086,6 +1086,8 @@
     if (scoreRaf) cancelAnimationFrame(scoreRaf);
     scoreRaf = null;
     document.querySelector('#score .score-view')?.classList.remove('playing');
+    // Re-cale la partition sur l'accord sélectionné (ou le premier) et replace le surlignage jaune en conséquence.
+    if (S.view === 'score') renderScore();
   }
 
   function scoreCurrentIdx() {

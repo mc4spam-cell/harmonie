@@ -80,7 +80,7 @@ window.__i18nAdd('fr', {
   'score.src.bass': 'Basse',
   'score.src.mel': 'Mélodie',
   'score.src.off': '(partie désactivée — affichage théorique)',
-  'score.countIn': 'Pré-décompte',
+  'score.countIn': 'Décompte',
   'score.countIn.title': 'Joue un clic sur une mesure avant le début',
 
   'part.regen': '↻ Régénérer',
