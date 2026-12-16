@@ -256,29 +256,32 @@
   #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 8px 14px; border-radius: 8px; opacity: 0; transition: opacity .2s; pointer-events: none; }
   #toast.on { opacity: 1; }
 
-  /* Vue Partition : sélecteur d'instrument en haut, bande défilante d'accords au centre, positionnement de l'accord courant en dessous. */
+  /* Vue Partition : sélecteur d'instrument en haut, portée (piano) ou tablature (cordes) horizontale défilante, puis positionnement de l'accord courant. */
   .score { display: block; padding: 14px 16px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
   .score-head { display: flex; justify-content: flex-start; margin-bottom: 10px; }
   .score-head #instrView { margin: 0; }
-  .score-strip { display: flex; gap: 6px; overflow-x: auto; overflow-y: hidden; padding: 4px 2px 10px; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
-  .score-strip::-webkit-scrollbar { height: 6px; }
-  .sblock { flex: 1 1 60px; min-width: 60px; max-width: 160px; padding: 8px 6px; background: var(--panel2); border: 1px solid var(--line); border-left: 3px solid var(--fn); border-radius: 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; transition: background .15s, border-color .15s; }
-  .sblock:hover { border-color: var(--muted); }
-  .sblock.playing { background: var(--panel); border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
-  .sblock.sel { outline: 2px solid var(--accent); outline-offset: -2px; }
-  .sbname { font-size: 13px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
-  .sbrom { font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
-  /* Piano : empilement de notes, fondamentale en gras. */
-  .sb-piano { display: flex; flex-direction: column-reverse; gap: 2px; margin-top: 2px; font: 600 12px ui-monospace, Menlo, monospace; letter-spacing: .02em; }
-  .sb-piano .sn { color: var(--muted); }
-  .sb-piano .sn.root { color: var(--D); font-weight: 800; }
-  /* Tablature : une ligne par corde, haut = corde aiguë. */
-  .sb-tab { display: grid; gap: 2px; margin-top: 2px; font: 700 12px ui-monospace, Menlo, monospace; min-width: 44px; }
-  .sb-tab .sr { display: flex; align-items: center; gap: 4px; padding: 1px 3px; border-bottom: 1px solid var(--line); color: var(--text); }
-  .sb-tab .sr .sl { font-size: 9px; color: var(--muted); font-weight: 500; width: 10px; text-align: left; }
-  .sb-tab .sr .sv { flex: 1; text-align: center; }
-  .sb-tab .sr.off { color: var(--muted); opacity: .45; }
-  .sb-tab .sr.root .sv { color: var(--D); }
+  .score-canvas-wrap { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; border-bottom: 1px solid var(--line); margin-bottom: 14px; padding-bottom: 6px; }
+  .score-canvas-wrap::-webkit-scrollbar { height: 8px; }
+  .score-canvas { display: block; }
+  .score-canvas .stf { stroke: var(--text); stroke-width: .9; }
+  .score-canvas .tbstr { stroke: var(--muted); stroke-width: 1; }
+  .score-canvas .tbsn { fill: var(--muted); font: 600 10px ui-monospace, Menlo, monospace; text-anchor: end; }
+  .score-canvas .tabmark { fill: var(--muted); font: 800 11px system-ui, sans-serif; letter-spacing: .05em; }
+  .score-canvas .ledger { stroke: var(--text); stroke-width: .9; }
+  .score-canvas .barline { stroke: var(--text); stroke-width: 1.1; opacity: .75; }
+  .score-canvas .barline.final { stroke-width: 2.5; opacity: 1; }
+  .score-canvas .clef { fill: var(--text); font-size: 42px; font-family: "Noto Music", "Bravura Text", "Petaluma Script", serif; dominant-baseline: central; }
+  .score-canvas .clef.bass { font-size: 32px; }
+  .score-canvas .chname { fill: var(--fn); font: 700 11px system-ui, sans-serif; text-anchor: middle; }
+  .score-canvas .note { fill: var(--fn); stroke: var(--fn); stroke-width: .5; }
+  .score-canvas .note.root { fill: var(--D); stroke: var(--D); }
+  .score-canvas .acc { fill: var(--text); font: 600 12px serif; text-anchor: end; dominant-baseline: central; }
+  .score-canvas .tbbg { fill: var(--panel); stroke: none; }
+  .score-canvas .tbn { fill: var(--fn); font: 700 11px ui-monospace, Menlo, monospace; text-anchor: middle; dominant-baseline: central; }
+  .score-canvas .tbn.root { fill: var(--D); }
+  .score-canvas .hit { fill: transparent; cursor: pointer; }
+  .score-canvas .hit:hover { fill: color-mix(in srgb, var(--accent) 10%, transparent); }
+  .score-canvas .hl { fill: color-mix(in srgb, var(--accent) 22%, transparent); pointer-events: none; }
   .score-pos { margin-top: 4px; }
   .score-pos .fretboard { justify-content: flex-start; }
   .score-empty { color: var(--muted); font-size: 13px; padding: 24px 8px; text-align: center; }
