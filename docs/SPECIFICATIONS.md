@@ -350,7 +350,7 @@ Les longueurs de motif (1 à 8 mesures) s'appliquent à la ligne de basse, rejou
 
 ## 9. Vues du morceau
 
-Trois vues, sélectionnées par le bouton segmenté **Grille / Disque / Carte** (dans le titre du panneau Morceau). La vue choisie est mémorisée.
+Quatre vues, sélectionnées par le bouton segmenté **Grille / Disque / Carte / Partition** (dans le titre du panneau Morceau). La vue choisie est mémorisée.
 
 ### Grille
 
@@ -383,6 +383,16 @@ Tous les degrés de la tonalité (ou du pont, si le pont est sélectionné), par
   - Remplacer : remplace l'accord sélectionné en gardant sa durée.
   - Dans tous les cas, l'accord est joué si la lecture est arrêtée.
 - Le bouton **Grille A / Pont B** change de section quand il y a un pont.
+
+### Partition
+
+Vue synchronisée avec la lecture. Trois éléments empilés :
+
+- En haut, le sélecteur d'instrument (**Piano / Basse 4 / Basse 5 / Guitare 6 / Guitare 7 / Ukulele**) ; il partage son état avec celui du panneau Notes de l'accord.
+- Au centre, une bande horizontale d'un bloc par accord dans l'ordre de jeu, largeur proportionnelle à la durée. Chaque bloc affiche le nom de l'accord, son chiffrage romain, et soit les notes de l'accord empilées (piano, fondamentale en couleur), soit une colonne de tablature corde par corde (basse / guitare / ukulele). La bande déborde horizontalement si nécessaire.
+- En bas, le grand positionnement (clavier ou manche) de l'accord courant.
+
+Pendant la lecture, le bloc actif est marqué et recentré doucement dans la bande, et le positionnement du bas suit le même accord. À l'arrêt, c'est l'accord sélectionné qui est affiché. Clic sur un bloc : sélectionne l'accord et le joue. Dans cette vue, le panneau Détail est masqué (son positionnement serait redondant).
 
 ## 10. Notes de l'accord
 
@@ -531,9 +541,9 @@ Les deux habillages affichent les mêmes fonctions et les mêmes libellés. Les 
 
 Sous un écran étroit (≤ 760 px de large), l'interface passe en mode à onglets pour éviter les grands scrolls.
 
-- Une barre d'onglets collante en haut de l'écran propose cinq sections, dans cet ordre : **Général**, **Instruments**, **Grille**, **Carte**, **Disque**.
+- Une barre d'onglets collante en haut de l'écran propose six sections, dans cet ordre : **Général**, **Instruments**, **Grille**, **Carte**, **Disque**, **Partition**.
   - **Général** et **Instruments** affichent leur zone (la zone Instruments contient toujours les quatre panneaux empilés).
-  - **Grille**, **Carte** et **Disque** affichent la zone Morceau en forçant la vue correspondante du sélecteur interne (`#view`), lequel est alors masqué puisqu'il devient redondant avec les onglets.
+  - **Grille**, **Carte**, **Disque** et **Partition** affichent la zone Morceau en forçant la vue correspondante du sélecteur interne (`#view`), lequel est alors masqué puisqu'il devient redondant avec les onglets. L'onglet **Partition** masque aussi le panneau Détail (la vue a son propre bloc de positionnement).
 - L'onglet choisi est mémorisé (`harmonie.tab`) et réappliqué au chargement suivant. Une valeur mémorisée inconnue retombe sur **Général**.
 - Une barre d'actions fixée en bas de l'écran est toujours visible et contient **Lecture** (miroir de `#play`, suit son état ▶ / ■) et **Tout régénérer** (miroir de `#regenAll`).
 - Les bandes **Famille** et **Style** passent en défilement horizontal sans enroulage.
