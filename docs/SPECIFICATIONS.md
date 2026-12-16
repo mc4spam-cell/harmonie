@@ -528,7 +528,7 @@ Les raccourcis sont inactifs quand le focus est sur un champ de saisie (liste, c
 
 Le clic sur le fond de la fenêtre des raccourcis la ferme.
 
-Sous l'auteur et la date, le lien **Documentation** (clé `about.doc`) ouvre, dans un nouvel onglet, `documentation/<langue>_index.html` dans la langue courante de l'interface (fr, en, de ou es ; anglais pour les autres langues). La documentation utilisateur vit dans `documentation/` (pages `<langue>_<page>.html`, captures `screenshots/<langue>/`, thème `assets/theme.css` repris de l'application) ; `documentation/index.html` redirige vers la langue mémorisée par l'application ou celle du navigateur.
+Sous l'auteur et la date, le lien **Documentation** (clé `about.doc`) ouvre, dans un nouvel onglet, `documentation/<langue>_index.html` dans la langue courante de l'interface (fr, en, de ou es). La documentation utilisateur vit dans `documentation/` (pages `<langue>_<page>.html`, captures `screenshots/<langue>/`, thème `assets/theme.css` repris de l'application) ; `documentation/index.html` redirige vers la langue mémorisée par l'application ou celle du navigateur.
 
 ## 14. Habillages
 
@@ -553,11 +553,10 @@ Sous un écran étroit (≤ 760 px de large), l'interface passe en mode à ongle
 
 ## 16. Langues
 
-À droite du bouton d'aide, un sélecteur en forme de drapeau ouvre une grille des dix langues les plus parlées au monde : anglais 🇬🇧 (par défaut), chinois 🇨🇳, hindi 🇮🇳, espagnol 🇪🇸, français 🇫🇷, arabe 🇸🇦, bengali 🇧🇩, portugais 🇧🇷, russe 🇷🇺, ourdou 🇵🇰. Le choix est mémorisé (`harmonie.lang`) et appliqué dès le chargement.
+À droite du bouton d'aide, un sélecteur en forme de drapeau ouvre une grille de quatre langues : anglais 🇬🇧 (par défaut), français 🇫🇷, espagnol 🇪🇸, allemand 🇩🇪. Une langue mémorisée qui n'est plus proposée retombe sur l'anglais. Le choix est mémorisé (`harmonie.lang`) et appliqué dès le chargement.
 
 - Les traductions couvrent toute l'interface : en-tête, onglets, zones, contrôles, boutons de transport, panneaux d'instruments, grille, carte harmonique, détail d'accord, diagrammes d'instrument, pied de page, raccourcis, toasts. Les noms de familles, d'ambiances, de modes et de fonctions harmoniques (Tonique, Sous-dominante, Dominante) sont également traduits.
 - Les **noms des 111 styles** restent dans la langue d'origine (anglicismes et noms propres universels : *Djent*, *Shoegaze*, *Boom bap*, *Trap*…). Les étiquettes de mesure (`4/4`, `6/8`) non plus — c'est de la notation musicale.
-- L'arabe et l'ourdou appliquent `dir="rtl"` sur `<html>` ; le reste des langues reste en `ltr`.
 - Les éléments statiques du HTML sont marqués `data-i18n="clé"` ou `data-i18n-attr="attr:clé"` ; les textes dynamiques générés par `app.js` passent par `t('clé', …)`. Un changement de langue déclenche l'événement `langchange`, qui re-déclenche le rendu complet.
 - Les dictionnaires vivent dans `i18n-<code>.js` (un fichier par langue) et sont fusionnés par `i18n.js` au chargement. Le repli silencieux retourne la traduction anglaise, puis la clé elle-même si rien n'est trouvé.
 

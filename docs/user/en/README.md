@@ -147,4 +147,4 @@ The **Grid**, **Disc** or **Map** button above the song switches views. All thre
 
 ![Language choice](images/languages.png)
 
-The flag at the top right opens the language choice. Harmonie is available in six languages: English, Français, Español, Deutsch, 中文 and Русский. The choice is remembered in the browser.
+The flag at the top right opens the language choice. Harmonie is available in four languages: English, Français, Español and Deutsch. The choice is remembered in the browser.

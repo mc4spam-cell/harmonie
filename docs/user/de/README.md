@@ -147,4 +147,4 @@ Die Schaltflächen **Raster**, **Scheibe** oder **Karte** über dem Stück wechs
 
 ![Sprachauswahl](images/languages.png)
 
-Die Flagge oben rechts öffnet die Sprachauswahl. Harmonie ist in sechs Sprachen verfügbar: English, Français, Español, Deutsch, 中文 und Русский. Die Auswahl wird im Browser gespeichert.
+Die Flagge oben rechts öffnet die Sprachauswahl. Harmonie ist in vier Sprachen verfügbar: English, Français, Español und Deutsch. Die Auswahl wird im Browser gespeichert.

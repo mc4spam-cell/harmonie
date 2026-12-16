@@ -245,7 +245,7 @@
 
   footer { margin-top: 20px; color: var(--muted); font-size: 12px; }
   kbd { font: inherit; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; background: var(--panel); }
-  #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 8px 14px; border-radius: 8px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  #toast { position: fixed; z-index: 30; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); /* au-dessus de la barre d'actions fixe */ transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); text-align: center; background: var(--text); color: var(--bg); padding: 8px 14px; border-radius: 8px; opacity: 0; transition: opacity .2s; pointer-events: none; }
   #toast.on { opacity: 1; }
 
   /* Vue Partition : sélecteur d'instrument en haut, portée (piano) ou tablature (cordes) horizontale défilante, puis positionnement de l'accord courant. */
@@ -454,7 +454,7 @@
   .sc-credits { margin: 0; padding: 12px 18px 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); line-height: 1.6; }
 
   /* sélecteur de langue : bouton rond affichant le drapeau courant, à droite du bouton d'aide.
-     Un clic ouvre un popover en dialogue natif avec les 10 drapeaux. */
+     Un clic ouvre un popover en dialogue natif avec les 4 drapeaux. */
   #lang {
     align-self: center; flex: none; width: 30px; height: 30px; padding: 0;
     border-radius: 50%; font-size: 16px; line-height: 1;
@@ -618,11 +618,11 @@
     };
     fmtDate();
     window.addEventListener('langchange', fmtDate);
-    // Lien vers la documentation dans la langue courante (documentée en fr, en, de, es ; sinon anglais).
+    // Lien vers la documentation dans la langue courante (les 4 langues de l'interface sont documentées).
     const docLink = document.getElementById('docLink');
     btn.addEventListener('click', () => {
       const l = (window.i18n && window.i18n.lang) || 'en';
-      docLink.href = 'documentation/' + (['fr', 'en', 'de', 'es'].includes(l) ? l : 'en') + '_index.html';
+      docLink.href = 'documentation/' + l + '_index.html';
       btn.setAttribute('aria-expanded', 'true'); dlg.showModal();
     });
     dlg.addEventListener('close', () => btn.setAttribute('aria-expanded', 'false'));
@@ -696,11 +696,11 @@
 <script>
   // Outil local servi sans en-têtes de cache : on force le rechargement des scripts pour ne jamais mélanger deux versions.
   // i18n.js et ses dictionnaires sont chargés d'abord, pour que les scripts inline qui suivent trouvent window.i18n.
-  const __files = ['i18n.js', 'i18n-en.js', 'i18n-fr.js', 'i18n-es.js', 'i18n-de.js', 'i18n-zh.js', 'i18n-ru.js', 'i18n-extra.js', 'engine.js', 'app.js'];
+  const __files = ['i18n.js', 'i18n-en.js', 'i18n-fr.js', 'i18n-es.js', 'i18n-de.js', 'i18n-extra.js', 'engine.js', 'app.js'];
   for (const f of __files) document.write('<script src="' + f + '?t=' + Date.now() + '"><\/script>');
 </script>
 <script>
-  // Sélecteur de langue : bouton affichant le drapeau courant, popover avec les 10 drapeaux. Appuie sur i18n.setLang.
+  // Sélecteur de langue : bouton affichant le drapeau courant, popover avec les 4 drapeaux. Appuie sur i18n.setLang.
   (function () {
     const btn = document.getElementById('lang'), dlg = document.getElementById('langSheet'), grid = document.getElementById('langGrid');
     if (!btn || !dlg || !grid || !window.i18n) return;

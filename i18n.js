@@ -14,8 +14,6 @@
     { code: 'fr', flag: '🇫🇷', name: 'Français' },
     { code: 'es', flag: '🇪🇸', name: 'Español' },
     { code: 'de', flag: '🇩🇪', name: 'Deutsch' },
-    { code: 'zh', flag: '🇨🇳', name: '中文' },
-    { code: 'ru', flag: '🇷🇺', name: 'Русский' },
   ];
   const RTL = new Set();
   const STORE = 'harmonie.lang';

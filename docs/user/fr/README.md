@@ -147,4 +147,4 @@ Le bouton **Grille**, **Disque** ou **Carte** au-dessus du morceau change de vue
 
 ![Choix de la langue](images/languages.png)
 
-Le drapeau en haut à droite ouvre le choix de la langue. Harmonie existe en six langues : English, Français, Español, Deutsch, 中文 et Русский. Le choix est mémorisé dans le navigateur.
+Le drapeau en haut à droite ouvre le choix de la langue. Harmonie existe en quatre langues : English, Français, Español et Deutsch. Le choix est mémorisé dans le navigateur.

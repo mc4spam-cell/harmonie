@@ -147,4 +147,4 @@ Los botones **Rejilla**, **Disco** o **Mapa** encima de la canción cambian de v
 
 ![Elección de idioma](images/languages.png)
 
-La bandera arriba a la derecha abre la elección de idioma. Harmonie está disponible en seis idiomas: English, Français, Español, Deutsch, 中文 y Русский. La elección se guarda en el navegador.
+La bandera arriba a la derecha abre la elección de idioma. Harmonie está disponible en cuatro idiomas: English, Français, Español y Deutsch. La elección se guarda en el navegador.
