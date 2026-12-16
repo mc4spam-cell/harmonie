@@ -75,6 +75,8 @@ window.__i18nAdd('ru', {
   'view.score': 'Партитура',
   'score.src.label': 'Отражает:',
   'score.play.label': 'Играть:',
+  'score.transp.down': 'Транспонировано на {n} октаву вниз, чтобы уложиться в диапазон.',
+  'score.transp.up': 'Транспонировано на {n} октаву вверх, чтобы уложиться в диапазон.',
   'score.src.chords1': 'Аккорды 1',
   'score.src.chords2': 'Аккорды 2',
   'score.src.bass': 'Бас',

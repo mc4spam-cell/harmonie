@@ -82,6 +82,8 @@ window.__i18nAdd('en', {
   'view.score': 'Score',
   'score.src.label': 'Reflects:',
   'score.play.label': 'Play:',
+  'score.transp.down': 'Transposed {n} octave down to fit the range.',
+  'score.transp.up': 'Transposed {n} octave up to fit the range.',
   'score.src.chords1': 'Chords 1',
   'score.src.chords2': 'Chords 2',
   'score.src.bass': 'Bass',

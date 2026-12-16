@@ -75,6 +75,8 @@ window.__i18nAdd('es', {
   'view.score': 'Partitura',
   'score.src.label': 'Refleja:',
   'score.play.label': 'Tocar:',
+  'score.transp.down': 'Transportada {n} octava hacia abajo para caber en la tesitura.',
+  'score.transp.up': 'Transportada {n} octava hacia arriba para caber en la tesitura.',
   'score.src.chords1': 'Acordes 1',
   'score.src.chords2': 'Acordes 2',
   'score.src.bass': 'Bajo',

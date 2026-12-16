@@ -75,6 +75,8 @@ window.__i18nAdd('de', {
   'view.score': 'Noten',
   'score.src.label': 'Zeigt:',
   'score.play.label': 'Spielen:',
+  'score.transp.down': 'Um {n} Oktave nach unten transponiert, damit es in den Tonumfang passt.',
+  'score.transp.up': 'Um {n} Oktave nach oben transponiert, damit es in den Tonumfang passt.',
   'score.src.chords1': 'Akkorde 1',
   'score.src.chords2': 'Akkorde 2',
   'score.src.bass': 'Bass',

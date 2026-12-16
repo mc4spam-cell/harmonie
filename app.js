@@ -870,7 +870,7 @@
   // (cas « partition en C2/C3 avec un C6 isolé » : seul le C6 descend en C4).
   function fitToRange(perOcc, R) {
     const all = perOcc.flat().map(n => n.m);
-    if (!all.length) return;
+    if (!all.length) return 0;
     const median = all.slice().sort((a, b) => a - b)[Math.floor(all.length / 2)];
     let shift = 0;
     while (median + shift > R[1]) shift -= 12;
@@ -881,11 +881,20 @@
       while (m > R[1]) m -= 12;
       while (m < R[0]) m += 12;
       n.m = m;
-      if (m !== m0) n.m0 = m0;
+      // Marqueur par note seulement si elle a dû bouger plus que le décalage global
+      // (le décalage global est affiché une fois au-dessus de la partition).
+      if (m !== m0 + shift) n.m0 = m0;
     }));
+    return shift;
   }
-  const PITCH_NAMES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
-  const noteLabel = m => PITCH_NAMES[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1);
+  // Orthographe diésée ou bémolisée selon la tonalité de la grille (cycle des quintes).
+  const PITCH_SHARP = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
+  const PITCH_FLAT  = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
+  const FLAT_KEYS = new Set(['F', 'Bb', 'Eb', 'Ab', 'Db', 'Gb', 'Cb']);
+  const noteLabel = m => {
+    const names = FLAT_KEYS.has(S.tonic) ? PITCH_FLAT : PITCH_SHARP;
+    return names[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1);
+  };
 
   // Notes réellement jouées par la piste cible, par occurrence dans l'ordre de jeu.
   // Même source que la lecture et l'export MIDI (stepEvents) : ce qu'on voit est ce qu'on entend.
@@ -900,7 +909,7 @@
       }
     }
     const R = instrRange(S.instrView);
-    if (R) fitToRange(perOcc, R);
+    perOcc.shift = R ? fitToRange(perOcc, R) : 0;
     return perOcc;
   }
 
@@ -1162,6 +1171,8 @@
     const v = S.instrView, tk = scoreTrack();
     const perOcc = trackOn(tk) ? collectScoreNotes(tk) : null;
     const { g, W, H: HH, pos } = v === 'piano' ? scorePiano(order, perOcc) : scoreTab(order, v, perOcc);
+    const bulk = perOcc?.shift || 0;
+    const bulkLine = bulk ? `<div class="score-transp">${t(bulk < 0 ? 'score.transp.down' : 'score.transp.up').replace('{n}', Math.abs(bulk) / 12)}</div>` : '';
     const curIdx = scoreCurrentIdx(), cur = curIdx >= 0 ? S.chords[curIdx] : null;
     const curP = pos.find(p => p.i === curIdx);
     const hl = '';
@@ -1172,6 +1183,7 @@
         ${sourceUI()}
         <label class="score-count" title="${t('score.countIn.title')}"><input type="checkbox" id="scoreCountIn" ${S.countIn ? 'checked' : ''}> ${t('score.countIn')}</label>
       </div>
+      ${bulkLine}
       <div class="score-view${Player.playing() ? ' playing' : ''}">
         <div class="score-canvas-wrap">
           <svg class="score-canvas" viewBox="0 0 ${W} ${HH}" preserveAspectRatio="xMinYMid meet" style="min-width:${W}px; height:${HH}px">

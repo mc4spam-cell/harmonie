@@ -76,6 +76,8 @@ window.__i18nAdd('fr', {
   'view.score': 'Partition',
   'score.src.label': 'Reflète :',
   'score.play.label': 'Jouer :',
+  'score.transp.down': 'Transposée de {n} octave vers le bas pour tenir dans la tessiture.',
+  'score.transp.up': 'Transposée de {n} octave vers le haut pour tenir dans la tessiture.',
   'score.src.chords1': 'Accords 1',
   'score.src.chords2': 'Accords 2',
   'score.src.bass': 'Basse',
