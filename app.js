@@ -876,12 +876,16 @@
     while (median + shift > R[1]) shift -= 12;
     while (median + shift < R[0]) shift += 12;
     perOcc.forEach(list => list.forEach(n => {
-      let m = n.m + shift;
+      const m0 = n.m;
+      let m = m0 + shift;
       while (m > R[1]) m -= 12;
       while (m < R[0]) m += 12;
       n.m = m;
+      if (m !== m0) n.m0 = m0;
     }));
   }
+  const PITCH_NAMES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
+  const noteLabel = m => PITCH_NAMES[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1);
 
   // Notes réellement jouées par la piste cible, par occurrence dans l'ordre de jeu.
   // Même source que la lecture et l'export MIDI (stepEvents) : ce qu'on voit est ce qu'on entend.
@@ -923,7 +927,7 @@
     for (const n of notes) {
       const k = Math.round(n.off * 10) / 10;
       if (!m.has(k)) m.set(k, []);
-      m.get(k).push(n.m);
+      m.get(k).push(n);
     }
     return m;
   }
@@ -982,9 +986,10 @@
           if (!durByNote.has(k) || n.dur > durByNote.get(k)) durByNote.set(k, n.dur);
         }
         const groups = groupByOffset(played);
-        for (const [off, midis] of groups) {
+        for (const [off, notes] of groups) {
           const nx = p.x + Math.min(p.w - 10, Math.max(10, off * (BEAT_W / 2) + 8));
-          midis.forEach(m => {
+          notes.forEach(n => {
+            const m = n.m;
             const useBass = m < 60, y = useBass ? yBas(m) : yTre(m), top = useBass ? BAS_TOP : TRE_TOP, bot = useBass ? BAS_BOT : TRE_BOT;
             const acc = ACCID_PC[m % 12], d = durByNote.get(off + ':' + m) || 0;
             const durPx = Math.max(0, Math.min(d * (BEAT_W / 2), p.x + p.w - 4 - nx));
@@ -992,6 +997,7 @@
             g += ledger(nx, y, top, bot);
             if (acc) g += `<text class="acc" x="${nx - 8}" y="${y + 2}">${acc}</text>`;
             g += `<ellipse class="note fn-${p.ch.func}${m % 12 === c.rootPc ? ' root' : ''}" cx="${nx}" cy="${y}" rx="5" ry="3.8" transform="rotate(-18 ${nx} ${y})"/>`;
+            if (n.m0 != null) g += `<text class="transp" x="${nx}" y="${y - 7}">${noteLabel(n.m0)}</text>`;
           });
         }
       } else {
@@ -1041,10 +1047,11 @@
     }
     g += `<line class="barline final" x1="${W - PAD_R}" x2="${W - PAD_R}" y1="${Y(N - 1)}" y2="${Y(0)}"/>`;
     // Numéros de case par accord
-    const fretAt = (p, nx, s, f, rootPc, ghost, durPx) => {
+    const fretAt = (p, nx, s, f, rootPc, ghost, durPx, m0) => {
       const y = Y(s), pc = (tun[s] + f) % 12, isRoot = pc === rootPc;
       const bar = durPx > 6 ? `<line class="dur fn-${p.ch.func}" x1="${nx + 8}" x2="${nx + 8 + durPx - 10}" y1="${y}" y2="${y}"/>` : '';
-      return bar +
+      const tag = m0 != null ? `<text class="transp" x="${nx}" y="${y - 10}">${noteLabel(m0)}</text>` : '';
+      return bar + tag +
         `<rect class="tbbg${ghost ? ' ghost' : ''}" x="${nx - 8}" y="${y - 7}" width="16" height="14" rx="3"/>` +
         `<text class="tbn fn-${p.ch.func}${isRoot ? ' root' : ''}${ghost ? ' ghost' : ''}" x="${nx}" y="${y + 3.5}">${f}</text>`;
     };
@@ -1061,11 +1068,12 @@
           if (!durByOff.has(k) || n.dur > durByOff.get(k)) durByOff.set(k, n.dur);
         }
         const groups = groupByOffset(played);
-        for (const [off, midis] of groups) {
+        for (const [off, notes] of groups) {
           const nx = p.x + Math.min(p.w - 10, Math.max(10, off * (BEAT_W / 2) + 10));
           const d = durByOff.get(off) || 0;
           const durPx = Math.max(0, Math.min(d * (BEAT_W / 2), p.x + p.w - 4 - nx));
-          stackOnTab(midis, tun).forEach(h => { g += fretAt(p, nx, h.s, h.f, c.rootPc, false, durPx); });
+          const m0ByM = new Map(notes.filter(n => n.m0 != null).map(n => [n.m, n.m0]));
+          stackOnTab(notes.map(n => n.m), tun).forEach(h => { g += fretAt(p, nx, h.s, h.f, c.rootPc, false, durPx, m0ByM.get(tun[h.s] + h.f)); });
         }
       } else {
         // Repli : forme harmonique (quand la partie est muette ou saute cet accord).
@@ -2344,7 +2352,7 @@
 
   // Panneaux d'instruments : un seul jeu d'écouteurs, l'instrument et le réglage sont lus sur l'élément.
   const partOf = el => el.closest('.part').dataset.part;
-  const togglePart = id => { S.parts[id].on = !S.parts[id].on; save(); renderParts(); };
+  const togglePart = id => { S.parts[id].on = !S.parts[id].on; save(); renderParts(); renderScore(); };
   $('#parts').addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;

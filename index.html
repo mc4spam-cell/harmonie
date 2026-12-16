@@ -289,6 +289,8 @@
   .score-canvas .clef { fill: var(--text); font-size: 42px; font-family: "Noto Music", "Bravura Text", "Petaluma Script", serif; dominant-baseline: central; }
   .score-canvas .clef.bass { font-size: 32px; }
   .score-canvas .chname { fill: var(--fn); font: 700 11px system-ui, sans-serif; text-anchor: middle; }
+  /* Marqueur de transposition : octave d'origine, au-dessus de la note ramenée dans la tessiture. */
+  .score-canvas .transp { fill: var(--muted); font: 600 8px system-ui, sans-serif; text-anchor: middle; opacity: .8; }
   .score-canvas .note { fill: var(--fn); stroke: var(--fn); stroke-width: .5; }
   .score-canvas .note.root { fill: var(--D); stroke: var(--D); }
   .score-canvas .note.ghost { opacity: .32; }
