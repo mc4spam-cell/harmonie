@@ -1138,7 +1138,7 @@
     const { g, W, H: HH, pos } = v === 'piano' ? scorePiano(order, perOcc) : scoreTab(order, v, perOcc);
     const curIdx = scoreCurrentIdx(), cur = curIdx >= 0 ? S.chords[curIdx] : null;
     const curP = pos.find(p => p.i === curIdx);
-    const hl = curP ? `<rect class="hl" x="${curP.x}" y="0" width="${curP.w}" height="${HH}"/>` : '';
+    const hl = '';
     const diag = cur ? instrumentDiagram(info(cur), cur) : '';
     el.innerHTML = `
       <div class="score-head">${instrumentSelector()}${sourceUI()}
