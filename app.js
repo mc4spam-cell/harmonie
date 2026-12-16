@@ -858,6 +858,31 @@
   const TRACK_PART = { chords: 'chords', double: 'double', bass: 'bass', mel: 'mel' };
   const trackOn = tk => S.parts[TRACK_PART[tk]]?.on;
 
+  // Tessiture jouable de l'instrument affiché : piano = plage standard ; cordes = corde grave à vide → corde aiguë + 17 cases.
+  function instrRange(v) {
+    if (v === 'piano') return [21, 108];
+    const T = TUNINGS[v];
+    return T ? [T.midi[0], T.midi[T.midi.length - 1] + 17] : null;
+  }
+
+  // Ramène chaque note dans la tessiture de l'instrument. Décalage global par octaves si la médiane est hors plage
+  // (garde les intervalles — cas « mélodie jouée en C6 sur basse »), puis note par note pour les survivants
+  // (cas « partition en C2/C3 avec un C6 isolé » : seul le C6 descend en C4).
+  function fitToRange(perOcc, R) {
+    const all = perOcc.flat().map(n => n.m);
+    if (!all.length) return;
+    const median = all.slice().sort((a, b) => a - b)[Math.floor(all.length / 2)];
+    let shift = 0;
+    while (median + shift > R[1]) shift -= 12;
+    while (median + shift < R[0]) shift += 12;
+    perOcc.forEach(list => list.forEach(n => {
+      let m = n.m + shift;
+      while (m > R[1]) m -= 12;
+      while (m < R[0]) m += 12;
+      n.m = m;
+    }));
+  }
+
   // Notes réellement jouées par la piste cible, par occurrence dans l'ordre de jeu.
   // Même source que la lecture et l'export MIDI (stepEvents) : ce qu'on voit est ce qu'on entend.
   function collectScoreNotes(track) {
@@ -870,6 +895,8 @@
         perOcc[j].push({ m: ev.m, off: tl[q].k + (ev.off || 0), dur: ev.dur || 1 });
       }
     }
+    const R = instrRange(S.instrView);
+    if (R) fitToRange(perOcc, R);
     return perOcc;
   }
 
