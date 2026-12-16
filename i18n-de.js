@@ -79,6 +79,8 @@ window.__i18nAdd('de', {
   'score.src.bass': 'Bass',
   'score.src.mel': 'Melodie',
   'score.src.off': '(Stimme aus — theoretische Ansicht)',
+  'score.countIn': 'Einzähler',
+  'score.countIn.title': 'Einen Takt Klicks vor dem Start',
 
   'part.regen': '↻ Neu',
   'part.play': 'Spielweise',

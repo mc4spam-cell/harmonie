@@ -79,6 +79,8 @@ window.__i18nAdd('es', {
   'score.src.bass': 'Bajo',
   'score.src.mel': 'Melodía',
   'score.src.off': '(parte apagada — vista teórica)',
+  'score.countIn': 'Cuenta previa',
+  'score.countIn.title': 'Un compás de clics antes de empezar',
 
   'part.regen': '↻ Regenerar',
   'part.play': 'Toque',

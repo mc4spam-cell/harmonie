@@ -79,6 +79,8 @@ window.__i18nAdd('ru', {
   'score.src.bass': 'Бас',
   'score.src.mel': 'Мелодия',
   'score.src.off': '(партия отключена — теоретический вид)',
+  'score.countIn': 'Отсчёт',
+  'score.countIn.title': 'Один такт щелчков перед началом',
 
   'part.regen': '↻ Обновить',
   'part.play': 'Приём',

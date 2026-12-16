@@ -86,6 +86,8 @@ window.__i18nAdd('en', {
   'score.src.bass': 'Bass',
   'score.src.mel': 'Melody',
   'score.src.off': '(part off — theoretical view)',
+  'score.countIn': 'Count-in',
+  'score.countIn.title': 'Click one bar before playback starts',
 
   // Panneaux d'instruments — communs
   'part.regen': '↻ Regenerate',

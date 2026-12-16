@@ -265,7 +265,16 @@
   .score-src-fixed { font-weight: 600; color: var(--text); padding: 2px 8px; border: 1px solid var(--line); border-radius: 99px; background: var(--panel2); }
   .score-src-off { color: var(--D); font-weight: 600; }
   #scoreSrc button { padding: 4px 10px; font-size: 12px; }
-  .score-canvas-wrap { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; border-bottom: 1px solid var(--line); margin-bottom: 14px; padding-bottom: 6px; }
+  .score-count { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); cursor: pointer; margin-left: auto; }
+  .score-count input { accent-color: var(--accent); }
+  .score-view { position: relative; border-bottom: 1px solid var(--line); margin-bottom: 14px; padding-bottom: 6px; }
+  .score-canvas-wrap { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
+  /* Pendant la lecture, la bande se décale : on ajoute une marge gauche/droite égale à la moitié de la largeur du cadre
+     pour que la tête de lecture, fixée au centre, s'aligne sur n'importe quel point de la partition (début compris). */
+  .score-view.playing .score-canvas-wrap { scroll-behavior: auto; padding-left: 50%; padding-right: 50%; }
+  .score-playhead { position: absolute; top: 0; bottom: 6px; left: 50%; width: 2px; margin-left: -1px; background: var(--accent); opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 2; }
+  .score-view.playing .score-playhead { opacity: 1; }
+  .score-view.playing .hl { opacity: 0; }
   .score-canvas-wrap::-webkit-scrollbar { height: 8px; }
   .score-canvas { display: block; }
   .score-canvas .stf { stroke: var(--text); stroke-width: .9; }
@@ -281,6 +290,7 @@
   .score-canvas .note { fill: var(--fn); stroke: var(--fn); stroke-width: .5; }
   .score-canvas .note.root { fill: var(--D); stroke: var(--D); }
   .score-canvas .note.ghost { opacity: .32; }
+  .score-canvas .dur { stroke: var(--fn); stroke-width: 2; stroke-linecap: round; opacity: .55; }
   .score-canvas .tbbg.ghost { opacity: .5; }
   .score-canvas .tbn.ghost { opacity: .4; }
   .score-canvas .acc { fill: var(--text); font: 600 12px serif; text-anchor: end; dominant-baseline: central; }

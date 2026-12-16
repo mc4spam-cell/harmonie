@@ -79,6 +79,8 @@ window.__i18nAdd('zh', {
   'score.src.bass': '贝斯',
   'score.src.mel': '旋律',
   'score.src.off': '（声部已关闭 — 理论视图）',
+  'score.countIn': '预备拍',
+  'score.countIn.title': '开始前打一小节节拍',
 
   'part.regen': '↻ 重新生成',
   'part.play': '奏法',

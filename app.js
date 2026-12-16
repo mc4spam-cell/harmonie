@@ -851,7 +851,7 @@
     return { bass, treble: treble.slice(0, 5) };
   }
 
-  const BEAT_W = 38, PAD_L = 48, PAD_R = 24;
+  const BEAT_W = 54, PAD_L = 48, PAD_R = 24;
 
   // Source affichée pour la vue Partition : piano = accords 1, basse = basse, guitare/uke = accords 2 ou mélodie au choix.
   function scoreTrack() {
@@ -954,12 +954,19 @@
       const played = perOcc && perOcc[p.j] && perOcc[p.j].length ? perOcc[p.j] : null;
       if (played) {
         // Rendu des notes réellement jouées, groupées par offset (en croches dans l'accord).
+        const durByNote = new Map();
+        for (const n of played) {
+          const k = Math.round(n.off * 10) / 10 + ':' + n.m;
+          if (!durByNote.has(k) || n.dur > durByNote.get(k)) durByNote.set(k, n.dur);
+        }
         const groups = groupByOffset(played);
         for (const [off, midis] of groups) {
           const nx = p.x + Math.min(p.w - 10, Math.max(10, off * (BEAT_W / 2) + 8));
           midis.forEach(m => {
             const useBass = m < 60, y = useBass ? yBas(m) : yTre(m), top = useBass ? BAS_TOP : TRE_TOP, bot = useBass ? BAS_BOT : TRE_BOT;
-            const acc = ACCID_PC[m % 12];
+            const acc = ACCID_PC[m % 12], d = durByNote.get(off + ':' + m) || 0;
+            const durPx = Math.max(0, Math.min(d * (BEAT_W / 2), p.x + p.w - 4 - nx));
+            if (durPx > 6) g += `<line class="dur fn-${p.ch.func}" x1="${nx + 6}" x2="${nx + 6 + durPx - 8}" y1="${y}" y2="${y}"/>`;
             g += ledger(nx, y, top, bot);
             if (acc) g += `<text class="acc" x="${nx - 8}" y="${y + 2}">${acc}</text>`;
             g += `<ellipse class="note fn-${p.ch.func}${m % 12 === c.rootPc ? ' root' : ''}" cx="${nx}" cy="${y}" rx="5" ry="3.8" transform="rotate(-18 ${nx} ${y})"/>`;
@@ -1012,9 +1019,11 @@
     }
     g += `<line class="barline final" x1="${W - PAD_R}" x2="${W - PAD_R}" y1="${Y(N - 1)}" y2="${Y(0)}"/>`;
     // Numéros de case par accord
-    const fretAt = (p, nx, s, f, rootPc, ghost) => {
+    const fretAt = (p, nx, s, f, rootPc, ghost, durPx) => {
       const y = Y(s), pc = (tun[s] + f) % 12, isRoot = pc === rootPc;
-      return `<rect class="tbbg${ghost ? ' ghost' : ''}" x="${nx - 9}" y="${y - 7}" width="18" height="14" rx="3"/>` +
+      const bar = durPx > 6 ? `<line class="dur fn-${p.ch.func}" x1="${nx + 8}" x2="${nx + 8 + durPx - 10}" y1="${y}" y2="${y}"/>` : '';
+      return bar +
+        `<rect class="tbbg${ghost ? ' ghost' : ''}" x="${nx - 8}" y="${y - 7}" width="16" height="14" rx="3"/>` +
         `<text class="tbn fn-${p.ch.func}${isRoot ? ' root' : ''}${ghost ? ' ghost' : ''}" x="${nx}" y="${y + 3.5}">${f}</text>`;
     };
     pos.forEach(p => {
@@ -1023,10 +1032,18 @@
       g += `<text class="chname fn-${p.ch.func}" x="${p.x + p.w / 2}" y="${TOP - 10}">${pretty(c.name)}</text>`;
       const played = perOcc && perOcc[p.j] && perOcc[p.j].length ? perOcc[p.j] : null;
       if (played) {
+        // Durée par note (en croches). Clip à la fin de l'accord.
+        const durByOff = new Map();
+        for (const n of played) {
+          const k = Math.round(n.off * 10) / 10;
+          if (!durByOff.has(k) || n.dur > durByOff.get(k)) durByOff.set(k, n.dur);
+        }
         const groups = groupByOffset(played);
         for (const [off, midis] of groups) {
-          const nx = p.x + Math.min(p.w - 12, Math.max(12, off * (BEAT_W / 2) + 10));
-          stackOnTab(midis, tun).forEach(h => { g += fretAt(p, nx, h.s, h.f, c.rootPc, false); });
+          const nx = p.x + Math.min(p.w - 10, Math.max(10, off * (BEAT_W / 2) + 10));
+          const d = durByOff.get(off) || 0;
+          const durPx = Math.max(0, Math.min(d * (BEAT_W / 2), p.x + p.w - 4 - nx));
+          stackOnTab(midis, tun).forEach(h => { g += fretAt(p, nx, h.s, h.f, c.rootPc, false, durPx); });
         }
       } else {
         // Repli : forme harmonique (quand la partie est muette ou saute cet accord).
@@ -1044,6 +1061,31 @@
       }
     });
     return { g, W, H: HH, pos };
+  }
+
+  // Défilement continu de la partition : la tête de lecture reste fixe au centre, la musique glisse derrière.
+  // Pendant le pré-décompte, la position reste négative donc clampée à 0 (début de partition sous la tête).
+  let scoreRaf = null;
+  function scoreScrollTick() {
+    const view = document.querySelector('#score .score-view');
+    const wrap = view?.querySelector('.score-canvas-wrap');
+    if (!view || !wrap) { scoreRaf = null; return; }
+    const svg = wrap.querySelector('svg.score-canvas');
+    if (!svg) { scoreRaf = null; return; }
+    const p = Player.pos();
+    if (p == null) { view.classList.remove('playing'); scoreRaf = null; return; }
+    view.classList.add('playing');
+    const totalEighths = playOrder().reduce((s, i) => s + S.chords[i].beats * 2, 0) || 1;
+    const e = p < 0 ? 0 : (p % totalEighths);
+    const scale = svg.clientWidth / svg.viewBox.baseVal.width;
+    wrap.scrollLeft = (PAD_L + e * (BEAT_W / 2)) * scale;
+    scoreRaf = requestAnimationFrame(scoreScrollTick);
+  }
+  function startScoreScroll() { if (scoreRaf == null) scoreScrollTick(); }
+  function stopScoreScroll() {
+    if (scoreRaf) cancelAnimationFrame(scoreRaf);
+    scoreRaf = null;
+    document.querySelector('#score .score-view')?.classList.remove('playing');
   }
 
   function scoreCurrentIdx() {
@@ -1097,14 +1139,20 @@
     const hl = curP ? `<rect class="hl" x="${curP.x}" y="0" width="${curP.w}" height="${HH}"/>` : '';
     const diag = cur ? instrumentDiagram(info(cur), cur) : '';
     el.innerHTML = `
-      <div class="score-head">${instrumentSelector()}${sourceUI()}</div>
-      <div class="score-canvas-wrap">
-        <svg class="score-canvas" viewBox="0 0 ${W} ${HH}" preserveAspectRatio="xMinYMid meet" style="min-width:${W}px; height:${HH}px">
-          ${hl}${g}
-        </svg>
+      <div class="score-head">${instrumentSelector()}${sourceUI()}
+        <label class="score-count" title="${t('score.countIn.title')}"><input type="checkbox" id="scoreCountIn" ${S.countIn ? 'checked' : ''}> ${t('score.countIn')}</label>
+      </div>
+      <div class="score-view${Player.playing() ? ' playing' : ''}">
+        <div class="score-canvas-wrap">
+          <svg class="score-canvas" viewBox="0 0 ${W} ${HH}" preserveAspectRatio="xMinYMid meet" style="min-width:${W}px; height:${HH}px">
+            ${hl}${g}
+          </svg>
+        </div>
+        <div class="score-playhead"></div>
       </div>
       <div class="score-pos">${diag}</div>`;
-    scrollSvgTo(el.querySelector('.score-canvas-wrap'), curP);
+    if (!Player.playing()) scrollSvgTo(el.querySelector('.score-canvas-wrap'), curP);
+    else scoreScrollTick(); // repositionne immédiatement après un re-render en cours de lecture
   }
 
   function markScore(i) {
@@ -2018,22 +2066,36 @@
       markScore(i);
     }
 
+    let playStartT = 0;
     function start() {
       init();
       step = 0;
-      nextT = ctx.currentTime + .08;
+      const sd = 30 / S.tempo, base = ctx.currentTime + .08;
+      if (S.countIn) {
+        // Un clic par temps sur une mesure (`a` = clave ; premier temps plus fort).
+        const L = meter().L;
+        for (let e = 0; e < L; e += 2) drum('a', base + e * sd, e === 0 ? 1 : .55);
+        nextT = base + L * sd;
+      } else nextT = base;
+      playStartT = nextT;
       timer = setInterval(tick, 25);
       tick();
       $('#play').textContent = t('transport.stop');
+      if (S.view === 'score') startScoreScroll();
     }
     function stop() {
       clearInterval(timer);
       timer = null;
       mark(-1);
       $('#play').textContent = t('transport.play');
+      stopScoreScroll();
+    }
+    function pos() {
+      if (!timer) return null;
+      return (ctx.currentTime - playStartT) * S.tempo / 30;
     }
 
-    return { chord, volumes, toggle: () => (timer ? stop() : start()), playing: () => !!timer };
+    return { chord, volumes, toggle: () => (timer ? stop() : start()), playing: () => !!timer, pos };
   })();
 
   // ---------- Export ----------
@@ -2291,6 +2353,8 @@
     renderDisc();
     renderMap();
     renderScore();
+    if (S.view === 'score' && Player.playing()) startScoreScroll();
+    else if (S.view !== 'score') stopScoreScroll();
   });
   $('#score').addEventListener('click', e => {
     const hit = e.target.closest('rect.hit');
@@ -2299,6 +2363,9 @@
     if (!b) return;
     if (b.parentElement.id === 'instrView') { S.instrView = b.dataset.v; save(); return renderScore(); }
     if (b.parentElement.id === 'scoreSrc') { S.scoreSrc = b.dataset.v; save(); return renderScore(); }
+  });
+  $('#score').addEventListener('change', e => {
+    if (e.target.id === 'scoreCountIn') { S.countIn = e.target.checked; save(); }
   });
   $('#clickMode').addEventListener('click', e => {
     if (!e.target.dataset.v) return;
