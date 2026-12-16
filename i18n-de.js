@@ -11,6 +11,7 @@ window.__i18nAdd('de', {
   'tab.grid': 'Raster',
   'tab.map': 'Karte',
   'tab.disc': 'Scheibe',
+  'tab.score': 'Noten',
 
   'zone.general': 'Allgemein',
   'zone.instruments': 'Instrumente',
@@ -71,6 +72,7 @@ window.__i18nAdd('de', {
   'view.grid': 'Raster',
   'view.disc': 'Scheibe',
   'view.map': 'Karte',
+  'view.score': 'Noten',
 
   'part.regen': '↻ Neu',
   'part.play': 'Spielweise',

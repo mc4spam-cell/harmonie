@@ -11,6 +11,7 @@ window.__i18nAdd('es', {
   'tab.grid': 'Rejilla',
   'tab.map': 'Mapa',
   'tab.disc': 'Disco',
+  'tab.score': 'Partitura',
 
   'zone.general': 'General',
   'zone.instruments': 'Instrumentos',
@@ -71,6 +72,7 @@ window.__i18nAdd('es', {
   'view.grid': 'Rejilla',
   'view.disc': 'Disco',
   'view.map': 'Mapa',
+  'view.score': 'Partitura',
 
   'part.regen': '↻ Regenerar',
   'part.play': 'Toque',

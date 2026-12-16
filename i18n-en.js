@@ -13,6 +13,7 @@ window.__i18nAdd('en', {
   'tab.grid': 'Grid',
   'tab.map': 'Map',
   'tab.disc': 'Disc',
+  'tab.score': 'Score',
 
   // Zones
   'zone.general': 'General',
@@ -78,6 +79,7 @@ window.__i18nAdd('en', {
   'view.grid': 'Grid',
   'view.disc': 'Disc',
   'view.map': 'Map',
+  'view.score': 'Score',
 
   // Panneaux d'instruments — communs
   'part.regen': '↻ Regenerate',

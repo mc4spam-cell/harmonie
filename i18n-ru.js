@@ -11,6 +11,7 @@ window.__i18nAdd('ru', {
   'tab.grid': 'Сетка',
   'tab.map': 'Карта',
   'tab.disc': 'Диск',
+  'tab.score': 'Партитура',
 
   'zone.general': 'Общее',
   'zone.instruments': 'Инструменты',
@@ -71,6 +72,7 @@ window.__i18nAdd('ru', {
   'view.grid': 'Сетка',
   'view.disc': 'Диск',
   'view.map': 'Карта',
+  'view.score': 'Партитура',
 
   'part.regen': '↻ Обновить',
   'part.play': 'Приём',

@@ -180,6 +180,7 @@
     renderGrid();
     renderDisc();
     renderMap();
+    renderScore();
     renderDetail();
   }
 
@@ -832,6 +833,94 @@
     return view + legend;
   }
 
+  // ---------- Vue Partition ----------
+  // Bande d'accords dans l'ordre de jeu, largeur proportionnelle à la durée. La fondamentale est marquée sur chaque bloc.
+  // Pendant la lecture, le bloc courant reçoit la classe .playing et la bande se recentre dessus ; le positionnement
+  // en bas de page suit le même accord. Clic sur un bloc = `select` (comme la grille).
+
+  function scoreBlockPiano(c) {
+    // Notes de l'accord, grave en bas, aigu en haut (column-reverse). Fondamentale en couleur.
+    return `<div class="sb-piano">${c.notes.map((n, k) =>
+      `<div class="sn${c.pcs[k] === c.rootPc ? ' root' : ''}">${pretty(n)}</div>`).join('')}</div>`;
+  }
+
+  function scoreBlockBass(c, tuningKey) {
+    // Basse : fondamentale isolée sur la corde de départ (même logique que bassView).
+    const T = TUNINGS[tuningKey], tun = T.midi, N = tun.length;
+    let s0 = 0, rf = (c.rootPc - (tun[0] % 12) + 12) % 12;
+    while (rf > 7 && s0 < N - 1) { s0++; rf = (c.rootPc - (tun[s0] % 12) + 12) % 12; }
+    const rows = [];
+    for (let s = N - 1; s >= 0; s--) {
+      const isOn = s === s0;
+      rows.push(`<div class="sr${isOn ? ' root' : ' off'}"><span class="sl">${T.names[s]}</span><span class="sv">${isOn ? rf : '–'}</span></div>`);
+    }
+    return `<div class="sb-tab" style="grid-template-rows:repeat(${N}, 1fr)">${rows.join('')}</div>`;
+  }
+
+  function scoreBlockGuitar(c, iv, tuningKey) {
+    const T = TUNINGS[tuningKey], tun = T.midi, N = tun.length, sh = guitarShape(c, iv, tun);
+    if (!sh) return `<div class="sb-tab sb-none"><div class="sr off"><span class="sv">—</span></div></div>`;
+    const rows = [];
+    for (let s = N - 1; s >= 0; s--) {
+      const f = sh.frets[s], mute = f < 0, pc = mute ? -1 : (tun[s] + f) % 12, isRoot = !mute && pc === c.rootPc;
+      rows.push(`<div class="sr${mute ? ' off' : ''}${isRoot ? ' root' : ''}"><span class="sl">${T.names[s]}</span><span class="sv">${mute ? 'x' : f}</span></div>`);
+    }
+    return `<div class="sb-tab" style="grid-template-rows:repeat(${N}, 1fr)">${rows.join('')}</div>`;
+  }
+
+  function scoreBlock(ch) {
+    const c = info(ch), v = S.instrView;
+    if (v === 'piano') return scoreBlockPiano(c);
+    const iv = H.Q[ch.q].iv;
+    if (v === 'bass4' || v === 'bass5') return scoreBlockBass(c, v);
+    return scoreBlockGuitar(c, iv, v);
+  }
+
+  function scoreCurrentIdx() {
+    return playingIdx >= 0 ? playingIdx : sel >= 0 ? sel : (playOrder()[0] ?? -1);
+  }
+
+  function centerBlock(strip, b) {
+    if (!strip || !b) return;
+    strip.scrollTo({ left: b.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
+  }
+
+  function renderScore() {
+    const el = $('#score');
+    el.hidden = S.view !== 'score';
+    document.body.classList.toggle('view-score', S.view === 'score');
+    if (el.hidden) return;
+    const order = playOrder(), curIdx = scoreCurrentIdx(), cur = curIdx >= 0 ? S.chords[curIdx] : null;
+    if (!order.length) {
+      el.innerHTML = `<div class="score-head">${instrumentSelector()}</div><div class="score-empty">${t('detail.noAlternative')}</div>`;
+      return;
+    }
+    const strip = order.map(i => {
+      const ch = S.chords[i], c = info(ch), label = pretty(c.name);
+      // Largeur ∝ beats, avec plancher pour rester lisible.
+      return `<button class="sblock fn-${ch.func}${i === curIdx ? ' playing' : ''}${i === sel ? ' sel' : ''}" data-i="${i}"
+        style="flex-grow:${ch.beats}; flex-basis:${Math.max(60, ch.beats * 30)}px" title="${label} (${ch.roman})">
+        <div class="sbname">${label}</div><div class="sbrom">${ch.roman}</div>${scoreBlock(ch)}</button>`;
+    }).join('');
+    const pos = cur ? `<div class="fretboard-wrap">${instrumentDiagram(info(cur), cur)}</div>` : '';
+    el.innerHTML = `
+      <div class="score-head">${instrumentSelector()}</div>
+      <div class="score-strip">${strip}</div>
+      <div class="score-pos">${pos}</div>`;
+    centerBlock(el.querySelector('.score-strip'), el.querySelector('.sblock.playing'));
+  }
+
+  function markScore(i) {
+    const strip = document.querySelector('#score .score-strip');
+    if (!strip) return;
+    strip.querySelector('.sblock.playing')?.classList.remove('playing');
+    const b = i >= 0 ? strip.querySelector(`.sblock[data-i="${i}"]`) : null;
+    if (b) { b.classList.add('playing'); centerBlock(strip, b); }
+    const cur = i >= 0 ? S.chords[i] : (sel >= 0 ? S.chords[sel] : null);
+    const pos = document.querySelector('#score .score-pos');
+    if (pos && cur) pos.innerHTML = `<div class="fretboard-wrap">${instrumentDiagram(info(cur), cur)}</div>`;
+  }
+
   function chip(s, i, kind) {
     const c = info(s.ch);
     return `<button class="chip fn-${s.ch.func}" data-${kind}="${i}" title="${s.ch.why}"><b>${pretty(c.name)}</b><small>${s.ch.roman}</small></button>`;
@@ -899,6 +988,7 @@
     renderGrid();
     renderDisc();
     renderMap();
+    renderScore();
     renderDetail();
     if (sound && !Player.playing()) Player.chord(S.chords[sel]);
   }
@@ -1719,6 +1809,7 @@
       const node = i >= 0 && S.chords[i] ? discNode(S.chords[i]) : null;
       if (node) document.querySelector(`#disc .node[data-node="${node}"]`)?.classList.add('playing');
       markMap(i);
+      markScore(i);
     }
 
     function start() {
@@ -1993,6 +2084,13 @@
     save();
     renderDisc();
     renderMap();
+    renderScore();
+  });
+  $('#score').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.parentElement.id === 'instrView') { S.instrView = b.dataset.v; save(); return renderScore(); }
+    if (b.dataset.i != null) return select(+b.dataset.i, true);
   });
   $('#clickMode').addEventListener('click', e => {
     if (!e.target.dataset.v) return;

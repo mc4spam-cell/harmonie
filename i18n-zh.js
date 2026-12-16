@@ -11,6 +11,7 @@ window.__i18nAdd('zh', {
   'tab.grid': '网格',
   'tab.map': '地图',
   'tab.disc': '圆盘',
+  'tab.score': '乐谱',
 
   'zone.general': '通用',
   'zone.instruments': '乐器',
@@ -71,6 +72,7 @@ window.__i18nAdd('zh', {
   'view.grid': '网格',
   'view.disc': '圆盘',
   'view.map': '地图',
+  'view.score': '乐谱',
 
   'part.regen': '↻ 重新生成',
   'part.play': '奏法',

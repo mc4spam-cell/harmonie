@@ -11,6 +11,7 @@ window.__i18nAdd('fr', {
   'tab.grid': 'Grille',
   'tab.map': 'Carte',
   'tab.disc': 'Disque',
+  'tab.score': 'Partition',
 
   'zone.general': 'Général',
   'zone.instruments': 'Instruments',
@@ -72,6 +73,7 @@ window.__i18nAdd('fr', {
   'view.grid': 'Grille',
   'view.disc': 'Disque',
   'view.map': 'Carte',
+  'view.score': 'Partition',
 
   'part.regen': '↻ Régénérer',
   'part.play': 'Jeu',
